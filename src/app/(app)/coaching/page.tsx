@@ -108,29 +108,31 @@ export default async function TrainPage() {
 
       {/* Active program progress */}
       {active ? (
-        <section className="surface-2 rounded-2xl p-5 lg:p-6">
+        // The page's one glass card (DESIGN.md). In Nord, which MakeIt Ung
+        // still sees here, .glass is the same flat card as .surface-2.
+        <section className="glass card-bleed p-5 lg:p-6">
           <div className="flex items-end justify-between mb-3">
             <div>
               <div className="eyebrow mb-1">{t("active.eyebrow")}</div>
               <div className="font-display text-section">{active.name}</div>
             </div>
             <div className="text-right">
-              <div className="numeric text-title">
+              <div className="numeric text-title lit">
                 {String(active.currentWeek).padStart(2, "0")}{" "}
                 <span className="text-fg-dim text-copy">/ {active.weeks}</span>
               </div>
               <div className="eyebrow">{t("active.weeks")}</div>
             </div>
           </div>
-          <div className="h-1.5 bg-bg-3 overflow-hidden">
+          <div className="h-1.5 rounded-control bg-bg-3 overflow-hidden">
             <div
-              className="h-full bg-fg"
+              className="h-full rounded-control bg-fg"
               style={{
                 width: `${Math.min(100, (active.currentWeek / active.weeks) * 100)}%`,
               }}
             />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-px bg-line border hairline rounded-lg overflow-hidden">
+          <div className="mt-4 grid grid-cols-3 divide-x border hairline rounded-tile overflow-hidden">
             <MiniWithTrend
               label={t("active.volume")}
               value={formatVolume(volumeKg, locale)}
@@ -155,7 +157,7 @@ export default async function TrainPage() {
       {today ? (
         <section
           aria-label={t("next.ariaLabel")}
-          className="surface-2 rounded-2xl px-5 py-4 flex items-center gap-4"
+          className="surface-2 card-bleed px-5 py-4 flex items-center gap-4"
         >
           <div className="min-w-0 flex-1">
             <div className="eyebrow mb-1">{t("next.eyebrow")}</div>
@@ -179,7 +181,7 @@ export default async function TrainPage() {
           {week.map((day) => {
             const inner = (
               <div
-                className="surface-2 rounded-xl p-3 md:p-4 w-[78px] md:w-auto text-center lift"
+                className="surface-2 rounded-tile p-3 md:p-4 w-[78px] md:w-auto text-center lift"
                 data-active={day.today}
                 style={{
                   background: day.today ? "var(--bg-3)" : undefined,
@@ -242,13 +244,13 @@ export default async function TrainPage() {
         <ul className="space-y-3">
           {library.map((p) => (
             <li key={p.code}>
-              <article className="surface-2 rounded-2xl p-5 lg:p-6 lift">
+              <article className="surface-2 card-bleed p-5 lg:p-6 lift">
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div className="min-w-0">
                     <div className="eyebrow mb-2">
                       {p.code} · {p.type}
                       {p.active && p.currentWeek ? (
-                        <span className="ml-2 inline-flex items-center gap-1.5 px-2 py-0.5 border hairline-strong">
+                        <span className="ml-2 inline-flex items-center gap-1.5 rounded-control px-2 py-0.5 border hairline-strong">
                           <span className="size-1.5 rounded-full bg-fg" />{" "}
                           {t("library.activeBadge", { week: p.currentWeek })}
                         </span>
@@ -270,8 +272,8 @@ export default async function TrainPage() {
                   </p>
                 ) : null}
 
-                <div className="grid grid-cols-2 gap-px bg-line border hairline rounded-lg overflow-hidden mb-4">
-                  <div className="bg-bg-2 px-3 py-2.5">
+                <div className="grid grid-cols-2 divide-x border hairline rounded-tile overflow-hidden mb-4">
+                  <div className="bg-(--inset) px-3 py-2.5">
                     <div className="eyebrow mb-0.5">
                       {p.coachName ? t("library.coach") : t("library.engine")}
                     </div>
@@ -279,7 +281,7 @@ export default async function TrainPage() {
                       {p.coachName ?? t("library.engineName")}
                     </div>
                   </div>
-                  <div className="bg-bg-2 px-3 py-2.5">
+                  <div className="bg-(--inset) px-3 py-2.5">
                     <div className="eyebrow mb-0.5">{t("library.level")}</div>
                     <div className="text-copy">
                       {p.level ?? t("library.levelFallback")}
@@ -328,7 +330,7 @@ export default async function TrainPage() {
       </section>
 
       {/* 1:1 — only fully human */}
-      <section className="surface-2 rounded-2xl p-6 lg:p-10">
+      <section className="surface-2 card-bleed p-6 lg:p-10">
         <div className="eyebrow mb-3">{t("oneOnOne.eyebrow")}</div>
         <h3 className="font-display text-card mb-3">
           {t("oneOnOne.title")}
@@ -370,7 +372,7 @@ function Mini({
   small?: boolean;
 }) {
   return (
-    <div className="bg-bg-2 px-4 py-3 text-center">
+    <div className="bg-(--inset) px-4 py-3 text-center">
       <div className="eyebrow mb-1">{label}</div>
       <div className={`numeric ${small ? "text-section" : "text-section"}`}>
         {value}
@@ -397,7 +399,7 @@ function MiniWithTrend({
 }) {
   const trend = computeTrendChip(current, previous, newLabel);
   return (
-    <div className="bg-bg-2 px-4 py-3 text-center">
+    <div className="bg-(--inset) px-4 py-3 text-center">
       <div className="eyebrow mb-1">{label}</div>
       <div className="numeric text-section">
         {value}

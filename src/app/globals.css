@@ -372,6 +372,8 @@ html:has(.theme-root[data-theme="grafit"]) {
 
   --hq-weight: 600; /* "HQ" i navnet og stemmemærket // HQ */
   --domain-stroke: none;
+  --inset: var(--chip); /* felt inde i et kort: chipfyld, ikke en ny flade */
+  --card-bleed: -6px;   /* kort står 14 px fra kanten på telefon, tekst 20 px */
   --chart-ink: var(--fg); /* grafens linje er blæk; domænet er bånd og prik */
   --page-rule: transparent; /* ingen linje under sidehovedet */
 
@@ -485,6 +487,8 @@ html:has(.theme-root[data-theme="nat"]) {
   --hq-weight:   500;
   --domain-stroke: initial;
   --chart-ink:   initial;
+  --inset:       var(--bg-2);
+  --card-bleed:  initial;
   --page-rule:   initial;
   --seg-on:      initial;
   --seg-shadow:  initial;
@@ -833,10 +837,12 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
  * Glas (DESIGN.md, The Glass Rule) — det eneste sted slør, kortskygge
  * og glød kommer fra. Glas ligger kun direkte på fladen eller figuren,
  * aldrig på glas, og højst seks slørede flader er synlige ad gangen.
- * I Nord er glas-tokens slået fra, så .glass er et fladt kort.
+ * I Nord er glas-tokens slået fra, så .glass er et fladt kort magen til
+ * .surface-2. Sider, som både Nord (MakeIt Ung) og Glas ser, bruger
+ * derfor kun klasser, der er ens i Nord.
  * ---------------------------------------------------------------- */
 .glass {
-  background: var(--card, var(--bg-2));
+  background: var(--card, var(--card-solid));
   border: 1px solid var(--card-edge, var(--line));
   border-radius: var(--glass-r, var(--r-card));
   box-shadow: var(--card-shadow, none);
@@ -848,11 +854,11 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 
 /* The Solid Fallback Rule: kortet skal kunne læses uden slør. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: var(--bg-2); }
+  .glass { background: var(--card-solid); }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass {
-    background: var(--bg-2);
+    background: var(--card-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -884,6 +890,12 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   color: var(--fg);
   font-weight: 500;
   box-shadow: var(--seg-shadow, none);
+}
+
+/* Kort står tættere på kanten end tekst på telefon (DESIGN.md, Layout).
+ * 0 i Nord. */
+@media (max-width: 47.99rem) {
+  .card-bleed { margin-inline: var(--card-bleed, 0); }
 }
 
 /* Chip: fyld inde i et glaskort i stedet for et nyt slør. */

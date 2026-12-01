@@ -173,7 +173,7 @@ export default function StartProgramButton({
       ) : null}
       {error ? (
         <p
-          className="rounded-md border border-danger/40 bg-danger/15 px-2 py-1 text-meta text-danger"
+          className="rounded-tile border border-danger/40 bg-danger/15 px-2 py-1 text-meta text-danger"
           role="alert"
         >
           <span>{errorLabel(error)}</span>

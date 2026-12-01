@@ -5,6 +5,9 @@
  */
 const MOVED = [
   "/dashboard",
+  // Træn ses også af MakeIt Ung, som bliver i Nord: siden bruger kun
+  // klasser, der er ens i Nord.
+  "/coaching",
   // Hele HRV-afsnittet deler det segmenterede valg, så det flytter samlet.
   "/hrv",
   "/hrv/trends",

@@ -121,13 +121,16 @@ describe("named rules (DESIGN.md)", () => {
   });
 
   it("The Solid Fallback Rule: .glass reads as card-solid without blur, with less transparency and with more contrast", () => {
-    expect(css).toMatch(/@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\) \{\s*\.glass \{ background: var\(--bg-2\); \}/);
+    expect(css).toMatch(/@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\) \{\s*\.glass \{ background: var\(--card-solid\); \}/);
     expect(css).toMatch(
-      /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\) \{\s*\.glass \{\s*background: var\(--bg-2\);\s*-webkit-backdrop-filter: none;\s*backdrop-filter: none;/,
+      /@media \(prefers-reduced-transparency: reduce\), \(prefers-contrast: more\) \{\s*\.glass \{\s*background: var\(--card-solid\);\s*-webkit-backdrop-filter: none;\s*backdrop-filter: none;/,
     );
     expect(css).toMatch(/@media \(prefers-contrast: more\) \{\s*\.glass \{ border-color: var\(--line-bright\); \}/);
-    expect(glas["--bg-2"]).toBe("#E6E6E9");
-    expect(grafit["--bg-2"]).toBe("#0D0F11");
+    expect(glas["--card-solid"]).toBe("#E6E6E9");
+    expect(grafit["--card-solid"]).toBe("#0D0F11");
+    // In Nord a .glass is the flat white card: the same as .surface-2.
+    expect(nord["--card"]).toBe("initial");
+    expect(nord["--card-solid"]).toBe("var(--bg)");
   });
 
   it("The Lit Numbers Rule: glow is a token, off in Glas and Nord, on in Grafit", () => {
@@ -176,6 +179,10 @@ const BLUR_BUDGET: Record<string, Record<string, number>> = {
     "components/hrv/HrvSubNav.tsx": 1, // det segmenterede valg
     "components/hrv/HrvBandHero.tsx": 1, // målerens skive
     "components/hrv/HrvTodayDetail.tsx": 1, // 14 nætter
+    "components/app/MobileTabBar.tsx": 1,
+  },
+  "/coaching": {
+    "app/(app)/coaching/page.tsx": 1, // det aktive program
     "components/app/MobileTabBar.tsx": 1,
   },
   "/glas": {

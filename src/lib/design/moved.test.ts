@@ -9,11 +9,11 @@ const hrvLayout = readFileSync(new URL("../../app/(app)/hrv/layout.tsx", import.
 const viewport = readFileSync(new URL("./glas-viewport.ts", import.meta.url), "utf8");
 
 describe("moved surfaces (DESIGN.md)", () => {
-  it("moves I dag and the whole HRV section, and nothing else yet", () => {
-    for (const p of ["/dashboard", "/hrv", "/hrv/trends", "/hrv/insights", "/hrv/learn", "/hrv/learn/adaptive"]) {
+  it("moves I dag, Træn and the whole HRV section, and nothing else yet", () => {
+    for (const p of ["/dashboard", "/coaching", "/hrv", "/hrv/trends", "/hrv/insights", "/hrv/learn", "/hrv/learn/adaptive"]) {
       expect(isMovedRoute(p)).toBe(true);
     }
-    for (const p of ["/coaching", "/mind", "/nutrition", "/dashboard/x", "/session/1", "/", null, undefined]) {
+    for (const p of ["/program/STR-12", "/train", "/mind", "/nutrition", "/dashboard/x", "/session/1", "/", null, undefined]) {
       expect(isMovedRoute(p)).toBe(false);
     }
   });
