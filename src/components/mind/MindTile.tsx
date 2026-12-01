@@ -48,7 +48,7 @@ export default async function MindTile({
     <Link
       href="/mind"
       data-domain="mind"
-      className="block surface-2 rounded-xl px-5 py-4 lift"
+      className="block surface-2 px-5 py-4 lift"
       style={{ borderColor: "var(--line-bright)" }}
     >
       <div className="flex items-center gap-3">

@@ -34,7 +34,7 @@ export default function CirkelPostForm({
   }
 
   return (
-    <form action={handleSubmit} className="space-y-4 rounded-2xl border hairline bg-bg-2/30 p-5">
+    <form action={handleSubmit} className="space-y-4 rounded-card border hairline bg-(--soft-card) p-5">
       <input type="hidden" name="cirkel_id" value={cirkelId} />
       <input type="hidden" name="share_mind_check" value={share ? "1" : "0"} />
 
@@ -48,7 +48,7 @@ export default function CirkelPostForm({
         rows={4}
         required
         placeholder={t("placeholder")}
-        className="w-full rounded-xl bg-bg/60 border hairline px-4 py-3 text-copy resize-none focus:outline-none focus:border-fg/40"
+        className="w-full rounded-tile bg-bg/60 border hairline px-4 py-3 text-copy resize-none focus:outline-none focus:border-fg/40"
       />
       <div className="flex items-center justify-between text-micro text-fg-dim">
         <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -64,7 +64,7 @@ export default function CirkelPostForm({
       </div>
 
       {error ? (
-        <div role="alert" className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-copy text-danger">
+        <div role="alert" className="alert-danger px-4 py-3 text-copy text-danger">
           {error}
         </div>
       ) : null}
@@ -77,7 +77,7 @@ export default function CirkelPostForm({
           onClick={(e) => {
             if (pending) e.preventDefault();
           }}
-          className="inline-flex items-center justify-center bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity disabled:opacity-40 aria-disabled:opacity-40"
+          className="inline-flex items-center justify-center rounded-control bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity disabled:opacity-40 aria-disabled:opacity-40"
         >
           {pending ? t("sending") : saved ? t("sent") : t("submit")}
         </button>

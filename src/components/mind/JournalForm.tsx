@@ -56,7 +56,7 @@ export default function JournalForm({
         <input type="hidden" name="prompt_key" value={prompt.key} />
         <input type="hidden" name="prompt_text" value={prompt.text} />
 
-        <div className="rounded-2xl border hairline bg-bg-2/40 p-5">
+        <div className="rounded-card border hairline bg-(--soft-card) p-5">
           <div className="eyebrow mb-2">{t("promptEyebrow")}</div>
           <p className="font-display text-section">{prompt.text}</p>
         </div>
@@ -69,7 +69,7 @@ export default function JournalForm({
           rows={10}
           required
           placeholder={t("placeholder")}
-          className="w-full rounded-2xl bg-bg-2/60 border hairline px-5 py-4 text-copy resize-none focus:outline-none focus:border-fg/40"
+          className="w-full rounded-card bg-bg-2/60 border hairline px-5 py-4 text-copy resize-none focus:outline-none focus:border-fg/40"
         />
         <div className="flex items-center justify-between text-fg-dim text-micro">
           <span>{t("helper")}</span>
@@ -77,7 +77,7 @@ export default function JournalForm({
         </div>
 
         {error ? (
-          <div role="alert" className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-copy text-danger">
+          <div role="alert" className="alert-danger px-4 py-3 text-copy text-danger">
             {error}
           </div>
         ) : null}
@@ -90,7 +90,7 @@ export default function JournalForm({
             onClick={(e) => {
               if (pending) e.preventDefault();
             }}
-            className="inline-flex items-center justify-center bg-fg text-bg px-7 py-3.5 text-copy font-medium hover:opacity-90 transition-opacity disabled:opacity-40 aria-disabled:opacity-40"
+            className="inline-flex items-center justify-center rounded-control bg-fg text-bg px-7 py-3.5 text-copy font-medium hover:opacity-90 transition-opacity disabled:opacity-40 aria-disabled:opacity-40"
           >
             {pending ? t("saving") : saved ? t("update") : t("save")}
           </button>

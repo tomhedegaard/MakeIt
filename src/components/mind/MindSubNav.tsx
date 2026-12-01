@@ -5,11 +5,17 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Container from "@/components/Container";
 import { cn } from "@/lib/utils";
+import { isMovedRoute } from "@/lib/design/moved";
+import { useYouth } from "@/components/youth/YouthContext";
 
 /**
  * `MindSubNav` — the Mind pages, reachable from inside Mind (same pattern
  * as HrvSubNav). The active link underlines in the mind domain colour.
  * Hidden on onboarding, where the disclaimer must be read first.
+ *
+ * Glas og Grafit (DESIGN.md): seven links do not fit a segmented control,
+ * so they are a scrolling row of pills and the active one is a chip. A
+ * young account stays in Nord and keeps the underlined links.
  */
 
 const LINKS = [
@@ -25,10 +31,11 @@ const LINKS = [
 export default function MindSubNav() {
   const pathname = usePathname();
   const t = useTranslations("Mind.nav");
+  const glas = !useYouth() && isMovedRoute(pathname);
   if (pathname?.startsWith("/mind/onboarding")) return null;
 
   return (
-    <div className="border-b hairline">
+    <div className={glas ? "pt-2" : "border-b hairline"}>
       <Container>
         <nav
           aria-label={t("aria")}
@@ -36,7 +43,7 @@ export default function MindSubNav() {
           className="-mx-5 px-5 md:mx-0 md:px-0 overflow-x-auto [mask-image:linear-gradient(to_right,#000_80%,transparent)] md:[mask-image:none]"
           style={{ scrollbarWidth: "none" }}
         >
-          <ul className="flex items-center gap-5 pr-12 md:pr-0 text-meta whitespace-nowrap">
+          <ul className={cn("flex items-center pr-12 md:pr-0 text-meta whitespace-nowrap", glas ? "gap-1" : "gap-5")}>
             {LINKS.map((link) => {
               const active =
                 link.href === "/mind"
@@ -49,9 +56,11 @@ export default function MindSubNav() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "inline-flex min-h-11 items-center transition-colors duration-200 ease-out",
-                      active
-                        ? "text-fg underline underline-offset-4 decoration-2 decoration-domain"
-                        : "text-fg-dim hover:text-fg",
+                      glas
+                        ? cn("rounded-control px-3.5", active ? "chip text-fg font-medium" : "text-fg-dim hover:text-fg")
+                        : active
+                          ? "text-fg underline underline-offset-4 decoration-2 decoration-domain"
+                          : "text-fg-dim hover:text-fg",
                     )}
                   >
                     {t(link.key)}

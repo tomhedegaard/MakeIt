@@ -88,7 +88,7 @@ export default function MindFirstTimeTour() {
         <button
           type="button"
           onClick={next}
-          className="inline-flex items-center justify-center bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity"
+          className="inline-flex items-center justify-center rounded-control bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity"
         >
           {isLast ? t("begin") : t("next")}
         </button>

@@ -44,13 +44,13 @@ const Switch = forwardRef<
       <span
         aria-hidden
         className={cn(
-          "relative block h-7 w-12 border transition-colors duration-200 ease-out motion-reduce:transition-none",
+          "relative block h-7 w-12 rounded-control border transition-colors duration-200 ease-out motion-reduce:transition-none",
           checked ? "bg-fg border-fg" : "bg-bg border-line-strong",
         )}
       >
         <span
           className={cn(
-            "absolute left-0 top-0.5 size-[22px] transition-transform duration-200 ease-out motion-reduce:transition-none",
+            "absolute left-0 top-0.5 size-[22px] rounded-control transition-transform duration-200 ease-out motion-reduce:transition-none",
             checked ? "translate-x-[23px] bg-bg" : "translate-x-[2px] bg-fg-dim",
           )}
         />

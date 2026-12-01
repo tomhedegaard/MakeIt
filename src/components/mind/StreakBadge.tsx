@@ -14,8 +14,8 @@ export default function StreakBadge({
   longestLabel: string;
 }) {
   return (
-    <div className="inline-flex items-baseline gap-3 border hairline bg-bg-2/40 px-4 py-2">
-      <span className="font-display text-section tabular-nums text-domain">{current}</span>
+    <div className="inline-flex items-baseline gap-3 rounded-tile border hairline bg-(--soft-card) px-4 py-2">
+      <span className="font-display text-section tabular-nums text-[color:var(--domain-text,var(--domain))] lit">{current}</span>
       <span className="text-fg-dim text-meta">{currentLabel}</span>
       {longest > current ? (
         <span className="text-fg-dim text-micro">

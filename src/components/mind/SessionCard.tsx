@@ -17,7 +17,7 @@ export default function SessionCard({
   return (
     <Link
       href={`/mind/sessions/${session.slug}`}
-      className="block rounded-2xl border hairline bg-bg-2/30 hover:bg-bg-2/60 transition-colors p-5 space-y-3 group"
+      className="block rounded-card border hairline bg-(--soft-card) hover:bg-bg-2/60 transition-colors p-5 space-y-3 group"
     >
       <div className="flex items-baseline justify-between">
         <div className="eyebrow eyebrow-domain">
@@ -34,7 +34,7 @@ export default function SessionCard({
         <p className="text-fg-dim text-meta">{session.subtitle}</p>
       ) : null}
       {completed ? (
-        <div className="text-micro text-domain/80 pt-1">{t("completed")}</div>
+        <div className="text-micro text-[color:var(--domain-text,var(--domain))] opacity-80 pt-1">{t("completed")}</div>
       ) : null}
     </Link>
   );

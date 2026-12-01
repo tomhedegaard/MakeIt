@@ -373,6 +373,9 @@ html:has(.theme-root[data-theme="grafit"]) {
   --hq-weight: 600; /* "HQ" i navnet og stemmemærket // HQ */
   --domain-stroke: none;
   --inset: var(--chip); /* felt inde i et kort: chipfyld, ikke en ny flade */
+  --soft-card: var(--card-solid); /* Nords svage kort er et fast kort her */
+  --domain-text: var(--fg); /* domænefarve er aldrig tekst (The Dot Rule) */
+  --alert-base: var(--card-solid); /* en alert står på et kort, ikke på fladen */
   --card-bleed: -6px;   /* kort står 14 px fra kanten på telefon, tekst 20 px */
   --chart-ink: var(--fg); /* grafens linje er blæk; domænet er bånd og prik */
   --page-rule: transparent; /* ingen linje under sidehovedet */
@@ -488,6 +491,9 @@ html:has(.theme-root[data-theme="nat"]) {
   --domain-stroke: initial;
   --chart-ink:   initial;
   --inset:       var(--bg-2);
+  --soft-card:   color-mix(in oklab, var(--bg-2) 30%, transparent);
+  --domain-text: initial;
+  --alert-base:  initial;
   --card-bleed:  initial;
   --page-rule:   initial;
   --seg-on:      initial;
@@ -896,6 +902,17 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
  * 0 i Nord. */
 @media (max-width: 47.99rem) {
   .card-bleed { margin-inline: var(--card-bleed, 0); }
+}
+
+/* Fejlbesked. Statusfarve som tekst holder kun AA på et kort, så i Glas
+ * og Grafit ligger tonen oven på card-solid; i Nord er den som før. */
+.alert-danger {
+  border: 1px solid color-mix(in oklab, var(--danger) 30%, transparent);
+  border-radius: var(--r-tile);
+  background:
+    linear-gradient(color-mix(in oklab, var(--danger) 5%, transparent) 0 0),
+    var(--alert-base, transparent);
+  color: var(--danger);
 }
 
 /* Chip: fyld inde i et glaskort i stedet for et nyt slør. */

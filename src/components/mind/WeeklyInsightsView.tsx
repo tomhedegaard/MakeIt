@@ -16,7 +16,7 @@ export default function WeeklyInsightsView({
   const t = useTranslations("Mind.weekly");
   return (
     <div className="space-y-10">
-      <section className="rounded-2xl border hairline bg-bg-2/30 p-6 md:p-8 space-y-3">
+      <section className="rounded-card border hairline bg-(--soft-card) p-6 md:p-8 space-y-3">
         <div className="eyebrow">{t("eyebrow")}</div>
         <p className="font-display text-section">{headline}</p>
         <p className="text-fg-dim text-meta">
@@ -26,7 +26,7 @@ export default function WeeklyInsightsView({
 
       <section>
         <h2 className="font-display text-section mb-4">{t("numbers")}</h2>
-        <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-xl overflow-hidden">
+        <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-tile overflow-hidden">
           <MetricCell
             label={t("energy")}
             current={insights.current.energyMedian}
@@ -50,7 +50,7 @@ export default function WeeklyInsightsView({
 
       <section>
         <h2 className="font-display text-section mb-4">{t("activity")}</h2>
-        <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-xl overflow-hidden">
+        <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-tile overflow-hidden">
           <CountCell
             label={t("mindCheck")}
             value={insights.current.mindCheckDays}
@@ -98,7 +98,7 @@ function MetricCell({
 }) {
   const t = useTranslations("Mind.weekly");
   return (
-    <div className="bg-bg-2/40 p-5">
+    <div className="bg-(--soft-card) p-5">
       <div className="eyebrow mb-2">{label}</div>
       <div className="font-display text-section tabular-nums">
         {current === null ? "-" : `${current}/5`}
@@ -131,7 +131,7 @@ function CountCell({
 }) {
   const t = useTranslations("Mind.weekly");
   return (
-    <div className="bg-bg-2/40 p-5">
+    <div className="bg-(--soft-card) p-5">
       <div className="eyebrow mb-2">{label}</div>
       <div className="font-display text-section tabular-nums">
         {value}

@@ -9,7 +9,7 @@ const hrvLayout = readFileSync(new URL("../../app/(app)/hrv/layout.tsx", import.
 const viewport = readFileSync(new URL("./glas-viewport.ts", import.meta.url), "utf8");
 
 describe("moved surfaces (DESIGN.md)", () => {
-  it("moves I dag, Træn, Mad and the whole HRV section, and nothing else yet", () => {
+  it("moves I dag, Træn and the Mad, HRV and Mind sections, and nothing else yet", () => {
     for (const p of [
       "/dashboard", "/coaching",
       "/nutrition", "/nutrition/shopping", "/nutrition/preferences", "/nutrition/setup",
@@ -17,7 +17,8 @@ describe("moved surfaces (DESIGN.md)", () => {
     ]) {
       expect(isMovedRoute(p)).toBe(true);
     }
-    for (const p of ["/program/STR-12", "/train", "/mind", "/community", "/ung/mad", "/dashboard/x", "/session/1", "/", null, undefined]) {
+    for (const p of ["/mind", "/mind/today", "/mind/sessions/box-breathing"]) expect(isMovedRoute(p)).toBe(true);
+    for (const p of ["/program/STR-12", "/train", "/community", "/ung/mad", "/dashboard/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
       expect(isMovedRoute(p)).toBe(false);
     }
   });
@@ -31,6 +32,12 @@ describe("moved surfaces (DESIGN.md)", () => {
   it("keeps MakeIt Ung in Nord: its I dag is not drawn", () => {
     expect(shell).toContain("!youth && isMovedRoute");
     expect(viewport).toMatch(/return youth \? \{\} : GLAS_VIEWPORT;/);
+  });
+
+  it("keeps the Mind sub-navigation in Nord for a young account", () => {
+    const nav = readFileSync(new URL("../../components/mind/MindSubNav.tsx", import.meta.url), "utf8");
+    expect(nav).toMatch(/const glas = !useYouth\(\) && isMovedRoute\(pathname\);/);
+    expect(nav).toContain("decoration-domain");
   });
 
   it("turns the HRV sub-navigation into the segmented control on a moved page", () => {
