@@ -37,13 +37,13 @@ export default async function PreferencesPage() {
 
       <form action={savePreferencesAction} className="space-y-8">
         {/* Goal */}
-        <section className="surface-2 rounded-xl p-5 lg:p-6 space-y-3">
+        <section className="surface-2 p-5 lg:p-6 space-y-3">
           <div className="eyebrow">{t("goalEyebrow")}</div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {(["cut", "recomp", "maintain", "mass"] as const).map((g) => (
               <label
                 key={g}
-                className="bg-bg-3 border hairline rounded-lg px-3 py-3 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors"
+                className="bg-bg-3 border hairline rounded-tile px-3 py-3 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors"
               >
                 <input
                   type="radio"
@@ -64,13 +64,13 @@ export default async function PreferencesPage() {
         </section>
 
         {/* Diet */}
-        <section className="surface-2 rounded-xl p-5 lg:p-6 space-y-3">
+        <section className="surface-2 p-5 lg:p-6 space-y-3">
           <div className="eyebrow">{t("dietEyebrow")}</div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {(["omnivore", "pescatarian", "vegetarian", "vegan"] as const).map((d) => (
               <label
                 key={d}
-                className="bg-bg-3 border hairline rounded-lg px-3 py-3 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors"
+                className="bg-bg-3 border hairline rounded-tile px-3 py-3 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors"
               >
                 <input
                   type="radio"
@@ -88,7 +88,7 @@ export default async function PreferencesPage() {
         </section>
 
         {/* Cooking & lifestyle */}
-        <section className="surface-2 rounded-xl p-5 lg:p-6 space-y-5">
+        <section className="surface-2 p-5 lg:p-6 space-y-5">
           <div className="eyebrow">{t("kitchenEyebrow")}</div>
 
           <Field label={t("mealsPerDayLabel")} hint={t("mealsPerDayHint")}>
@@ -129,7 +129,7 @@ export default async function PreferencesPage() {
               {(["basic", "intermediate", "advanced"] as const).map((c) => (
                 <label
                   key={c}
-                  className="flex-1 bg-bg-3 border hairline rounded-lg px-3 py-2 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors text-copy"
+                  className="flex-1 bg-bg-3 border hairline rounded-tile px-3 py-2 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors text-copy"
                 >
                   <input
                     type="radio"
@@ -149,7 +149,7 @@ export default async function PreferencesPage() {
               {(["lean", "standard", "premium"] as const).map((b) => (
                 <label
                   key={b}
-                  className="flex-1 bg-bg-3 border hairline rounded-lg px-3 py-2 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors text-copy"
+                  className="flex-1 bg-bg-3 border hairline rounded-tile px-3 py-2 text-center cursor-pointer has-[:checked]:bg-fg has-[:checked]:text-bg has-[:checked]:border-fg transition-colors text-copy"
                 >
                   <input
                     type="radio"
@@ -184,7 +184,7 @@ export default async function PreferencesPage() {
         </section>
 
         {/* Free-text lists */}
-        <section className="surface-2 rounded-xl p-5 lg:p-6 space-y-5">
+        <section className="surface-2 p-5 lg:p-6 space-y-5">
           <div className="eyebrow">{t("listsEyebrow")}</div>
 
           <Field

@@ -76,7 +76,7 @@ export default function MealCard({
             src={meal.imageThumbUrl}
             alt=""
             loading="lazy"
-            className="size-10 rounded-md object-cover shrink-0 hairline border"
+            className="size-10 rounded-tile object-cover shrink-0 hairline border"
           />
         ) : null}
         <div className="flex-1 min-w-0">
@@ -104,7 +104,7 @@ export default function MealCard({
   }
 
   return (
-    <article className="surface-2 rounded-xl overflow-hidden">
+    <article className="surface-2 overflow-hidden">
       <div className="flex flex-col sm:flex-row-reverse">
         {/* Unsplash thumbnail — side image on desktop, hero strip on
             mobile. Compact aspect so the macro info dominates. Click
@@ -155,7 +155,7 @@ export default function MealCard({
                 {meal.kind === "recipe" ? (
                   <>
                     <span className="text-fg-faint" aria-hidden>·</span>
-                    <span className="numeric border hairline-strong px-2 py-0.5 text-micro">
+                    <span className="numeric rounded-control border hairline-strong px-2 py-0.5 text-micro">
                       {t("anchor")}
                     </span>
                   </>

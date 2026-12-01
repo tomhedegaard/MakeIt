@@ -28,7 +28,7 @@ export default async function ShoppingPage() {
     return (
       <Container className="py-6 lg:py-12 max-w-2xl space-y-6">
         <Header t={t} />
-        <section className="surface-2 rounded-2xl p-6 lg:p-10">
+        <section className="surface-2 p-6 lg:p-10">
           <SectionHeader eyebrow={t("noPlanEyebrow")} title={t("noPlanTitle")} />
           <p className="text-fg-dim text-copy max-w-md mb-5">
             {t("noPlanBody")}
@@ -55,7 +55,7 @@ export default async function ShoppingPage() {
     <Container className="py-6 lg:py-12 max-w-3xl space-y-6">
       <Header t={t} />
 
-      <section className="surface-2 rounded-xl px-5 py-4 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      <section className="surface-2 px-5 py-4 flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <div className="flex items-baseline gap-2">
           <span className="numeric text-title">{headlineCount}</span>
           <span className="text-micro text-fg-dim">

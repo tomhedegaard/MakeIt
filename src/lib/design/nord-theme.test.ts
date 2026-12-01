@@ -125,7 +125,7 @@ describe("Nord structure (spec §3, §7)", () => {
     const radii = [...css.matchAll(/[^-]border-radius:\s*([^;]+);/g)].map((m) => m[1].trim());
     expect(radii.length).toBeGreaterThan(0);
     for (const r of radii) {
-      expect(["999px", "50%", "var(--r-control)", "var(--r-tile)", "var(--r-card)", "var(--glass-r, var(--r-card))"]).toContain(r);
+      expect(["999px", "50%", "var(--r-control)", "var(--r-tile)", "var(--r-card)", "var(--r-card) var(--r-card) 0 0", "var(--glass-r, var(--r-card))"]).toContain(r);
     }
   });
 

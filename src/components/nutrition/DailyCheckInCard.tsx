@@ -67,7 +67,7 @@ export default function DailyCheckInCard({
     <>
     <article
       data-domain="food"
-      className="surface-2 rounded-2xl overflow-hidden"
+      className="surface-2 overflow-hidden"
       style={{
         borderColor: isActionable ? "var(--line-bright)" : undefined,
       }}

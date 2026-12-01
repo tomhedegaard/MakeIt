@@ -86,7 +86,7 @@ export default function ShoppingChecklist({
         onConfirm={reset}
       />
       {/* Progress */}
-      <section className="surface-2 rounded-xl px-5 py-4">
+      <section className="surface-2 px-5 py-4">
         <div className="flex items-baseline justify-between mb-2">
           <div className="eyebrow">{t("progress")}</div>
           <span className="numeric text-copy">
@@ -118,7 +118,7 @@ export default function ShoppingChecklist({
         const groupTotal = g.items.length;
         const groupDone = g.items.filter((i) => checked.has(i.key)).length;
         return (
-          <section key={g.category} className="surface-2 rounded-2xl overflow-hidden">
+          <section key={g.category} className="surface-2 overflow-hidden">
             <header className="px-5 py-3 border-b hairline flex items-baseline justify-between">
               <h2 className="font-display text-section">{g.label}</h2>
               <span className="numeric text-micro text-fg-faint">
@@ -175,7 +175,7 @@ export default function ShoppingChecklist({
       })}
 
       {groups.length === 0 ? (
-        <section className="surface-2 rounded-2xl p-8 text-meta text-fg-dim">
+        <section className="surface-2 p-8 text-meta text-fg-dim">
           {t("empty")}
         </section>
       ) : null}

@@ -8,6 +8,12 @@ const MOVED = [
   // Træn ses også af MakeIt Ung, som bliver i Nord: siden bruger kun
   // klasser, der er ens i Nord.
   "/coaching",
+  // Mad: forsiden, indkøb, præferencer og opsætning. MakeIt Ung har sin
+  // egen /ung/mad og kan ikke åbne disse.
+  "/nutrition",
+  "/nutrition/shopping",
+  "/nutrition/preferences",
+  "/nutrition/setup",
   // Hele HRV-afsnittet deler det segmenterede valg, så det flytter samlet.
   "/hrv",
   "/hrv/trends",

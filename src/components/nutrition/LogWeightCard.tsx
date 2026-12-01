@@ -63,13 +63,8 @@ export default function LogWeightCard({
                   <>
                     {" · "}
                     <span
-                      className={
-                        Math.abs(deltaKg) < 0.1
-                          ? "text-fg-faint"
-                          : deltaKg < 0
-                          ? "text-food"
-                          : "text-warn"
-                      }
+                      // Blæk, ikke domæne- eller statusfarve: retningen står i teksten.
+                      className={Math.abs(deltaKg) < 0.1 ? "text-fg-faint" : "text-fg"}
                     >
                       {t("deltaLastWeek", {
                         sign: deltaKg > 0 ? "+" : "",
