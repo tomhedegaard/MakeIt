@@ -35,7 +35,7 @@ export default async function HrvInsightsPage() {
         title={t("title")}
         subtitle={t("subtitle")}
       />
-      <Container className="py-8 lg:py-12 space-y-8">
+      <Container className="pb-8 lg:pb-12 space-y-8">
         <HrvSubNav />
 
         {insight === null ? (

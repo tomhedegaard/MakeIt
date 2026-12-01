@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   bandMaturityForCount,
-  buildBandRangeModel,
+  buildGaugeModel,
   buildHrvBandView,
   isOutOfBand,
   personalWindowStats,
@@ -76,21 +76,38 @@ describe("buildHrvBandView", () => {
   });
 });
 
-describe("buildBandRangeModel", () => {
-  it("omits band / avg / mark while building", () => {
-    const range = buildBandRangeModel(buildHrvBandView(demoBuildingSeries()));
-    expect(range.band).toBeNull();
-    expect(range.avgX).toBeNull();
-    expect(range.markX).toBeNull();
+describe("buildGaugeModel", () => {
+  it("has nothing to show before the first reading", () => {
+    expect(buildGaugeModel(buildHrvBandView(demoEmptySeries()))).toBeNull();
   });
 
-  it("places today's mark and a dashed avg inside a steady band", () => {
-    const range = buildBandRangeModel(buildHrvBandView(demoSteadySeries()));
-    expect(range.band).not.toBeNull();
-    expect(range.band!.width).toBeGreaterThan(2);
-    expect(range.avgX).not.toBeNull();
-    expect(range.markX).not.toBeNull();
-    expect(range.avgX).toBeGreaterThan(range.trackX1);
-    expect(range.avgX).toBeLessThan(range.trackX2);
+  it("shows only this morning while the band is building", () => {
+    const view = buildHrvBandView(demoBuildingSeries());
+    const gauge = buildGaugeModel(view)!;
+    expect(gauge.band).toBeNull();
+    expect(gauge.avgMs).toBeNull();
+    expect(gauge.markMs).toBe(view.latestMs);
+    expect(gauge.maxMs - gauge.minMs).toBeGreaterThanOrEqual(20);
+  });
+
+  it("holds the mark, the average and the whole band inside the scale when steady", () => {
+    const view = buildHrvBandView(demoSteadySeries());
+    const gauge = buildGaugeModel(view)!;
+    expect(gauge.band).toEqual({ lowMs: view.bandLowMs, highMs: view.bandHighMs });
+    expect(gauge.avgMs).toBe(view.avgMs);
+    for (const ms of [view.latestMs!, view.avgMs!, view.bandLowMs!, view.bandHighMs!]) {
+      expect(ms).toBeGreaterThan(gauge.minMs);
+      expect(ms).toBeLessThan(gauge.maxMs);
+    }
+    // One tick per ms on a normal scale, every fifth drawn longer.
+    expect(gauge.ticks).toHaveLength(gauge.maxMs - gauge.minMs + 1);
+    expect(gauge.ticks.filter((t) => t.major).every((t) => t.ms % 5 === 0)).toBe(true);
+  });
+
+  it("thins the ticks on a wide scale instead of drawing a hundred", () => {
+    const view = { ...buildHrvBandView(demoSteadySeries()), latestMs: 140 };
+    const gauge = buildGaugeModel(view)!;
+    expect(gauge.ticks.length).toBeLessThanOrEqual(60);
+    expect(gauge.maxMs).toBeGreaterThan(140);
   });
 });

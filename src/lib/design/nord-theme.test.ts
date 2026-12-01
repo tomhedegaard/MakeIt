@@ -91,9 +91,12 @@ describe("Nord structure (spec §3, §7)", () => {
   });
 
   it("points display and mono at the same family, so no surface can ask for a second font", () => {
-    expect(css).toMatch(/--font-sans:\s*var\(--font-sans-stack\)/);
-    expect(css).toMatch(/--font-display:\s*var\(--font-sans-stack\)/);
-    expect(css).toMatch(/--font-mono:\s*var\(--font-sans-stack\)/);
+    // De tre navne peger på --font-ui, som scopet vælger: Schibsted
+    // Grotesk i Nord (her), Instrument Sans i Glas (glas-theme.test.ts).
+    expect(css).toMatch(/--font-sans:\s*var\(--font-ui\)/);
+    expect(css).toMatch(/--font-display:\s*var\(--font-ui\)/);
+    expect(css).toMatch(/--font-mono:\s*var\(--font-ui\)/);
+    for (const theme of [nord, nat]) expect(theme["--font-ui"]).toBe("var(--font-sans-stack)");
     expect(css).not.toMatch(/--font-display-stack|--font-mono-stack/);
   });
 
@@ -111,14 +114,28 @@ describe("Nord structure (spec §3, §7)", () => {
   });
 
   it("is radius 0: every rounded corner is a token at 0, a circle or a dot", () => {
-    for (const m of css.matchAll(/--radius-[a-z0-9]+:\s*([^;]+);/g)) expect(m[1].trim()).toBe("0");
+    // Hjørner er enten 0 eller et scope-token, og hvert scope-token er 0
+    // i Nord og Nord nat. Glas' værdier holdes af glas-theme.test.ts.
+    for (const m of css.matchAll(/--radius-[a-z0-9]+:\s*([^;]+);/g)) {
+      expect(["0", "var(--r-card)", "var(--r-tile)", "var(--r-control)"]).toContain(m[1].trim());
+    }
+    for (const theme of [nord, nat]) {
+      for (const t of ["--r-control", "--r-card", "--r-tile"]) expect(theme[t]).toBe("0");
+    }
     const radii = [...css.matchAll(/[^-]border-radius:\s*([^;]+);/g)].map((m) => m[1].trim());
     expect(radii.length).toBeGreaterThan(0);
-    for (const r of radii) expect(["0", "999px", "50%"]).toContain(r);
+    for (const r of radii) {
+      expect(["999px", "50%", "var(--r-control)", "var(--r-tile)", "var(--r-card)", "var(--glass-r, var(--r-card))"]).toContain(r);
+    }
   });
 
   it("has no grain, no vignette and no glow (spec §7.2)", () => {
     expect(css).not.toMatch(/\.grain|\.vignette|--glow|--grain-|--vignette-/);
+    // Glød og knapskygge findes kun som tokens, og de er slukket i Nord.
+    for (const theme of [nord, nat]) {
+      expect(theme["--num-glow"]).toBe("none");
+      expect(theme["--btn-shadow"]).toBe("none");
+    }
     expect(layout).not.toMatch(/grain|vignette/);
   });
 

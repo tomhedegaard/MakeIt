@@ -31,7 +31,7 @@ export default function TierBanner({
 
   return (
     <div
-      className="surface-2 rounded-2xl px-5 py-4 flex items-center gap-4 lift"
+      className="surface-2 px-5 py-4 flex items-center gap-4 lift"
       style={{ borderColor: "var(--line-bright)" }}
     >
       <span className="pulse-dot" aria-hidden />

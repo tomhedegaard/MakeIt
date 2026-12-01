@@ -27,8 +27,8 @@ export default function InsightCard({ card }: { card: CorrelationCard }) {
   const label = t(`factor.${card.factor}.label`);
 
   return (
-    <div className="surface-2 rounded-2xl p-5">
-      <div className="text-micro text-domain">
+    <div className="surface-2 max-md:-mx-1.5 p-5">
+      <div className="text-micro text-fg-dim">
         {t(`factor.${card.factor}.framing`)}
       </div>
       <div className="mt-1 font-display text-card text-fg">

@@ -17,7 +17,8 @@ export default function PageHeader({
   right?: React.ReactNode;
 }) {
   return (
-    <div className={cn("border-b hairline", className)}>
+    // Nord: 1 px linje under hovedet. Glas og Grafit: ingen (--page-rule).
+    <div className={cn("border-b border-[color:var(--page-rule,var(--line))]", className)}>
       {/* 32 px mellem sektioner (spec §5) */}
       <Container className="py-8 md:py-12">
         <PageTitle kicker={eyebrow} title={title} action={right} />

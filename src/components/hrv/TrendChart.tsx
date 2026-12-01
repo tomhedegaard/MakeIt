@@ -129,7 +129,8 @@ export default function TrendChart({
           <path
             d={model.baselineBand.path}
             fill="var(--domain, currentColor)"
-            fillOpacity={CHART_CRAFT.bandFillOpacity}
+            // Nord: 10 %. Glas og Grafit: båndet er 20 og 26 % (--band-opacity).
+            style={{ fillOpacity: `var(--band-opacity, ${CHART_CRAFT.bandFillOpacity})` }}
             stroke="none"
           />
         ) : null}
@@ -154,7 +155,8 @@ export default function TrendChart({
           <path
             d={model.meanLinePath}
             fill="none"
-            stroke="var(--domain, currentColor)"
+            // Nord: domænefarve. Glas og Grafit: linjen er blæk (--chart-ink).
+            stroke="var(--chart-ink, var(--domain, currentColor))"
             strokeWidth={CHART_CRAFT.meanStrokeWidth}
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -203,7 +205,7 @@ export default function TrendChart({
       {/* Legend: what the three marks are (spec §6.3 "graf med bånd"). */}
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-micro text-fg-dim" aria-hidden>
         <li className="inline-flex items-center gap-2">
-          <span className="inline-block w-4 border-t-2 border-domain" />
+          <span className="inline-block w-4 border-t-2 border-[color:var(--chart-ink,var(--domain,currentColor))]" />
           {t("legendMean")}
         </li>
         <li className="inline-flex items-center gap-2">

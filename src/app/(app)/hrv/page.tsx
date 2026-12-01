@@ -255,7 +255,7 @@ export default async function HrvPage() {
         title={tPage("title")}
         subtitle={tPage("subtitle")}
       />
-      <Container className="py-8 lg:py-12 space-y-8">
+      <Container className="pb-8 lg:pb-12 space-y-8">
         <HrvSubNav />
 
         {/* V2.5 celebration toasts (spec §5.2, §5.3). HrvWelcomeBonusToast
@@ -288,7 +288,7 @@ export default async function HrvPage() {
         {state.needsReauth ? (
           <div
             role="alert"
-            className="surface-2 rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4"
+            className="surface-2 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4 max-md:-mx-1.5"
             style={{ borderColor: "var(--line-bright)" }}
           >
             <div className="flex-1">
@@ -345,7 +345,7 @@ export default async function HrvPage() {
 
 function StateNotConnected({ t }: { t: PageT }) {
   return (
-    <section className="surface-2 rounded-2xl overflow-hidden">
+    <section className="surface-2 overflow-hidden max-md:-mx-1.5">
       <div className="px-6 py-7 md:px-8 md:py-10 border-b hairline">
         <SectionHeader eyebrow={t("connectEyebrow")} title={t("connectTitle")} />
         <p className="text-fg-dim text-copy max-w-xl">
@@ -399,7 +399,7 @@ function StateWarmingUp({
   t: PageT;
 }) {
   return (
-    <section className="surface-2 rounded-2xl overflow-hidden">
+    <section className="surface-2 overflow-hidden max-md:-mx-1.5">
       <div className="px-6 py-5 md:px-8 border-b hairline flex items-center gap-2">
         <span className="pulse-dot" />
         <span className="eyebrow">{t("warmingUp.eyebrow")}</span>
@@ -450,7 +450,7 @@ function StateActive({
     : null;
 
   return (
-    <section className="surface-2 rounded-2xl overflow-hidden">
+    <section className="surface-2 overflow-hidden max-md:-mx-1.5">
       <div className="px-6 py-5 md:px-8 border-b hairline flex items-center gap-2">
         <span className="pulse-dot" />
         <span className="eyebrow">{t("active.eyebrow")}</span>
@@ -504,7 +504,7 @@ function StateActive({
 
 function StatePendingFirstSync({ provider, t }: { provider: string; t: PageT }) {
   return (
-    <section className="surface-2 rounded-2xl px-6 py-8 md:px-8 md:py-10">
+    <section className="surface-2 px-6 py-8 md:px-8 md:py-10 max-md:-mx-1.5">
       <SectionHeader
         eyebrow={t("pending.eyebrow")}
         title={t("pending.title", { provider })}

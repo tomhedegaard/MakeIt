@@ -26,6 +26,7 @@ const COPY: HrvBandCopy = {
   legendBand: "Dit bånd",
   legendAvg: "Dit snit",
   rangeLabel: "Personligt normalområde",
+  belowBand: "under dit bånd",
 };
 
 function render(series: ReturnType<typeof demoSteadySeries>) {
@@ -59,16 +60,29 @@ describe("HrvBandHero states", () => {
     expect(html).not.toContain("data-engine-cue");
   });
 
-  it("steady shows Lav, the personal band, dashed avg and the engine sentence", () => {
+  it("steady shows Lav, the gauge with band, average and mark, and the engine sentence", () => {
     const html = render(demoSteadySeries());
     expect(html).toContain('data-hrv-band="steady"');
     expect(html).toContain('data-qualitative="lav"');
     expect(html).toContain(">Lav<");
-    expect(html).toContain("data-hrv-band-range");
-    expect(html).toContain('stroke-dasharray="3 3"');
+    expect(html).toContain("under dit bånd");
+    expect(html).toContain("data-hrv-gauge");
+    expect(html).toContain("data-gauge-band");
+    expect(html).toContain("data-gauge-avg");
+    expect(html).toContain("data-gauge-mark");
     expect(html).toContain('data-engine-cue="below"');
     expect(html).toContain("Motoren letter dagens squat-topsæt.");
     expect(html).toContain("ikke en diagnose");
+  });
+
+  // DESIGN.md, Måleren: the gauge is decoration; it never shows a score.
+  it("writes the reading in words under the gauge: band and average in ms", () => {
+    const view = buildHrvBandView(demoSteadySeries());
+    const html = render(demoSteadySeries());
+    expect(html).toMatch(new RegExp(`Dit snit <span[^>]*>${view.avgMs} ms<`));
+    expect(html).toMatch(/<svg[^>]*aria-hidden="true"[^>]*data-hrv-gauge/);
+    // No score: nothing on screen reads as a percentage or "x/100".
+    expect(html).not.toMatch(/>[^<]*(\d\s*%|\/\s*100)[^<]*</);
   });
 
   it("states the normal range in ms, on screen and in the band's label", () => {

@@ -25,7 +25,7 @@ export default async function HrvLearnPage() {
         title={t("title")}
         subtitle={t("subtitle")}
       />
-      <Container className="py-8 lg:py-12 space-y-10">
+      <Container className="pb-8 lg:pb-12 space-y-10">
         <HrvSubNav />
 
         <article className="max-w-prose space-y-12">

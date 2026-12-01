@@ -33,7 +33,7 @@ describe("MorningSignal", () => {
 
   it("uses a domain kicker, one big number, a why-line and a full sentence for screen readers", () => {
     expect(html).toContain("eyebrow eyebrow-domain");
-    expect(html).toMatch(/numeric text-title[^"]*"[^>]*>1\.312/);
+    expect(html).toMatch(/numeric text-section[^"]*"[^>]*>1\.312/);
     expect(html).toContain("af 2.740 kcal");
     expect(html).toContain("Træningsdag · 96 af 182 g protein");
     expect(html).toContain("Dit normalområde 54 til 68 ms");

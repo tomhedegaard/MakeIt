@@ -41,7 +41,14 @@ export function tabsFor(youth: YouthClaims | null): Tab[] {
   );
 }
 
-export default function MobileTabBar({ youth = null }: { youth?: YouthClaims | null }) {
+export default function MobileTabBar({
+  youth = null,
+  float = false,
+}: {
+  youth?: YouthClaims | null;
+  /** Glas og Grafit: a floating glass pill over the scrollport (DESIGN.md). */
+  float?: boolean;
+}) {
   const pathname = usePathname();
   const t = useTranslations("Nav");
   const barRef = useRef<HTMLElement>(null);
@@ -55,7 +62,10 @@ export default function MobileTabBar({ youth = null }: { youth?: YouthClaims | n
         document.documentElement.style.removeProperty("--tabbar-stack");
         return;
       }
-      const height = Math.ceil(el.getBoundingClientRect().height);
+      // In-flow the stack is the bar's own height; floating it is everything
+      // from the bar's top edge to the bottom of the viewport.
+      const rect = el.getBoundingClientRect();
+      const height = Math.ceil(float ? window.innerHeight - rect.top : rect.height);
       document.documentElement.style.setProperty("--tabbar-stack", `${height}px`);
     };
 
@@ -70,15 +80,15 @@ export default function MobileTabBar({ youth = null }: { youth?: YouthClaims | n
       window.removeEventListener("orientationchange", apply);
       document.documentElement.style.removeProperty("--tabbar-stack");
     };
-  }, []);
+  }, [float]);
 
   return (
     <nav
       ref={barRef}
-      className="tabbar relative inset-auto w-full shrink-0 lg:hidden"
+      className={float ? "tabbar tabbar-float lg:hidden" : "tabbar relative inset-auto w-full shrink-0 lg:hidden"}
       aria-label={t("shell.mainNav")}
     >
-      <div className="tabbar-row">
+      <div className={float ? "tabbar-row glass glass-pill" : "tabbar-row"}>
         {tabsFor(youth).map((tab) => {
           const active =
             tab.href === "/dashboard"

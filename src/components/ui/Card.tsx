@@ -32,7 +32,7 @@ export default function Card({
       "data-card": variant,
       "data-domain": domain,
       className: cn(
-        "bg-bg-2 p-5 border",
+        "bg-bg-2 p-5 border rounded-card",
         variant === "primary" ? "border-line-strong" : "border-line",
         className,
       ),

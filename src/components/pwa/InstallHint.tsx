@@ -71,7 +71,7 @@ export default function InstallHint() {
   }
 
   return (
-    <aside className="surface-2 rounded-xl px-5 py-4">
+    <aside className="surface-2 px-5 py-4">
       <div className="eyebrow mb-1.5">{t("eyebrow")}</div>
       <div className="text-copy mb-1">{t("title")}</div>
       <p className="text-meta text-fg-dim">

@@ -23,7 +23,7 @@ export default function HrvTrendsEmpty({
   return (
     <section
       data-hrv-trends="empty"
-      className="surface-2 rounded-2xl overflow-hidden"
+      className="surface-2 max-md:-mx-1.5 overflow-hidden"
     >
       <div className="px-6 py-7 md:px-8 md:py-10 border-b hairline">
         <SectionHeader eyebrow={eyebrow} title={title} />

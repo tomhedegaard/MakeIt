@@ -1,9 +1,9 @@
 import ChartEmptyFrame from "@/components/ui/ChartEmptyFrame";
-import HrvBandRange from "@/components/hrv/HrvBandRange";
+import HrvGauge from "@/components/hrv/HrvGauge";
 import { ReadyMark } from "@/components/brand/MakeItMark";
 import { readyLevel } from "@/lib/hrv/band";
 import {
-  buildBandRangeModel,
+  buildGaugeModel,
   type HrvBandView,
   type QualitativeBand,
 } from "@/lib/hrv/band";
@@ -25,11 +25,15 @@ export type HrvBandCopy = {
   legendBand: string;
   legendAvg: string;
   rangeLabel: string;
+  /** "under dit bånd": said after "Lav" when the night fell below the band. */
+  belowBand: string;
 };
 
 /**
- * Daily Heart hero: large HRV, Ro/Midt/Lav, personal band, engine cue.
- * Heart ink only on the data marks; the page carries the "Hjerte" kicker.
+ * Daily Heart hero (DESIGN.md, Måleren): the gauge over the figure's chest,
+ * this morning's HRV in a glass disc, and under it the reading in words:
+ * Ro/Midt/Lav, the personal band and the average. The words carry the
+ * content; the gauge is decoration for screen readers.
  */
 export default function HrvBandHero({
   view,
@@ -41,7 +45,7 @@ export default function HrvBandHero({
   /** Off when HQ's note sits in its own fortællebånd below the hero. */
   showEngineCue?: boolean;
 }) {
-  const range = buildBandRangeModel(view);
+  const gauge = buildGaugeModel(view);
   const hasRange = view.bandLowMs != null && view.bandHighMs != null;
   // "Dit normalområde 54–68 ms": the band in numbers, seen and spoken.
   const rangeText = hasRange
@@ -55,13 +59,9 @@ export default function HrvBandHero({
     .filter(Boolean)
     .join(". ");
 
-  return (
-    <section
-      data-hrv-band={view.state}
-      data-domain="heart"
-      className="surface-2 rounded-2xl overflow-hidden"
-    >
-      {view.state === "empty" ? (
+  if (view.state === "empty" || !gauge) {
+    return (
+      <section data-hrv-band={view.state} data-domain="heart" className="surface-2 overflow-hidden max-md:-mx-1.5">
         <div className="px-6 py-8 md:px-8 md:py-10">
           <h2 className="font-display text-section mb-3">
             {copy.emptyTitle}
@@ -73,88 +73,73 @@ export default function HrvBandHero({
             <ChartEmptyFrame />
           </div>
         </div>
-      ) : (
-        <div className="px-6 py-8 md:px-8 md:py-10">
-          <div className="eyebrow mb-2">{copy.latest}</div>
-          <div className="flex items-end gap-x-8 gap-y-3 flex-wrap">
-            <div className="numeric text-hero md:text-hero-lg">
-              {view.latestMs ?? "-"}
-              <span className="text-fg-dim text-section ml-2">
-                {copy.unit}
-              </span>
-            </div>
-            {view.qualitative ? (
-              <p
-                data-qualitative={view.qualitative}
-                className="inline-flex items-center gap-3 font-display text-title"
-              >
-                {/* The MakeIt A as the readiness meter (docs/BRAND_MARK.md). */}
-                <ReadyMark level={readyLevel(view.qualitative)} label="" className="h-[0.7em] text-domain" />
-                {copy.qualitative[view.qualitative]}
-              </p>
-            ) : (
-              <p className="text-meta text-fg-dim max-w-[12rem]">
-                {copy.buildingNights}
-              </p>
-            )}
-          </div>
-
-          {view.state === "building" ? (
-            <p className="text-fg-dim text-copy mt-5 max-w-md">
-              {copy.buildingBody}
-            </p>
-          ) : (
-            <div className="mt-8 max-w-2xl space-y-3">
-              <p data-hrv-normal-range className="text-copy text-fg-body">
-                {copy.steadyEyebrow}
-                {rangeText ? (
-                  <>
-                    {" "}
-                    <span className="numeric font-medium text-fg">{rangeText}</span>
-                  </>
-                ) : null}
-              </p>
-              <div className="-mx-5">
-                <HrvBandRange
-                  model={range}
-                  label={rangeAria}
-                  lowMs={view.bandLowMs}
-                  highMs={view.bandHighMs}
-                />
-              </div>
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-micro text-fg-dim">
-                <li className="inline-flex items-center gap-1.5">
-                  <span aria-hidden className="size-2.5 rounded-full bg-domain" />
-                  {copy.latest}
-                </li>
-                <li className="inline-flex items-center gap-1.5">
-                  <span aria-hidden className="h-2.5 w-4 bg-domain-tint border border-domain-line" />
-                  {copy.legendBand}
-                </li>
-                <li className="inline-flex items-center gap-1.5">
-                  <span aria-hidden className="h-3 border-l border-dashed border-domain" />
-                  {copy.legendAvg}
-                  {view.avgMs != null ? ` · ${view.avgMs} ${copy.unit}` : ""}
-                </li>
-              </ul>
-            </div>
-          )}
-
-          {showEngineCue && view.engineCue ? (
-            <p
-              data-engine-cue={view.engineCue}
-              className="text-copy text-fg-dim mt-6 max-w-lg"
-            >
-              {view.engineCue === "below" ? copy.engineBelow : copy.engineAbove}
-            </p>
-          ) : null}
+        <div className="px-6 py-3 md:px-8 border-t hairline">
+          <p className="text-meta text-fg-dim">{copy.disclaimer}</p>
         </div>
-      )}
+      </section>
+    );
+  }
 
-      <div className="px-6 py-3 md:px-8 border-t hairline">
-        <p className="text-meta text-fg-dim">
-          {copy.disclaimer}
-        </p>
+  return (
+    <section data-hrv-band={view.state} data-domain="heart" className="relative isolate text-center">
+      {/* Figuren som nærbillede: måleren ligger over brystet. Pynt, tonet
+          ud i top og bund. Desktop er ikke tegnet, så dér vises den ikke. */}
+      <div aria-hidden className="figure-crop absolute -inset-x-5 -top-2 -z-10 h-69 lg:hidden">
+        <div className="figure -top-108 left-1/2 w-190 -translate-x-[47%]" />
+      </div>
+
+      <div className="relative mx-auto size-66" role="img" aria-label={rangeAria}>
+        <HrvGauge model={gauge} className="absolute inset-0 size-full overflow-visible" />
+        <div className="glass absolute inset-12.5 grid place-content-center rounded-full">
+          <span className="text-meta text-fg-dim">{copy.latest}</span>
+          <span>
+            <span className="font-display text-hero numeric lit">{view.latestMs}</span>
+            <span className="ml-1 text-card text-fg-dim">{copy.unit}</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        {view.qualitative ? (
+          <p data-qualitative={view.qualitative} className="chip inline-flex h-9 items-center gap-2 pl-3 pr-3.5 text-copy font-medium">
+            {/* The MakeIt A as the readiness meter (docs/BRAND_MARK.md). */}
+            <ReadyMark level={readyLevel(view.qualitative)} label="" className="h-3.5 text-domain" />
+            <span>{copy.qualitative[view.qualitative]}</span>
+            {view.engineCue === "below" ? <span className="font-normal text-fg-dim">· {copy.belowBand}</span> : null}
+          </p>
+        ) : (
+          <p className="chip inline-flex h-9 items-center px-3.5 text-meta text-fg-dim">{copy.buildingNights}</p>
+        )}
+
+        {view.state === "building" ? (
+          <p className="mx-auto mt-3 max-w-md text-copy text-fg-dim">{copy.buildingBody}</p>
+        ) : (
+          <p className="mt-2 text-meta text-fg-dim">
+            <span data-hrv-normal-range>
+              {copy.steadyEyebrow}
+              {rangeText ? (
+                <>
+                  {" "}
+                  <span className="numeric font-medium text-fg">{rangeText}</span>
+                </>
+              ) : null}
+            </span>
+            {view.avgMs != null ? (
+              <>
+                {" · "}
+                {copy.legendAvg} <span className="numeric font-medium text-fg">{view.avgMs} {copy.unit}</span>
+              </>
+            ) : null}
+          </p>
+        )}
+
+        {showEngineCue && view.engineCue ? (
+          <p data-engine-cue={view.engineCue} className="mx-auto mt-4 max-w-lg text-copy text-fg-dim">
+            {view.engineCue === "below" ? copy.engineBelow : copy.engineAbove}
+          </p>
+        ) : null}
+
+        <p className="mt-3 text-meta text-fg-dim">{copy.disclaimer}</p>
       </div>
     </section>
   );

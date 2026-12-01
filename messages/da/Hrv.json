@@ -27,7 +27,8 @@
     "disclaimer": "HRV er et restitutionssignal, ikke en diagnose.",
     "legendBand": "Dit bånd",
     "legendAvg": "Dit snit",
-    "rangeLabel": "Personligt normalområde"
+    "rangeLabel": "Personligt normalområde",
+    "belowBand": "under dit bånd"
   },
   "trends": {
     "eyebrow": "Restitution",
