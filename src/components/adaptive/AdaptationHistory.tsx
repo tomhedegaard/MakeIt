@@ -35,7 +35,7 @@ export default function AdaptationHistory({
     return (
       <section
         aria-labelledby="adaptation-history-heading"
-        className="surface-2 rounded-2xl p-5 lg:p-6 space-y-2"
+        className="surface-2 p-5 lg:p-6 space-y-2"
       >
         <h2 id="adaptation-history-heading" className="font-display text-section">
           Tidligere tilpasninger
@@ -55,7 +55,7 @@ export default function AdaptationHistory({
   return (
     <section
       aria-labelledby="adaptation-history-heading"
-      className="surface-2 rounded-2xl p-5 lg:p-6 space-y-3"
+      className="surface-2 p-5 lg:p-6 space-y-3"
     >
       {/* Fire-once impression telemetry on mount. Tiny client component
           so the rest of this section stays server-rendered. */}

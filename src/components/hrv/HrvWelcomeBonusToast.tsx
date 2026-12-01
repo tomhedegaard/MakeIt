@@ -35,7 +35,7 @@ export function HrvWelcomeBonusToast() {
     <div
       role="status"
       aria-live="polite"
-      className="surface-2 rounded-2xl px-4 py-3 text-copy flex items-center gap-3"
+      className="surface-2 px-4 py-3 text-copy flex items-center gap-3"
       style={{ borderColor: "var(--line-bright)" }}
       data-testid="hrv-welcome-bonus-toast"
     >

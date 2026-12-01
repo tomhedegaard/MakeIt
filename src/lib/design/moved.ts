@@ -4,9 +4,14 @@
  * Føj en rute til listen, når dens skærm er bygget i begge tilstande.
  *
  * MakeIt Ung bliver i Nord (AppShell). Sider, som Ung også kan åbne
- * (Træn, Mind), bruger derfor kun klasser, der er ens i Nord.
+ * (Træn, Mind, Mig, indstillinger), bruger derfor kun klasser, der er ens
+ * i Nord.
  */
-const ROUTES = ["/dashboard", "/coaching", "/community"] as const;
+const ROUTES = [
+  "/dashboard", "/coaching", "/community",
+  // Menu-siderne
+  "/profile", "/settings", "/reps", "/science", "/messages",
+] as const;
 
 /** Hele afsnit: ruten selv og alt under den. */
 const SECTIONS = ["/nutrition", "/hrv", "/mind", "/buddy"] as const;

@@ -314,7 +314,7 @@ function FormCheckBody({
                 <div className="grid gap-3">
                   <button
                     type="button"
-                    className="surface-2 rounded-2xl p-5 text-left lift touch-app"
+                    className="surface-2 p-5 text-left lift touch-app"
                     onClick={() => {
                       if (fileRef.current) {
                         fileRef.current.setAttribute("capture", "environment");
@@ -331,7 +331,7 @@ function FormCheckBody({
 
                   <button
                     type="button"
-                    className="surface-2 rounded-2xl p-5 text-left lift touch-app"
+                    className="surface-2 p-5 text-left lift touch-app"
                     onClick={() => {
                       if (fileRef.current) {
                         fileRef.current.removeAttribute("capture");
@@ -348,7 +348,7 @@ function FormCheckBody({
 
                   <button
                     type="button"
-                    className="surface-2 rounded-2xl p-5 text-left lift touch-app"
+                    className="surface-2 p-5 text-left lift touch-app"
                     onClick={runDemo}
                   >
                     <div className="flex items-center gap-3 mb-1">
@@ -420,7 +420,7 @@ function FormCheckBody({
             <div className="space-y-3">
               <Card title={t("result.cardPos")} items={verdict.pos} kind="pos" />
               <Card title={t("result.cardNeg")} items={verdict.neg} kind="neg" />
-              <div className="surface-2 rounded-lg p-4">
+              <div className="surface-2 p-4">
                 <div className="eyebrow mb-2">{t("result.coachTip")}</div>
                 <p className="text-copy text-fg/90">{verdict.fix}</p>
               </div>
@@ -470,7 +470,7 @@ function QuotaLine({
   return (
     <div
       className={cn(
-        "mb-6 px-3 py-2 rounded-lg surface text-micro flex items-center justify-between gap-3",
+        "mb-6 px-3 py-2 surface text-micro flex items-center justify-between gap-3",
         blocked ? "text-fg" : "text-fg-dim",
       )}
     >
@@ -493,7 +493,7 @@ function UpgradeCta({
     <div className="space-y-3">
       <Link
         href="/reps"
-        className="surface-2 rounded-2xl p-5 block lift touch-app"
+        className="surface-2 p-5 block lift touch-app"
       >
         <div className="flex items-center gap-3 mb-1">
           <SparkIcon />
@@ -560,7 +560,7 @@ function Card({
   kind: "pos" | "neg";
 }) {
   return (
-    <div className="surface-2 rounded-lg p-4">
+    <div className="surface-2 p-4">
       <div className="flex items-center justify-between mb-2">
         <div className="eyebrow">{title}</div>
         <span

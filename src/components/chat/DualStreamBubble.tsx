@@ -32,7 +32,7 @@ export default function DualStreamBubble({
         </span>
       )}
 
-      <div className="max-w-full rounded-2xl border hairline px-4 py-3 bg-bg-2">
+      <div className="max-w-full rounded-tile border hairline px-4 py-3 bg-(--inset)">
         {message.kind === "audio" ? (
           <div data-munk-voice="" className="flex items-center gap-2 text-copy">
             <Mic {...ICON} className="size-4" />

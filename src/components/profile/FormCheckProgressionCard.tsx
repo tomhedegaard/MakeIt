@@ -27,7 +27,7 @@ export default async function FormCheckProgressionCard({
     delta > 0 ? "var(--fg)" : delta < 0 ? "var(--fg-faint)" : "var(--fg-dim)";
 
   return (
-    <div className="surface rounded-xl p-5 md:p-6 mb-5">
+    <div className="rounded-tile border hairline bg-(--inset) p-5 md:p-6 mb-5">
       <div className="grid gap-5 sm:grid-cols-[1fr_auto] items-end">
         <div>
           <div className="eyebrow mb-2">{t("eyebrow")}</div>

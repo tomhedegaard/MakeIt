@@ -1,4 +1,6 @@
-import NarrativeBand from "@/components/ui/NarrativeBand";
+import { glasViewport } from "@/lib/design/glas-viewport";
+import Card from "@/components/ui/Card";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocaleTag } from "@/i18n/config";
 import { dayMonth, demoCalendar } from "@/lib/dates/demo-calendar";
@@ -20,6 +22,9 @@ import {
   repsReasonMessageKey,
 } from "@/lib/i18n/member-bodycopy";
 import RedeemButton from "./RedeemButton";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 type RepsT = Awaited<ReturnType<typeof getTranslations<"Reps">>>;
 
@@ -145,11 +150,11 @@ export default async function RepsPage() {
       />
 
       <Container className="py-8 md:py-12 space-y-10 md:space-y-14">
-        {/* Nord §6.7: saldoen er hero-tallet, venstrestillet under titlen
-            (ikke yderst til højre), med niveau, afstand og progress i mos. */}
-        <section aria-label={t("balance.label")} className="max-w-md">
+        {/* Saldoen er hero-tallet og sidens ene glaskort (DESIGN.md, The
+            Glass Rule): venstrestillet, med niveau, afstand og fremdrift. */}
+        <section aria-label={t("balance.label")} className="glass card-bleed max-w-md p-5">
           <div className="eyebrow mb-2">{t("balance.label")}</div>
-          <div className="numeric text-hero md:text-hero-lg">
+          <div className="numeric text-hero md:text-hero-lg lit">
             {balance.toLocaleString(tag)}
           </div>
           <div className="text-meta text-fg-dim mt-2">
@@ -243,7 +248,7 @@ export default async function RepsPage() {
               {t("transactions.empty")}
             </p>
           ) : (
-            <ul className="divide-y divide-line border hairline rounded-lg overflow-hidden">
+            <ul className="surface-2 card-bleed divide-y hairline overflow-hidden">
               {transactions.map((tx) => {
                 const cat = txCategory(tx.reference_type);
                 const reasonKey = repsReasonMessageKey(tx.reference_type);
@@ -259,7 +264,7 @@ export default async function RepsPage() {
                 return (
                   <li
                     key={tx.id}
-                    className="flex items-center gap-3 px-4 py-3 bg-bg-2/30"
+                    className="flex items-center gap-3 px-4 py-3"
                   >
                     <span className={`inline-block w-2 h-2 rounded-full shrink-0 ${dot}`} />
                     {/* Title on its own line, category and time under it:
@@ -288,8 +293,12 @@ export default async function RepsPage() {
         </section>
 
         <section aria-label={t("how.title")} className="space-y-4">
-          {/* Fortællebånd (spec §6.7): the rule in one line, the list as detail. */}
-          <NarrativeBand title={t("how.title")}>{t("how.band")}</NarrativeBand>
+          {/* Reglen på én linje, listen som detalje. Et almindeligt kort, til
+              fortællebåndet er tegnet (DESIGN.md, Ikke afgjort). */}
+          <Card className="card-bleed">
+            <SectionHeader className="mb-0" title={t("how.title")} />
+            <p className="mt-3 max-w-prose text-copy text-fg-body">{t("how.band")}</p>
+          </Card>
           <ul className="border-t hairline md:grid md:grid-cols-2 md:gap-x-10">
             {how.map((row) => (
               <li key={row.k} className="flex items-baseline gap-4 py-3 border-b hairline">
@@ -311,14 +320,14 @@ export default async function RepsPage() {
             </span>
           </div>
           {rewards.length === 0 ? (
-            <div className="surface-2 rounded-lg p-6 text-meta text-fg-dim">
+            <div className="surface-2 card-bleed p-6 text-meta text-fg-dim">
               {t("shop.empty")}
             </div>
           ) : (
-            <div className="grid gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="card-bleed grid gap-3 md:gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {rewards.map((r) => (
-                <article key={r.id} className="surface-2 rounded-lg p-5 md:p-6 lift flex flex-col">
-                  <div className="numeric text-title mb-1">
+                <article key={r.id} className="surface-2 p-5 md:p-6 lift flex flex-col">
+                  <div className="numeric text-title lit mb-1">
                     {r.costReps.toLocaleString(tag)}
                   </div>
                   <div className="eyebrow mb-3">{t("shop.repsLabel")}</div>
@@ -351,7 +360,7 @@ export default async function RepsPage() {
                 {t("redemptions.total", { count: redemptions.length })}
               </span>
             </div>
-            <ul className="surface-2 rounded-lg divide-y hairline overflow-hidden">
+            <ul className="surface-2 card-bleed divide-y hairline overflow-hidden">
               {redemptions.map((r) => (
                 <li key={r.id} className="px-5 py-3 flex items-center gap-3 sm:gap-4 text-copy">
                   <span className="numeric text-micro text-fg-faint w-14 sm:w-20 shrink-0">
@@ -365,7 +374,7 @@ export default async function RepsPage() {
                     − {r.costReps.toLocaleString(tag)}
                   </span>
                   <span
-                    className="text-micro border hairline-strong px-2 py-0.5 shrink-0"
+                    className="text-micro border hairline-strong rounded-control px-2 py-0.5 shrink-0"
                     style={{
                       color:
                         r.status === "fulfilled" || r.status === "shipped"

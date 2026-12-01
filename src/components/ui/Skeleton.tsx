@@ -13,7 +13,7 @@ export function Skeleton({
     <div
       aria-hidden
       className={cn(
-        "rounded-md bg-fg/5 animate-pulse",
+        "rounded-tile bg-fg/5 animate-pulse",
         className
       )}
     />

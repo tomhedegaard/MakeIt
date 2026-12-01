@@ -29,7 +29,8 @@
     "language": "Sprog",
     "languageValue": "Dansk",
     "theme": "Tema",
-    "themeValue": "Lys (Nord)"
+    "themeValue": "Lys (Nord)",
+    "themeValueAuto": "Følger telefonen"
   },
   "billing": {
     "eyebrow": "Betaling",

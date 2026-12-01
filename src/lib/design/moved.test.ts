@@ -9,7 +9,7 @@ const hrvLayout = readFileSync(new URL("../../app/(app)/hrv/layout.tsx", import.
 const viewport = readFileSync(new URL("./glas-viewport.ts", import.meta.url), "utf8");
 
 describe("moved surfaces (DESIGN.md)", () => {
-  it("moves the five tabs (I dag, Træn, Mad, Mind, Crew) with HRV and buddy, and nothing else yet", () => {
+  it("moves the five tabs, HRV, buddy and the menu pages (Mig, indstillinger, Reps, Forskning, Beskeder), and nothing else yet", () => {
     for (const p of [
       "/dashboard", "/coaching",
       "/nutrition", "/nutrition/shopping", "/nutrition/preferences", "/nutrition/setup",
@@ -20,7 +20,10 @@ describe("moved surfaces (DESIGN.md)", () => {
     for (const p of ["/mind", "/mind/today", "/mind/sessions/box-breathing", "/community", "/buddy", "/buddy/why"]) {
       expect(isMovedRoute(p)).toBe(true);
     }
-    for (const p of ["/program/STR-12", "/train", "/profile", "/messages", "/ung/mad", "/dashboard/x", "/community/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
+    for (const p of ["/profile", "/settings", "/reps", "/science", "/messages"]) {
+      expect(isMovedRoute(p)).toBe(true);
+    }
+    for (const p of ["/program/STR-12", "/train", "/billing", "/form-check", "/coach-school", "/science/feed.xml", "/profile/x", "/ung/mad", "/dashboard/x", "/community/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
       expect(isMovedRoute(p)).toBe(false);
     }
   });
@@ -34,6 +37,21 @@ describe("moved surfaces (DESIGN.md)", () => {
   it("keeps MakeIt Ung in Nord: its I dag is not drawn", () => {
     expect(shell).toContain("!youth && isMovedRoute");
     expect(viewport).toMatch(/return youth \? \{\} : GLAS_VIEWPORT;/);
+  });
+
+  // Mig og indstillinger kan MakeIt Ung åbne, så de må kun bruge klasser,
+  // der er ens i Nord: ingen Tailwind-hjørner, som er 0 i begge systemer.
+  it("keeps the pages a young account can open free of fixed corners", () => {
+    for (const f of [
+      "../../app/(app)/profile/page.tsx",
+      "../../app/(app)/settings/SettingsClient.tsx",
+      "../../components/settings/BodySettingsSection.tsx",
+      "../../components/hrv/HrvSettingsSection.tsx",
+      "../../components/profile/FormCheckProgressionCard.tsx",
+      "../../components/LanguageSelector.tsx",
+    ]) {
+      expect(readFileSync(new URL(f, import.meta.url), "utf8"), f).not.toMatch(/\brounded-(md|lg|xl|2xl|3xl)\b/);
+    }
   });
 
   it("keeps the Mind sub-navigation in Nord for a young account", () => {

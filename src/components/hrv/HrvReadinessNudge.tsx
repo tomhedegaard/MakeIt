@@ -25,7 +25,7 @@ export default function HrvReadinessNudge({ nudge }: Props) {
   return (
     <section
       aria-labelledby="hrv-nudge-heading"
-      className="surface-2 rounded-2xl p-5 lg:p-6 space-y-3"
+      className="surface-2 p-5 lg:p-6 space-y-3"
     >
       <p id="hrv-nudge-heading" className="eyebrow">
         {eyebrow}

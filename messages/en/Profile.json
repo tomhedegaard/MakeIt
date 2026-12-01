@@ -29,7 +29,8 @@
     "language": "Language",
     "languageValue": "Danish",
     "theme": "Theme",
-    "themeValue": "Light (Nord)"
+    "themeValue": "Light (Nord)",
+    "themeValueAuto": "Follows your phone"
   },
   "billing": {
     "eyebrow": "Billing",

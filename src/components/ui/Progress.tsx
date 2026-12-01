@@ -28,7 +28,7 @@ export default function Progress({
       aria-valuemax={max}
       aria-valuenow={value}
       aria-valuetext={valueText}
-      className={cn("h-1 w-full bg-line overflow-hidden", className)}
+      className={cn("h-1 w-full rounded-control bg-line overflow-hidden", className)}
     >
       <div className="h-full w-full origin-left bg-signal transition-transform duration-200 ease-out" style={{ transform: `scaleX(${pct / 100})` }} />
     </div>

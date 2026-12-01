@@ -193,6 +193,10 @@ const BLUR_BUDGET: Record<string, Record<string, number>> = {
     "app/(app)/coaching/page.tsx": 1, // det aktive program
     "components/app/MobileTabBar.tsx": 1,
   },
+  "/reps": {
+    "app/(app)/reps/page.tsx": 1, // saldoen
+    "components/app/MobileTabBar.tsx": 1,
+  },
   "/glas": {
     "app/glas/page.tsx": 4, // kortet og tre fliser
   },
