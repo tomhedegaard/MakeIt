@@ -9,6 +9,10 @@ import { getActiveSubscriptions, type ActiveSubscription } from "@/lib/data/bill
 import { startCheckoutAction, openPortalAction } from "./actions";
 import { BILLING_MAILTO, COMPANY } from "@/lib/company";
 import { isNativeRequest } from "@/lib/platform-server";
+import { glasViewport } from "@/lib/design/glas-viewport";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 export default async function BillingPage({
   searchParams,
@@ -37,7 +41,7 @@ export default async function BillingPage({
           subtitle={t("native.subtitle")}
         />
         <Container className="py-8 lg:py-12 space-y-6">
-          <section className="surface-2 rounded-2xl overflow-hidden">
+          <section className="surface-2 card-bleed overflow-hidden">
             <div className="px-5 py-5 flex items-center justify-between gap-4">
               <SectionHeader eyebrow={t("crew.eyebrow")} title={t("crew.title")} className="mb-0" />
               <StatusPill sub={crew} t={t} />
@@ -53,7 +57,7 @@ export default async function BillingPage({
           </section>
 
           {oneOnOne ? (
-            <section className="surface-2 rounded-2xl overflow-hidden">
+            <section className="surface-2 card-bleed overflow-hidden">
               <div className="px-5 py-5 flex items-center justify-between gap-4">
                 <SectionHeader eyebrow={t("oneOnOne.eyebrow")} title={t("oneOnOne.title")} className="mb-0" />
                 <StatusPill sub={oneOnOne} t={t} />
@@ -73,13 +77,13 @@ export default async function BillingPage({
   // is the main action, payment and cancellation sit in the portal.
   const upsell = Boolean(crew && crew.status !== "canceled" && (!oneOnOne || oneOnOne.status === "canceled"));
   const oneOnOneSection = (
-    <section className="surface-2 rounded-2xl overflow-hidden">
+    <section className="surface-2 card-bleed overflow-hidden">
       <div className="px-5 py-5 border-b hairline flex items-center justify-between gap-4">
         <SectionHeader eyebrow={t("oneOnOne.eyebrow")} title={t("oneOnOne.title")} className="mb-0" />
         <StatusPill sub={oneOnOne} t={t} />
       </div>
 
-      <div className="grid md:grid-cols-2 gap-px bg-line">
+      <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x hairline">
         <Cell
           label={t("oneOnOne.price")}
           value={`${pricing.oneOnOne.amount} ${pricing.oneOnOne.currency} / ${pricing.oneOnOne.period}`}
@@ -141,13 +145,13 @@ export default async function BillingPage({
         {upsell ? oneOnOneSection : null}
 
         {/* Crew membership */}
-        <section className="surface-2 rounded-2xl overflow-hidden">
+        <section className="surface-2 card-bleed overflow-hidden">
           <div className="px-5 py-5 border-b hairline flex items-center justify-between gap-4">
             <SectionHeader eyebrow={t("crew.eyebrow")} title={t("crew.title")} className="mb-0" />
             <StatusPill sub={crew} t={t} />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-px bg-line">
+          <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x hairline">
             <Cell label={t("crew.price")} value={`${pricing.member.amount} ${pricing.member.currency} / ${pricing.member.period}`} />
             <Cell
               label={t("crew.nextBilling")}
@@ -162,7 +166,7 @@ export default async function BillingPage({
           <div className="p-5 flex flex-wrap gap-3">
             {crew && crew.status !== "canceled" ? (
               <form action={openPortalAction}>
-                <button type="submit" className="text-meta underline hover:text-fg">{t("crew.manage")}</button>
+                <button type="submit" className="inline-flex min-h-11 items-center text-meta underline hover:text-fg">{t("crew.manage")}</button>
               </form>
             ) : (
               <form action={startCheckoutAction}>
@@ -181,7 +185,7 @@ export default async function BillingPage({
         {upsell ? null : oneOnOneSection}
 
         {/* Help */}
-        <section className="surface-2 rounded-2xl p-5">
+        <section className="surface-2 card-bleed p-5">
           <div className="eyebrow mb-2">{t("help.eyebrow")}</div>
           <p className="text-meta text-fg-dim mb-3">
             {t.rich("help.body", {
@@ -208,7 +212,7 @@ function StatusPill({
 }) {
   if (!sub) {
     return (
-      <span className="numeric text-micro border hairline-strong px-2 py-0.5 shrink-0 text-fg-dim">
+      <span className="chip numeric text-micro px-2.5 py-1 shrink-0 text-fg-dim">
         {t("status.notActivated")}
       </span>
     );
@@ -218,7 +222,7 @@ function StatusPill({
   const isOk = sub.status === "active" || sub.status === "trialing";
   return (
     <span
-      className="numeric text-micro border hairline-strong px-2 py-0.5 shrink-0 inline-flex items-center gap-1.5"
+      className="chip numeric text-micro px-2.5 py-1 shrink-0 inline-flex items-center gap-1.5"
       style={{ color: isOk ? "var(--fg)" : "var(--fg-dim)" }}
     >
       {isOk ? <span className="size-1.5 rounded-full bg-fg" /> : null}
@@ -230,7 +234,7 @@ function StatusPill({
 
 function Cell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-bg-2 px-5 py-4">
+    <div className="px-5 py-4">
       <div className="eyebrow mb-1">{label}</div>
       <div className="text-copy">{value}</div>
     </div>
@@ -248,7 +252,7 @@ function Banner({
     kind === "ok" ? "border-line-bright" : kind === "warn" ? "border-line-strong" : "border-line";
   return (
     <div
-      className={`surface-2 rounded-lg px-4 py-3 text-copy border ${tone}`}
+      className={`surface-2 rounded-tile px-4 py-3 text-copy border ${tone}`}
     >
       {children}
     </div>

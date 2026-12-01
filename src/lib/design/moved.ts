@@ -10,11 +10,11 @@
 const ROUTES = [
   "/dashboard", "/coaching", "/community",
   // Menu-siderne
-  "/profile", "/settings", "/reps", "/science", "/messages",
+  "/profile", "/settings", "/reps", "/science", "/messages", "/billing",
 ] as const;
 
 /** Hele afsnit: ruten selv og alt under den. */
-const SECTIONS = ["/nutrition", "/hrv", "/mind", "/buddy", "/program", "/train"] as const;
+const SECTIONS = ["/nutrition", "/hrv", "/mind", "/buddy", "/program", "/train", "/coach-school"] as const;
 
 export function isMovedRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
