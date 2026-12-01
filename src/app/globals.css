@@ -778,6 +778,9 @@ body {
  * glød i Grafit. */
 .btn-primary { background: var(--btn-fill); color: var(--btn-ink); border-color: var(--btn-fill); box-shadow: var(--btn-shadow); }
 .btn-ghost { border-color: transparent; color: var(--signal-ink); }
+/* Knap oven på et øvelsesklip. Klippets scene er lys i begge tilstande, så
+ * knappen får kortets flade bag sig; i Nord er den hvid på en lys scene. */
+.btn-on-media { background: var(--card-solid); }
 .btn-sm { height: 2.75rem; padding: 0 0.875rem; font-size: 0.8125rem; } /* 44 px touch-mål */
 /* Optaget, ikke slukket: en knap med disabled smider fokus til <body>,
  * så en server-handling i gang markeres med aria-disabled og en guard. */

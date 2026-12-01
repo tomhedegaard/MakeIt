@@ -75,7 +75,7 @@ export default function ExerciseLoop({
   }
 
   return (
-    <figure data-exercise-loop="" className="relative overflow-hidden rounded-2xl border hairline bg-bg-2">
+    <figure data-exercise-loop="" className="relative overflow-hidden rounded-card border hairline bg-bg-2">
       <video
         ref={ref}
         key={url}
@@ -94,7 +94,7 @@ export default function ExerciseLoop({
         type="button"
         aria-pressed={playing}
         onClick={toggle}
-        className="btn btn-sm absolute right-3 top-3 md:right-4 md:top-4"
+        className="btn btn-sm btn-on-media absolute right-3 top-3 md:right-4 md:top-4"
       >
         {playing ? pauseLabel : playLabel}
       </button>

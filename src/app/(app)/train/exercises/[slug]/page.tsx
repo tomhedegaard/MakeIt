@@ -79,7 +79,7 @@ export default async function ExerciseDetailPage({
     <>
       {/* Custom header — denser than PageHeader because the figure
           + cues hero is what the page is really about. */}
-      <div className="border-b hairline">
+      <div className="border-b border-[color:var(--page-rule,var(--line))]">
         <Container className="py-8 md:py-12">
           <div className="flex items-start justify-between gap-6">
             <div className="min-w-0">
@@ -160,12 +160,15 @@ export default async function ExerciseDetailPage({
         {ex.mistakes.length > 0 ? (
           <section className="space-y-5">
             <h2 className="font-display text-section">{t("detail.mistakes")}</h2>
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="card-bleed grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {ex.mistakes.map((m, i) => (
                 <article
                   key={i}
-                  className="surface-2 rounded-xl p-5 border-l-2 border-l-body"
+                  className="relative surface-2 p-5"
                 >
+                  {/* Nord: Krop-streg i venstre kant. Glas og Grafit: ingen
+                      (domænet er en prik, ikke en streg). */}
+                  <span aria-hidden className="domain-stroke absolute -inset-y-px -left-px h-auto w-0.5" />
                   <div className="font-display text-card mb-2">
                     {m.title}
                   </div>

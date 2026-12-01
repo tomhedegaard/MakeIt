@@ -4,7 +4,7 @@
  * Føj en rute til listen, når dens skærm er bygget i begge tilstande.
  *
  * MakeIt Ung bliver i Nord (AppShell). Sider, som Ung også kan åbne
- * (Træn, Mind, Mig, indstillinger), bruger derfor kun klasser, der er ens
+ * (Træn, program, øvelser, Mind, Mig, indstillinger), bruger derfor kun klasser, der er ens
  * i Nord.
  */
 const ROUTES = [
@@ -14,7 +14,7 @@ const ROUTES = [
 ] as const;
 
 /** Hele afsnit: ruten selv og alt under den. */
-const SECTIONS = ["/nutrition", "/hrv", "/mind", "/buddy"] as const;
+const SECTIONS = ["/nutrition", "/hrv", "/mind", "/buddy", "/program", "/train"] as const;
 
 export function isMovedRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false;

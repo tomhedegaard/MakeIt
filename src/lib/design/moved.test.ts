@@ -23,7 +23,11 @@ describe("moved surfaces (DESIGN.md)", () => {
     for (const p of ["/profile", "/settings", "/reps", "/science", "/messages"]) {
       expect(isMovedRoute(p)).toBe(true);
     }
-    for (const p of ["/program/STR-12", "/train", "/billing", "/form-check", "/coach-school", "/science/feed.xml", "/profile/x", "/ung/mad", "/dashboard/x", "/community/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
+    // Programsiden og øvelsesbiblioteket (01.12.2026).
+    for (const p of ["/program/STR-12", "/train", "/train/exercises", "/train/exercises/back-squat"]) {
+      expect(isMovedRoute(p)).toBe(true);
+    }
+    for (const p of ["/programs", "/training", "/billing", "/form-check", "/coach-school", "/science/feed.xml", "/profile/x", "/ung/mad", "/dashboard/x", "/community/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
       expect(isMovedRoute(p)).toBe(false);
     }
   });
@@ -49,6 +53,14 @@ describe("moved surfaces (DESIGN.md)", () => {
       "../../components/hrv/HrvSettingsSection.tsx",
       "../../components/profile/FormCheckProgressionCard.tsx",
       "../../components/LanguageSelector.tsx",
+      "../../app/(app)/program/[code]/page.tsx",
+      "../../app/(app)/train/exercises/page.tsx",
+      "../../app/(app)/train/exercises/[slug]/page.tsx",
+      "../../app/(app)/train/exercises/[slug]/ExerciseHero.tsx",
+      "../../components/exercise/ExerciseCard.tsx",
+      "../../components/exercise/ExerciseLoop.tsx",
+      "../../components/exercise/FilterPill.tsx",
+      "../../components/exercise/FormCheckTrigger.tsx",
     ]) {
       expect(readFileSync(new URL(f, import.meta.url), "utf8"), f).not.toMatch(/\brounded-(md|lg|xl|2xl|3xl)\b/);
     }

@@ -86,7 +86,7 @@ export default function ExerciseHero({
     <div className="grid gap-8 md:grid-cols-[auto_1fr] md:gap-12 items-start">
       {/* Demo column */}
       <div className="flex flex-col items-center gap-4">
-        <div className="surface-2 rounded-2xl p-6 lg:p-8">
+        <div className="surface-2 p-6 lg:p-8">
           <ExerciseDemo
             demoAssetUrl={null}
             phases={phases}
@@ -147,9 +147,11 @@ function ToggleRow({
           key={o.v}
           type="button"
           onClick={() => onChange(o.v)}
-          className={`flex-1 px-3 py-2 rounded-md text-micro ${
- value === o.v ? "bg-bg-3 text-fg" : "text-fg-dim hover:text-fg"
- }`}
+          aria-pressed={value === o.v}
+          className={cn(
+            "min-h-11 flex-1 rounded-control px-3 py-2 text-micro",
+            value === o.v ? "chip text-fg" : "text-fg-dim hover:text-fg",
+          )}
         >
           {o.label}
         </button>
@@ -210,7 +212,7 @@ function Chip({ label, tier }: { label: string; tier: keyof typeof TIER_COLOR })
       <span
         data-tier={tier}
         data-domain="body"
-        className="inline-flex items-center gap-1.5 border border-domain-line bg-domain-tint px-2.5 py-1.5 text-micro text-domain"
+        className="inline-flex items-center gap-1.5 rounded-control border border-domain-line bg-domain-tint px-2.5 py-1.5 text-micro text-[color:var(--domain-text,var(--domain))]"
       >
         <span className="size-1.5 rounded-full" style={{ background: TIER_COLOR.primary }} aria-hidden />
         {label}
@@ -221,7 +223,7 @@ function Chip({ label, tier }: { label: string; tier: keyof typeof TIER_COLOR })
     <span
       data-tier={tier}
       className={cn(
-        "inline-flex items-center gap-1.5 border px-2.5 py-1.5 text-micro",
+        "inline-flex items-center gap-1.5 rounded-control border px-2.5 py-1.5 text-micro",
         tier === "secondary" ? "border-line-strong text-fg" : "border-line text-fg-dim",
       )}
     >
