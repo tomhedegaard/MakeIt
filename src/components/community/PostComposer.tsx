@@ -87,11 +87,11 @@ export default function PostComposer({
 
           <button
             type="button"
-            className="surface rounded-xl p-4 mt-3 text-left flex items-center justify-between gap-3 lift touch-app w-full"
+            className="surface p-4 mt-3 text-left flex items-center justify-between gap-3 lift touch-app w-full"
             onClick={() => setFormCheckOpen(true)}
           >
             <div className="flex items-center gap-3">
-              <div className="size-9 rounded-lg bg-bg-3 flex items-center justify-center">
+              <div className="size-9 rounded-tile bg-bg-3 flex items-center justify-center">
                 <Video {...ICON} className="size-5 text-fg-dim" />
               </div>
               <div>

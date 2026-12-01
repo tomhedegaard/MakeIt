@@ -185,6 +185,10 @@ const BLUR_BUDGET: Record<string, Record<string, number>> = {
     "app/(app)/nutrition/page.tsx": 1, // dagens indtag og vejning
     "components/app/MobileTabBar.tsx": 1,
   },
+  "/community": {
+    "app/(app)/community/page.tsx": 1, // månedens udfordring
+    "components/app/MobileTabBar.tsx": 1,
+  },
   "/coaching": {
     "app/(app)/coaching/page.tsx": 1, // det aktive program
     "components/app/MobileTabBar.tsx": 1,

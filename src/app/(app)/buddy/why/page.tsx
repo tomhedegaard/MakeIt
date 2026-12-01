@@ -3,6 +3,10 @@ import { getTranslations } from "next-intl/server";
 import Container from "@/components/Container";
 import PageTitle from "@/components/ui/PageTitle";
 import { getMyBuddy } from "@/lib/data/buddy";
+import { glasViewport } from "@/lib/design/glas-viewport";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 /**
  * CC-3 — /buddy/why explainer surface.
@@ -66,7 +70,7 @@ export default async function BuddyWhyPage() {
         {factors.map((code, i) => (
           <li
             key={code}
-            className="surface rounded-lg p-4 flex items-start gap-3"
+            className="surface rounded-tile p-4 flex items-start gap-3"
           >
             <span className="numeric text-section text-fg-faint shrink-0">
               {String(i + 1).padStart(2, "0")}

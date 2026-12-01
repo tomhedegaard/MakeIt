@@ -9,7 +9,7 @@ const hrvLayout = readFileSync(new URL("../../app/(app)/hrv/layout.tsx", import.
 const viewport = readFileSync(new URL("./glas-viewport.ts", import.meta.url), "utf8");
 
 describe("moved surfaces (DESIGN.md)", () => {
-  it("moves I dag, Træn and the Mad, HRV and Mind sections, and nothing else yet", () => {
+  it("moves the five tabs (I dag, Træn, Mad, Mind, Crew) with HRV and buddy, and nothing else yet", () => {
     for (const p of [
       "/dashboard", "/coaching",
       "/nutrition", "/nutrition/shopping", "/nutrition/preferences", "/nutrition/setup",
@@ -17,8 +17,10 @@ describe("moved surfaces (DESIGN.md)", () => {
     ]) {
       expect(isMovedRoute(p)).toBe(true);
     }
-    for (const p of ["/mind", "/mind/today", "/mind/sessions/box-breathing"]) expect(isMovedRoute(p)).toBe(true);
-    for (const p of ["/program/STR-12", "/train", "/community", "/ung/mad", "/dashboard/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
+    for (const p of ["/mind", "/mind/today", "/mind/sessions/box-breathing", "/community", "/buddy", "/buddy/why"]) {
+      expect(isMovedRoute(p)).toBe(true);
+    }
+    for (const p of ["/program/STR-12", "/train", "/profile", "/messages", "/ung/mad", "/dashboard/x", "/community/x", "/mindful", "/hrvx", "/session/1", "/", null, undefined]) {
       expect(isMovedRoute(p)).toBe(false);
     }
   });

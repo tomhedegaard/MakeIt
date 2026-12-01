@@ -6,10 +6,10 @@
  * MakeIt Ung bliver i Nord (AppShell). Sider, som Ung også kan åbne
  * (Træn, Mind), bruger derfor kun klasser, der er ens i Nord.
  */
-const ROUTES = ["/dashboard", "/coaching"] as const;
+const ROUTES = ["/dashboard", "/coaching", "/community"] as const;
 
 /** Hele afsnit: ruten selv og alt under den. */
-const SECTIONS = ["/nutrition", "/hrv", "/mind"] as const;
+const SECTIONS = ["/nutrition", "/hrv", "/mind", "/buddy"] as const;
 
 export function isMovedRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false;

@@ -136,7 +136,7 @@ export default function PostCard({ post }: { post: FeedPost }) {
   }
 
   return (
-    <article id={`post-${post.id}`} className="surface-2 rounded-2xl p-5 lift">
+    <article id={`post-${post.id}`} className="surface-2 card-bleed p-5 lift">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3 min-w-0">
           <Avatar handle={post.who} />
@@ -147,12 +147,12 @@ export default function PostCard({ post }: { post: FeedPost }) {
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {post.isPr ? (
-            <span className="numeric text-micro border hairline-strong px-2 py-0.5">
+            <span className="numeric text-micro rounded-control border hairline-strong px-2 py-0.5">
               {t("prBadge")}
             </span>
           ) : null}
           {post.formcheck ? (
-            <span className="numeric text-micro border hairline-strong px-2 py-0.5">
+            <span className="numeric text-micro rounded-control border hairline-strong px-2 py-0.5">
               AI
             </span>
           ) : null}
