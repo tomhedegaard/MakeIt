@@ -76,7 +76,7 @@ export default function RestTimer({
 
       <button
         type="button"
-        className="shrink-0 min-h-11 px-3 text-meta border hairline touch-app"
+        className="shrink-0 min-h-11 px-3 text-meta border hairline rounded-control touch-app"
         onClick={onSkip}
       >
         {t("skip")}

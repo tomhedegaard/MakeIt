@@ -8,6 +8,7 @@ import { PrimaryMuscleTags, StatCell, dominantView } from "./session-parts";
 import { startSessionAction } from "./actions";
 import { ChevronLeft } from "lucide-react";
 import { ICON } from "@/components/ui/icon";
+import { cn } from "@/lib/utils";
 
 /**
  * Read-only session view shown when status === "scheduled". Members
@@ -17,7 +18,14 @@ import { ICON } from "@/components/ui/icon";
  * promotes the session to active and revalidates the route, after
  * which SessionClient takes over.
  */
-export default async function SessionPreview({ session }: { session: Session }) {
+export default async function SessionPreview({
+  session,
+  youth = false,
+}: {
+  session: Session;
+  /** MakeIt Ung is still Nord (Nat) and keeps its own painted background. */
+  youth?: boolean;
+}) {
   const t = await getTranslations("Session");
 
   const totalSets = session.exercises.reduce((a, e) => a + e.sets.length, 0);
@@ -29,13 +37,13 @@ export default async function SessionPreview({ session }: { session: Session }) 
   }
 
   return (
-    <div className="min-h-dvh flex flex-col bg-bg">
-      <header className="safe-top sticky top-0 z-30 bg-bg border-b hairline">
+    <div className={cn("min-h-dvh flex flex-col", youth && "bg-bg")}>
+      <header className="safe-top sticky top-0 z-30 glass glass-bar">
         <div className="px-4 lg:px-6 h-14 flex items-center justify-between gap-3">
           <Link
             href="/dashboard"
             aria-label={t("preview.back")}
-            className="size-11 surface-2 flex items-center justify-center"
+            className="size-11 surface-2 rounded-control flex items-center justify-center"
           >
             <ChevronLeft {...ICON} className="size-5" />
           </Link>
@@ -70,7 +78,7 @@ export default async function SessionPreview({ session }: { session: Session }) 
           <p className="text-fg-dim text-meta md:text-copy">
             {session.title}
           </p>
-          <div className="grid grid-cols-3 gap-px bg-line border hairline overflow-hidden mt-5">
+          <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-tile overflow-hidden mt-5">
             <StatCell label={t("preview.exercises")} value={session.exercises.length} />
             <StatCell label={t("preview.sets")} value={totalSets} />
             <StatCell
@@ -93,7 +101,7 @@ export default async function SessionPreview({ session }: { session: Session }) 
       </main>
 
       <div
-        className="fixed bottom-0 left-0 right-0 z-30 bg-bg border-t hairline px-4 pt-3 lg:static lg:bg-transparent lg:border-t-0 lg:p-0"
+        className="fixed bottom-0 left-0 right-0 z-30 glass glass-bar glass-bar-bottom px-4 pt-3 lg:static lg:bg-transparent lg:border-t-0 lg:backdrop-filter-none lg:p-0"
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
       >
         <Container size="narrow" className="lg:pb-12">
@@ -153,7 +161,7 @@ async function PreviewExercise({
         <div className="flex gap-4 border-t hairline pt-4">
           <Link
             href={`/train/exercises/${lib.slug}`}
-            className="shrink-0 lift surface p-1.5"
+            className="shrink-0 lift rounded-tile border hairline bg-(--inset) p-1.5"
             aria-label={t("exercise.openDetails")}
           >
             <AnatomyFigure

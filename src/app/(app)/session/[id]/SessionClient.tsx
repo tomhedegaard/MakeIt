@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { intlLocaleTag } from "@/i18n/config";
-import { formatNumber } from "@/lib/utils";
+import { cn, formatNumber } from "@/lib/utils";
 import type { Exercise, Session } from "@/lib/workout";
 import type { FormCheckQuota } from "@/lib/data/form-check-quota";
 import AnatomyFigure from "@/components/anatomy/AnatomyFigure";
@@ -111,6 +111,9 @@ export default function SessionClient({
   const [exitOpen, setExitOpen] = useState(false);
   const [formCheckOpen, setFormCheckOpen] = useState(false);
   const youth = useYouth();
+  // Glas og Grafit (DESIGN.md): passet er Grafit. MakeIt Ung er stadig Nord
+  // (Nat), så det, der ikke er ens i Nord, står bag dette flag.
+  const grafit = !youth;
   const [queued, setQueued] = useState<FormQueueItem[]>([]);
   // Null until the server answers: no invented number in the done sheet (spec §7.6).
   const [repsAwarded, setRepsAwarded] = useState<number | null>(null);
@@ -202,15 +205,15 @@ export default function SessionClient({
   );
 
   return (
-    <div className="min-h-dvh flex flex-col bg-bg">
+    <div className={cn("min-h-dvh flex flex-col", !grafit && "bg-bg")}>
       {/* Top bar */}
-      <header className="safe-top sticky top-0 z-30 bg-bg border-b hairline">
+      <header className="safe-top sticky top-0 z-30 glass glass-bar">
         <div className="px-4 lg:px-6 h-14 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => setExitOpen(true)}
             aria-label={t("topBar.exit")}
-            className="size-11 surface-2 flex items-center justify-center"
+            className="size-11 surface-2 rounded-control flex items-center justify-center"
           >
             <X {...ICON} className="size-5" />
           </button>
@@ -304,14 +307,21 @@ export default function SessionClient({
           onOpenFormCheck={() => setFormCheckOpen(true)}
           youth={Boolean(youth)}
         >
-          {/* Targets row */}
-          <section className="grid grid-cols-3 gap-px bg-line border hairline overflow-hidden">
-            <div className="bg-bg-2 p-4 text-center">
+          {/* Targets row: the pass's one glass card in Grafit (nøgletal i
+              kort, DESIGN.md); Nord keeps its cell grid. */}
+          <section
+            className={
+              grafit
+                ? "glass grid grid-cols-3 divide-x hairline *:p-4 *:text-center"
+                : "grid grid-cols-3 gap-px bg-line border hairline overflow-hidden *:bg-bg-2 *:p-4 *:text-center"
+            }
+          >
+            <div>
               <div className="eyebrow mb-1 flex items-center justify-center gap-1.5">
                 <span>{t("targets.goal")}</span>
                 {set.adapted?.kind === "weight_reduced" ? (
                   <span
-                    className="text-micro px-1.5 py-0.5 bg-bg-3 text-fg-dim"
+                    className="chip text-micro px-1.5 py-0.5 text-fg-dim"
                     title={t("targets.reducedFrom", { weight: fmt(set.adapted.originalWeight) })}
                   >
                     −{set.adapted.percent}%
@@ -324,7 +334,7 @@ export default function SessionClient({
                   <div className="text-micro text-fg-dim mt-1">{t("targets.chooseHint")}</div>
                 </>
               ) : (
-                <div className="numeric text-section">
+                <div className="numeric text-section lit">
                   {fmt(set.targetWeight)}{" "}
                   <span className="text-fg-dim text-meta">kg</span>
                 </div>
@@ -335,13 +345,13 @@ export default function SessionClient({
                 </div>
               ) : null}
             </div>
-            <div className="bg-bg-2 p-4 text-center">
+            <div>
               <div className="eyebrow mb-1">{t("targets.reps")}</div>
-              <div className="numeric text-section">{set.targetReps}</div>
+              <div className="numeric text-section lit">{set.targetReps}</div>
             </div>
-            <div className="bg-bg-2 p-4 text-center">
+            <div>
               <div className="eyebrow mb-1">{t("targets.rpe")}</div>
-              <div className="numeric text-section">{set.targetRpe ? fmt(set.targetRpe) : "-"}</div>
+              <div className="numeric text-section lit">{set.targetRpe ? fmt(set.targetRpe) : "-"}</div>
             </div>
           </section>
 
@@ -398,7 +408,7 @@ export default function SessionClient({
                         : `${s.chooseWeight ? t("targets.choose") : `${fmt(s.targetWeight)} kg`} × ${s.targetReps}${s.targetRpe ? ` @ ${fmt(s.targetRpe)}` : ""}`}
                     </span>
                     {isOptional ? (
-                      <span className="text-micro text-fg-dim border hairline px-1.5 py-0.5">
+                      <span className="text-micro text-fg-dim border hairline rounded-control px-1.5 py-0.5">
                         {t("sets.optional")}
                       </span>
                     ) : null}
@@ -421,7 +431,7 @@ export default function SessionClient({
 
       {/* Sticky CTA */}
       <div
-        className="fixed left-0 right-0 bottom-0 z-40 border-t hairline bg-bg"
+        className="fixed left-0 right-0 bottom-0 z-40 glass glass-bar glass-bar-bottom"
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
       >
         <div className="mx-auto max-w-3xl px-4 lg:px-6 pt-3 flex items-center gap-3">
@@ -471,7 +481,7 @@ export default function SessionClient({
               {t("done.body", { sets: completedSets })}
             </p>
 
-            <div className="grid grid-cols-3 gap-px bg-line border hairline overflow-hidden mb-6">
+            <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-tile overflow-hidden mb-6">
               <StatCell label={t("done.sets")} value={completedSets} />
               <StatCell label={t("done.volume")} value={fmt(sessionVolume)} suffix={t("units.kg")} />
               <StatCell
@@ -653,7 +663,7 @@ function ExerciseSection({
             ) : (
               <Link
                 href={`/train/exercises/${lib.slug}`}
-                className="shrink-0 lift surface p-1.5"
+                className="shrink-0 lift rounded-tile border hairline bg-(--inset) p-1.5"
                 aria-label={t("openDetails")}
               >
                 <AnatomyFigure
@@ -720,7 +730,7 @@ function ExerciseSection({
           data-form-film-cta=""
           data-form-set={setIdx + 1}
           onClick={onOpenFormCheck}
-          className="mt-4 w-full min-h-11 text-left flex items-start gap-3 px-4 py-3 touch-app border hairline-strong text-fg hover:bg-bg-3 transition-colors duration-200 ease-out overflow-x-clip"
+          className="mt-4 w-full min-h-11 text-left flex items-start gap-3 px-4 py-3 touch-app border hairline-strong rounded-tile text-fg hover:bg-bg-3 transition-colors duration-200 ease-out overflow-x-clip"
         >
           <Camera {...ICON} className="size-5 mt-0.5 shrink-0" />
           <span className="flex-1 min-w-0">

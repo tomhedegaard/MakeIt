@@ -6,6 +6,8 @@ const layout = readFileSync(new URL("./layout.tsx", import.meta.url), "utf8");
 const session = readFileSync(new URL("./session/[id]/page.tsx", import.meta.url), "utf8");
 const sessionLoading = readFileSync(new URL("./session/[id]/loading.tsx", import.meta.url), "utf8");
 const appLoading = readFileSync(new URL("./loading.tsx", import.meta.url), "utf8");
+const loadingTheme = readFileSync(new URL("../../components/app/LoadingTheme.tsx", import.meta.url), "utf8");
+const viewports = readFileSync(new URL("../../lib/design/glas-viewport.ts", import.meta.url), "utf8");
 
 describe("app theme scopes (spec §2, §6)", () => {
   it("gives the Nord wrapper a definite mobile height so the tab bar stays pinned", () => {
@@ -22,9 +24,12 @@ describe("app theme scopes (spec §2, §6)", () => {
     expect(layout).toMatch(/export const viewport[\s\S]*?themeColor: "#FFFFFF"/);
   });
 
-  it("keeps the live session in Nat with a dark browser chrome", () => {
-    expect(session).toContain('<ThemeScope theme="nat"');
-    expect(session).toMatch(/export const viewport[\s\S]*?themeColor: "#111111"/);
+  // DESIGN.md: passet er altid mørkt. Grafit for alle andre end MakeIt Ung,
+  // som stadig er Nord og beholder Nat.
+  it("keeps the live session dark: Grafit, and Nat for MakeIt Ung, with a matching browser chrome", () => {
+    expect(session).toContain('<ThemeScope theme={youth ? "nat" : "grafit"}');
+    expect(session).toContain("export const generateViewport = sessionViewport;");
+    expect(viewports).toMatch(/themeColor: youth \? "#111111" : "#000101", colorScheme: "dark"/);
   });
 
   // Next merges metadata shallowly: a segment's appleWebApp replaces the
@@ -38,11 +43,26 @@ describe("app theme scopes (spec §2, §6)", () => {
     );
   });
 
+  // Ung ser passet i Nat. Bjælkerne er .glass, som i Nord er en fast flade
+  // med én linje; resten af det, der kun findes i Grafit, står bag flaget.
+  it("leaves MakeIt Ung's session as it was in Nord", () => {
+    const client = readFileSync(new URL("./session/[id]/SessionClient.tsx", import.meta.url), "utf8");
+    const preview = readFileSync(new URL("./session/[id]/SessionPreview.tsx", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../globals.css", import.meta.url), "utf8");
+    expect(client).toContain("const grafit = !youth;");
+    expect(client).toContain('!grafit && "bg-bg"');
+    expect(client).toContain('"grid grid-cols-3 gap-px bg-line border hairline overflow-hidden *:bg-bg-2 *:p-4 *:text-center"');
+    expect(preview).toContain('youth && "bg-bg"');
+    expect(css).toMatch(/\.glass-bar \{ --glass-r: 0; border-width: 0 0 1px; box-shadow: none; \}/);
+    expect(css).toMatch(/\.glass-bar-bottom \{ border-width: 1px 0 0; \}/);
+  });
+
   // No light flash before the dark session: the session's own boundary is
   // Nat, and the (app) boundary (the first one a dynamic prefetch reaches)
   // turns Nat on /session too. Both share one skeleton.
-  it("shows the loading skeleton in Nat on /session", () => {
-    expect(sessionLoading).toContain('<ThemeScope theme="nat" className="min-h-dvh">');
+  it("shows the loading skeleton dark on /session", () => {
+    expect(sessionLoading).toContain("<LoadingTheme");
+    expect(loadingTheme).toContain('<ThemeScope theme={youth ? "nat" : "grafit"} className="min-h-dvh">');
     expect(sessionLoading).toContain("<AppLoadingSkeleton");
     expect(appLoading).toContain("<AppLoadingSkeleton");
     expect(appLoading).toContain("<LoadingTheme");

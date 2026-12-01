@@ -510,7 +510,9 @@ html:has(.theme-root[data-theme="nat"]) {
 
 /* Lyset: ét fast lag over fladen og under indholdet. Scopet er sin egen
  * stabel, så laget (z-index -1) bliver over fladen og under indholdet. */
-.theme-root:is([data-theme="glas"], [data-theme="grafit"]) { isolation: isolate; }
+/* Egen bundfarve, så scopet også står rigtigt, hvor <html> ikke kan løftes
+ * (ældre WebViews uden :has()). Lyslaget ligger over den. */
+.theme-root:is([data-theme="glas"], [data-theme="grafit"]) { isolation: isolate; background-color: var(--bg); }
 .theme-root:is([data-theme="glas"], [data-theme="grafit"])::before {
   content: "";
   position: fixed;
@@ -765,13 +767,17 @@ body {
   cursor: pointer;
   white-space: nowrap;
 }
-.btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* Hover kun, hvor der er en mus: på touch bliver :hover hængende efter et
+ * tryk, så "Log sæt" ellers stod omvendt mellem hvert sæt. */
+@media (hover: hover) {
+  .btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn-primary:hover { background: transparent; color: var(--fg); box-shadow: none; }
+  .btn-ghost:hover { background: transparent; border-color: transparent; text-decoration: underline; }
+}
 /* Fyld, tekst og skygge er tokens: blæk i Nord og Glas, varmt lys med
  * glød i Grafit. */
 .btn-primary { background: var(--btn-fill); color: var(--btn-ink); border-color: var(--btn-fill); box-shadow: var(--btn-shadow); }
-.btn-primary:hover { background: transparent; color: var(--fg); box-shadow: none; }
 .btn-ghost { border-color: transparent; color: var(--signal-ink); }
-.btn-ghost:hover { background: transparent; border-color: transparent; text-decoration: underline; }
 .btn-sm { height: 2.75rem; padding: 0 0.875rem; font-size: 0.8125rem; } /* 44 px touch-mål */
 /* Optaget, ikke slukket: en knap med disabled smider fokus til <body>,
  * så en server-handling i gang markeres med aria-disabled og en guard. */
@@ -857,6 +863,10 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 }
 .glass-tile { --glass-r: var(--r-tile); }
 .glass-pill { --glass-r: var(--r-control); }
+/* Bjælke i fuld bredde (passets top og bund): glas uden hjørner og skygge,
+ * med én hårstreg mod indholdet. I Nord en fast flade med linje, som før. */
+.glass-bar { --glass-r: 0; border-width: 0 0 1px; box-shadow: none; }
+.glass-bar-bottom { border-width: 1px 0 0; }
 
 /* The Solid Fallback Rule: kortet skal kunne læses uden slør. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

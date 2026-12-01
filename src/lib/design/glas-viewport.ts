@@ -18,7 +18,21 @@ const GLAS_VIEWPORT: Viewport = {
  * still Nord (AppShell), so a young account keeps the layout's light chrome.
  */
 export async function glasViewport(): Promise<Viewport> {
-  const member = await getSession();
-  const youth = member && SUPABASE_ENABLED ? await youthClaimsFor(member.id) : null;
+  const youth = await youthViewer();
   return youth ? {} : GLAS_VIEWPORT;
+}
+
+/** The young account's claims, or null for everyone else and in demo mode. */
+export async function youthViewer() {
+  const member = await getSession();
+  return member && SUPABASE_ENABLED ? await youthClaimsFor(member.id) : null;
+}
+
+/**
+ * `generateViewport` for the live session: always dark. Grafit's surface
+ * for everyone but MakeIt Ung, which keeps Nord's Nat.
+ */
+export async function sessionViewport(): Promise<Viewport> {
+  const youth = await youthViewer();
+  return { themeColor: youth ? "#111111" : "#000101", colorScheme: "dark" };
 }

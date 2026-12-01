@@ -193,6 +193,13 @@ const BLUR_BUDGET: Record<string, Record<string, number>> = {
     "app/(app)/coaching/page.tsx": 1, // det aktive program
     "components/app/MobileTabBar.tsx": 1,
   },
+  // Passet (Grafit). Den levende session og forhåndsvisningen vises aldrig sammen.
+  "/session": {
+    "app/(app)/session/[id]/SessionClient.tsx": 3, // topbjælke, dagens mål, bundbjælke
+  },
+  "/session (planlagt)": {
+    "app/(app)/session/[id]/SessionPreview.tsx": 2, // topbjælke og bundbjælke
+  },
   "/reps": {
     "app/(app)/reps/page.tsx": 1, // saldoen
     "components/app/MobileTabBar.tsx": 1,

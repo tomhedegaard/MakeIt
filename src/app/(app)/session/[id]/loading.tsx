@@ -1,11 +1,11 @@
 import AppLoadingSkeleton from "@/components/app/AppLoadingSkeleton";
-import ThemeScope from "@/components/ui/ThemeScope";
+import LoadingTheme from "@/components/app/LoadingTheme";
 
-/** Session loading stays in Nat, so the dark session never flashes light. */
+/** Session loading is dark like the session, so it never flashes light. */
 export default function SessionLoading() {
   return (
-    <ThemeScope theme="nat" className="min-h-dvh">
+    <LoadingTheme>
       <AppLoadingSkeleton />
-    </ThemeScope>
+    </LoadingTheme>
   );
 }
