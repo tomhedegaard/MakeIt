@@ -191,6 +191,7 @@ html:has(.theme-root[data-theme="glas"]) {
   --band-opacity: 0.2;
   --num-glow:    none; /* Glas har ingen glød; blækket bærer tallet */
   --fig-img:     url("/figur/figur-glas.webp");
+  --fig-kvinde-img: url("/figur/figur-kvinde-glas.webp");
 }
 
 /* Grafit står to gange: når telefonen er mørk, og når et scope tvinger
@@ -267,6 +268,7 @@ html:has(.theme-root[data-theme="glas"]) {
     --band-opacity: 0.26;
     --num-glow:    0 0 26px rgba(255, 236, 205, 0.42);
     --fig-img:     url("/figur/figur-grafit.webp");
+    --fig-kvinde-img: url("/figur/figur-kvinde-grafit.webp");
   }
 }
 
@@ -341,6 +343,7 @@ html:has(.theme-root[data-theme="grafit"]) {
   --band-opacity: 0.26;
   --num-glow:    0 0 26px rgba(255, 236, 205, 0.42);
   --fig-img:     url("/figur/figur-grafit.webp");
+  --fig-kvinde-img: url("/figur/figur-kvinde-grafit.webp");
 }
 
 /* Formen er den samme i begge tilstande: skrift, hjørner, skala. */
@@ -487,6 +490,7 @@ html:has(.theme-root[data-theme="nat"]) {
   --chip:        initial;
   --light:       initial;
   --fig-img:     initial;
+  --fig-kvinde-img: initial;
   --card-solid:  var(--bg);
   --hq-weight:   500;
   --domain-stroke: initial;
@@ -958,6 +962,8 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 
 /* Figuren som motiv i landingens hero: i flowet, ikke bag indholdet. */
 .hero-figure { background: var(--fig-img) center bottom / contain no-repeat; }
+/* Den kvindelige figur står foran den første i hero (DESIGN.md, Figuren). */
+.hero-figure-kvinde { background-image: var(--fig-kvinde-img); }
 
 /* Figuren som nærbillede (HRV): et udsnit, tonet ud i top og bund. */
 .figure-crop {

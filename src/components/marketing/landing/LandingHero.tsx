@@ -30,9 +30,10 @@ const DOORS: { key: "train" | "food" | "heart" | "mind"; href: string; domain?: 
 
 /**
  * Hero: under the bar. Three planes (docs/LANDING_BRIEF.md): the copy
- * at the back, the figure in the middle (DESIGN.md, Figuren: one still,
- * the same body as in the app), and the four doors in front, which rise
- * out of the foreground and land over the figure's legs.
+ * at the back, the two figures in the middle (DESIGN.md, Figuren: two
+ * stills, a woman in front and the app's figure behind her), and the
+ * four doors in front, which rise out of the foreground and land over
+ * the figures' legs.
  *
  * On wide, tall screens the section is pinned (`[data-pin]`, globals.css
  * `[data-hero]`): the stage (copy and lifter) holds for 78 svh while the
@@ -92,9 +93,14 @@ export default function LandingHero() {
         >
           <div
             role="img"
-            aria-label={t("lifterAlt")}
-            className="hero-figure aspect-[3/4] h-[clamp(320px,96vw,520px)] lg:h-[clamp(520px,88svh,900px)]"
-          />
+            aria-label={t("figuresAlt")}
+            className="relative aspect-[3/4] h-[clamp(320px,96vw,520px)] lg:h-[clamp(520px,88svh,900px)]"
+          >
+            {/* His bar runs to the frame's left edge; it fades out there so it
+                does not run on into hers. */}
+            <div className="hero-figure absolute inset-0 [mask-image:linear-gradient(to_right,transparent_14%,black_27%)]" />
+            <div className="hero-figure hero-figure-kvinde absolute bottom-0 right-[46%] aspect-[3/4] h-[88%] lg:right-[62%]" />
+          </div>
         </div>
         <HeroPointer />
         </div>

@@ -23,9 +23,11 @@ describe("LandingHero", () => {
     expect((html.match(/<h1/g) ?? []).length).toBe(1);
   });
 
-  it("stands the figure on the page as one still, pinned only by CSS", () => {
+  it("stands the two figures on the page as stills, one image for assistive tech, pinned only by CSS", () => {
     expect(html).toMatch(/<section[^>]*data-hero[^>]*data-pin/);
-    expect(html).toMatch(/<div role="img" aria-label="Løfter i 3D under stangen, back squat" class="hero-figure/);
+    expect(html).toMatch(/<div role="img" aria-label="To løftere i 3D under hver sin stang, en kvinde og en mand"/);
+    expect(html.match(/class="hero-figure /g)).toHaveLength(2);
+    expect(html).toMatch(/class="hero-figure hero-figure-kvinde /);
     expect(html).toMatch(/data-hero-plane="copy"[\s\S]*data-hero-plane="lifter"[\s\S]*data-hero-plane="doors"/);
   });
 

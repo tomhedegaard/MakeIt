@@ -10,6 +10,10 @@ eller maske (som er usikre på tværs af lag i iOS-WebView).
   figur-glas.webp    hvid, dækning = lysstyrke efter brightness(2.5)
                      contrast(.92), som i billederne fra 30.11.2026
 
+To figurer bages på samme måde: den oprindelige (figur-*) og den
+kvindelige til landingens hero (figur-kvinde-*). Den kvindelige kilde er
+mørkere i kroppen, så dens lys løftes med en gamma, før den bages.
+
 Kør: python3 figur.py   (fra denne mappe; kræver Pillow og numpy)
 """
 from pathlib import Path
@@ -19,11 +23,9 @@ from PIL import Image, ImageFilter
 
 HERE = Path(__file__).parent
 OUT = HERE.parent.parent / "public" / "figur"
-src = np.asarray(Image.open(HERE / "img" / "figur-grafit.png").convert("RGB")).astype(np.float32) / 255
-peak = src.max(axis=2)
-# Baggrunden er næsten sort, ikke sort. Det niveau trækkes fra, så
-# billedets kant ikke kan ses på fladen.
-floor = float(np.percentile(peak, 20)) + 0.012
+
+# (filnavn uden endelse, kilde, gamma på kilden)
+SOURCES = [("figur", "figur-grafit.png", 1.0), ("figur-kvinde", "figur-kvinde-grafit.png", 0.75)]
 
 
 def lift(a, lo):
@@ -38,17 +40,31 @@ def save(rgb, alpha, name, alpha_quality):
     )
 
 
-# Grafit: figuren er mørk, så lysstyrken alene giver en meget lav dækning,
-# og den tåler ikke komprimering (pletter i de mørke partier). Dækningen
-# løftes derfor til en blød maske af figuren, og detaljen bliver i farven:
-# farve x dækning giver stadig kilden.
-a = lift(peak, floor)
-mask = Image.fromarray((np.clip(a * 5, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))
-cover = np.maximum(a, np.asarray(mask).astype(np.float32) / 255)
-save(lift(src, floor) / np.maximum(cover, 1e-3)[..., None], cover, "figur-grafit.webp", 60)
+def bake(name, source, gamma):
+    src = np.asarray(Image.open(HERE / "img" / source).convert("RGB")).astype(np.float32) / 255
+    if gamma != 1:
+        # Løftet forstærker også støjen i det sorte, og den fylder i filen.
+        src = np.where(src.max(axis=2, keepdims=True) < 0.02, 0, src) ** gamma
+    peak = src.max(axis=2)
+    # Baggrunden er næsten sort, ikke sort. Det niveau trækkes fra, så
+    # billedets kant ikke kan ses på fladen.
+    floor = float(np.percentile(peak, 20)) + 0.012
 
-# Glas: brightness(2.5) og contrast(.92) på lysstyrken, hvid farve.
-tone = lambda s: (np.clip(2.5 * s, 0, 1) - 0.5) * 0.92 + 0.5
-lum = src @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
-save(np.ones_like(src), lift(tone(lum), float(tone(np.float32(floor)))), "figur-glas.webp", 55)
-print("floor", round(floor, 4), [(p.name, p.stat().st_size) for p in sorted(OUT.glob("*.webp"))])
+    # Grafit: figuren er mørk, så lysstyrken alene giver en meget lav dækning,
+    # og den tåler ikke komprimering (pletter i de mørke partier). Dækningen
+    # løftes derfor til en blød maske af figuren, og detaljen bliver i farven:
+    # farve x dækning giver stadig kilden.
+    a = lift(peak, floor)
+    mask = Image.fromarray((np.clip(a * 5, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))
+    cover = np.maximum(a, np.asarray(mask).astype(np.float32) / 255)
+    save(lift(src, floor) / np.maximum(cover, 1e-3)[..., None], cover, f"{name}-grafit.webp", 60)
+
+    # Glas: brightness(2.5) og contrast(.92) på lysstyrken, hvid farve.
+    tone = lambda s: (np.clip(2.5 * s, 0, 1) - 0.5) * 0.92 + 0.5
+    lum = src @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    save(np.ones_like(src), lift(tone(lum), float(tone(np.float32(floor)))), f"{name}-glas.webp", 55)
+    return round(floor, 4)
+
+
+floors = {name: bake(name, source, gamma) for name, source, gamma in SOURCES}
+print("floor", floors, [(p.name, p.stat().st_size) for p in sorted(OUT.glob("*.webp"))])
