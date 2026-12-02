@@ -33,7 +33,7 @@ export default function NightStage() {
   const n = (k: string) => t(`night.${k}`);
 
   return (
-    <div data-night data-theme="nat" className="bg-bg text-fg">
+    <div data-night data-theme="grafit" className="bg-bg text-fg">
       <div className="night-stage mx-auto flex max-w-[1360px] flex-col justify-between gap-8 px-4 py-8 md:px-8 lg:py-10">
         <p className="flex justify-between gap-3 text-micro text-fg-dim">
           <span>
@@ -42,7 +42,7 @@ export default function NightStage() {
           <span>{n("sample")}</span>
         </p>
 
-        <p aria-hidden="true" className="night-clock font-display tracking-[-0.04em]! text-[clamp(96px,20vw,300px)] leading-[0.85]!" />
+        <p aria-hidden="true" className="night-clock lit font-display tracking-[-0.04em]! text-[clamp(96px,20vw,300px)] leading-[0.85]!" />
 
         <figure data-night-curve className="m-0">
           <svg viewBox="0 0 1000 214" aria-hidden="true" className="block h-auto w-full overflow-visible">
@@ -99,12 +99,12 @@ export default function NightStage() {
                 style={{ "--at": r.at } as CSSProperties}
                 className="night-reading border-t border-line-strong pt-4"
               >
-                <p className="flex items-center gap-2.5 text-[13px] font-medium text-domain">
+                <p className="flex items-center gap-2.5 text-[13px] font-medium">
                   <i aria-hidden="true" className="size-2 rounded-full bg-domain" />
                   {t(`steps.${r.key}.label`)}
                   <span className="ml-auto font-normal text-fg-dim">{t(`steps.${r.key}.source`)}</span>
                 </p>
-                <p className="font-display mt-3 whitespace-nowrap text-[clamp(40px,4.6vw,72px)] tracking-[-0.03em]!">
+                <p className="lit font-display mt-3 whitespace-nowrap text-[clamp(40px,4.6vw,72px)] tracking-[-0.03em]!">
                   {t(`steps.${r.key}.value`)}
                   {unit ? <small className="ml-1.5 text-[0.42em] text-fg-dim">{unit}</small> : null}
                 </p>

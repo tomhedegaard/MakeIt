@@ -30,7 +30,7 @@ describe("landing chapters", () => {
 
   it("HRV names the four devices as choices, charts 14 nights as a slider, and is a dark block", () => {
     const html = render(<ChapterHeart />);
-    expect(html).toMatch(/<section id="hrv"[^>]*data-theme="nat"/);
+    expect(html).toMatch(/<section id="hrv"[^>]*data-theme="grafit"/);
     for (const d of ["WHOOP", "Oura", "Polar", "Apple Watch"]) expect(html).toMatch(new RegExp(`<button[^>]*aria-pressed="(true|false)"[^>]*>${d}</button>`));
     expect(html).toMatch(/role="slider"[^>]*aria-valuemax="14"[^>]*aria-valuenow="14"/);
     expect(html).toContain("Synket fra WHOOP kl. 05:14");

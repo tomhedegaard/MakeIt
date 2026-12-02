@@ -7,9 +7,9 @@ const html = render(<AccessPanel />);
 const a = da.Marketing.landing.access;
 
 describe("AccessPanel", () => {
-  it("is the waitlist section, in a plain Nat block", () => {
+  it("is the waitlist section, in a plain Grafit block", () => {
     expect(html).toMatch(/<section[^>]*id="waitlist"/);
-    expect(html).toMatch(/<div[^>]*data-theme="nat"/);
+    expect(html).toMatch(/<div[^>]*data-theme="grafit"/);
     expect(html).not.toContain("theme-root");
   });
 

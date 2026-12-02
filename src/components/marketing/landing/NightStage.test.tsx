@@ -5,8 +5,8 @@ import NightStage from "./NightStage";
 const html = render(<NightStage />);
 
 describe("NightStage", () => {
-  it("is a local nat block with the night's label and sample note", () => {
-    expect(html).toMatch(/<div data-night[^>]*data-theme="nat"/);
+  it("is a local Grafit block with the night's label and sample note", () => {
+    expect(html).toMatch(/<div data-night[^>]*data-theme="grafit"/);
     expect(html).toContain("I nat · 23:40 → 06:45");
     expect(html).toContain("Eksempeldata");
   });

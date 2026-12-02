@@ -19,15 +19,18 @@ export type Theme = "nord" | "nat" | "glas" | "grafit";
  */
 export default function ThemeScope({
   theme,
+  lys = false,
   className,
   children,
 }: {
   theme: Theme;
+  /** Glas only: stay light when the phone is dark (the landing). */
+  lys?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div data-theme={theme} className={cn("theme-root", className)}>
+    <div data-theme={theme} data-lys={lys ? "" : undefined} className={cn("theme-root", className)}>
       {children}
     </div>
   );

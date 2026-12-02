@@ -5,8 +5,8 @@ const src = readFileSync(new URL("./LandingPage.tsx", import.meta.url), "utf8");
 const page = readFileSync(new URL("../../../app/page.tsx", import.meta.url), "utf8");
 
 describe("LandingPage shell", () => {
-  it("is a Kalk page scope", () => {
-    expect(src).toContain('<ThemeScope theme="nord"');
+  it("is a Glas page scope that stays light on a dark phone", () => {
+    expect(src).toContain('<ThemeScope theme="glas" lys');
   });
 
   it("renders the sections in order", () => {
@@ -23,7 +23,7 @@ describe("LandingPage shell", () => {
   it("is rendered unconditionally on / with a light viewport", () => {
     expect(page).toContain("return <LandingPage />");
     expect(page).not.toMatch(/getLandingVariant|LANDING_VARIANT|ClassicLanding/);
-    expect(page).toMatch(/export const viewport[^=]*=\s*\{[^}]*themeColor:\s*"#FFFFFF"/);
+    expect(page).toMatch(/export const viewport[^=]*=\s*\{[^}]*themeColor:\s*"#CDCED3"/);
     expect(page).toMatch(/colorScheme:\s*"light"/);
   });
 });

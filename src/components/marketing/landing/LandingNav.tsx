@@ -30,7 +30,7 @@ export default function LandingNav() {
   const menu = useTranslations("Marketing.nav");
 
   return (
-    <header className="safe-top sticky top-0 z-50 border-b border-line bg-bg">
+    <header className="safe-top sticky top-0 z-50 glass glass-bar">
       <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-4 px-4 md:px-8">
         <Link href="/" className="whitespace-nowrap no-underline">
           <Logo />
@@ -58,21 +58,21 @@ export default function LandingNav() {
           <details className="group relative lg:hidden">
             <summary
               aria-label={menu("menuOpen")}
-              className="flex size-10 cursor-pointer list-none items-center justify-center border border-line-strong text-fg [&::-webkit-details-marker]:hidden"
+              className="flex size-11 cursor-pointer list-none items-center justify-center rounded-control border border-line-strong text-fg [&::-webkit-details-marker]:hidden"
             >
               <Menu {...ICON} className="size-5 group-open:hidden" />
               <X {...ICON} className="hidden size-5 group-open:inline" />
             </summary>
-            <ul className="absolute right-0 top-[calc(100%+12px)] flex min-w-[220px] flex-col border border-line bg-bg-2 p-2">
+            <ul className="absolute right-0 top-[calc(100%+12px)] flex min-w-[220px] flex-col rounded-tile border border-line bg-bg-2 p-2">
               {SECTIONS.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} className={`${LINK} block px-3 py-3 hover:bg-bg-3`}>
+                  <a href={s.href} className={`${LINK} block rounded-control px-3 py-3 hover:bg-bg-3`}>
                     {t(s.key)}
                   </a>
                 </li>
               ))}
               <li className="sm:hidden">
-                <Link href={PUBLIC_LOGIN_HREF} className={`${LINK} block px-3 py-3 hover:bg-bg-3`}>
+                <Link href={PUBLIC_LOGIN_HREF} className={`${LINK} block rounded-control px-3 py-3 hover:bg-bg-3`}>
                   {t("login")}
                 </Link>
               </li>
