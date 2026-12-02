@@ -37,13 +37,13 @@ export default function FormCheckScreen({ width, scroll = false }: { width?: num
         pauseLabel={s("pause")}
         playLabel={s("play")}
         tag={card("reference")}
-        className="aspect-[16/11] flex-none"
+        className="aspect-[16/11] flex-none overflow-hidden rounded-tile"
         compact
       />
 
       <div aria-hidden="true" className="flex flex-col gap-[9px]">
         <div className="flex items-center gap-2 py-0.5 text-[10px] text-fg-dim">
-          <span className="grid h-6 w-[34px] flex-none place-items-center rounded-md bg-fg text-bg">
+          <span className="grid h-6 w-[34px] flex-none place-items-center rounded-[5px] bg-fg text-bg">
             <Play {...ICON} className="size-[9px]" />
           </span>
           <span>
@@ -52,7 +52,7 @@ export default function FormCheckScreen({ width, scroll = false }: { width?: num
           <span className="ml-auto">{s("formCheck.duration")}</span>
         </div>
 
-        <div className="border border-line bg-bg-2 px-[11px] py-2.5 text-[11.5px] font-medium leading-[1.4]">
+        <div className="rounded-tile border border-line bg-bg-2 px-[11px] py-2.5 text-[11.5px] font-medium leading-[1.4]">
           {s("formCheck.final")}
         </div>
 

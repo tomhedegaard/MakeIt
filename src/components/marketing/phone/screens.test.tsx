@@ -12,8 +12,9 @@ describe("marketing phone screens", () => {
     expect(html).toMatch(/aria-label="[^"]*150[^"]*135[^"]*"/);
   });
 
-  it("session screen is always Nat", () => {
-    expect(render(<SessionScreen />)).toContain('data-theme="nat"');
+  it("session screen is always Grafit, and the light screens stay light on a dark phone", () => {
+    expect(render(<SessionScreen />)).toContain('data-theme="grafit"');
+    expect(render(<DashboardScreen />)).toMatch(/data-theme="glas" data-lys=""/);
   });
 
   it("form-check shows the member's own recording and a MoveKit reference, no drawn figure", () => {

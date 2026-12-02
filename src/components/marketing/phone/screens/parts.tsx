@@ -12,7 +12,7 @@ import { ICON } from "@/components/ui/icon";
 
 export type Domain = "body" | "food" | "heart" | "mind";
 
-/** Screen kicker. Takes the domain colour when a domain is given. */
+/** Screen kicker. A domain is a dot in front, never coloured text (The Dot Rule). */
 export function Kicker({
   domain,
   dot = false,
@@ -27,13 +27,9 @@ export function Kicker({
   return (
     <p
       data-domain={domain}
-      className={cn(
-        "flex items-center gap-1.5 text-[9px]",
-        domain ? "text-domain" : "text-fg-dim",
-        className,
-      )}
+      className={cn("flex items-center gap-1.5 text-[9px] text-fg-dim", className)}
     >
-      {dot ? <Dot /> : null}
+      {dot || domain ? <Dot /> : null}
       {children}
     </p>
   );
@@ -67,9 +63,18 @@ export function Label({ className, children }: { className?: string; children: R
   );
 }
 
-export function Card({ className, children }: { className?: string; children: ReactNode }) {
+/** A solid card. With the glass prop it is the screen's one glass card, drawn as a pane: no blur in a drawing. */
+export function Card({
+  glass = false,
+  className,
+  children,
+}: {
+  glass?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div className={cn("border border-line bg-bg-2 px-3 py-[11px]", className)}>
+    <div className={cn(glass ? "pane" : "rounded-card border border-line bg-bg-2", "px-3 py-[11px]", className)}>
       {children}
     </div>
   );
@@ -88,7 +93,7 @@ export function Chip({
     <span
       data-domain={domain}
       className={cn(
-        "inline-flex items-center gap-[5px] whitespace-nowrap border border-line bg-bg-2 px-2 py-1 text-[9px]",
+        "chip inline-flex items-center gap-[5px] whitespace-nowrap px-2 py-1 text-[9px]",
         className,
       )}
     >
@@ -109,7 +114,7 @@ export function Fields({
   return (
     <div className={cn("grid grid-cols-3 gap-1.5", className)}>
       {items.map((f) => (
-        <div key={f.label} className="border border-line px-[7px] py-[5px]">
+        <div key={f.label} className="rounded-tile bg-(--inset) px-[7px] py-[5px]">
           <span className="block text-[7.5px] text-fg-dim">
             {f.label}
           </span>
@@ -120,7 +125,7 @@ export function Fields({
   );
 }
 
-/** Pill button in ink (`.a-btn`). Buttons are monochrome, never orange. */
+/** Pill button in ink (`.a-btn`). Buttons are monochrome. */
 export function Pill({
   ghost = false,
   className,
@@ -133,7 +138,7 @@ export function Pill({
   return (
     <span
       className={cn(
-        "flex h-[34px] flex-none items-center justify-center text-[10px] font-medium",
+        "flex h-[34px] flex-none items-center justify-center rounded-control text-[10px] font-medium",
         ghost ? "border border-line-strong text-fg" : "bg-fg text-bg",
         className,
       )}
@@ -143,7 +148,7 @@ export function Pill({
   );
 }
 
-/** The engine's ink note (`.motor`). */
+/** The engine's note: HQ speaks from a glass card, as on I dag. */
 export function EngineNote({
   stamp,
   className,
@@ -154,14 +159,14 @@ export function EngineNote({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("bg-fg px-3 py-2.5 text-bg", className)}>
-      <p className="text-[8.5px] text-bg/65">{stamp}</p>
+    <div className={cn("pane px-3 py-2.5", className)}>
+      <p className="text-[8.5px] text-fg-dim">{stamp}</p>
       {children}
     </div>
   );
 }
 
-/** Before and after, with the old value struck in signal orange. */
+/** Before and after, with the old value struck in ink. */
 export function Swap({
   from,
   to,

@@ -19,13 +19,17 @@ const TABS: readonly PhoneTab[] = ["today", "train", "food", "mind", "crew"];
  * passes `interactive`: the frame becomes a labelled group and the
  * screen hides its own static parts, so the control stays reachable.
  *
- * The device is hardware, not interface: the frame, screen, island
- * and home bar keep a real phone's rounded shapes, while everything
- * drawn on the screen follows Nord's radius 0. The corner ratios match
- * EngineDemo and the MotorStoryRig backplate (16 % / 13 % of width).
+ * The device is hardware: the frame, screen, island and home bar keep
+ * a real phone's rounded shapes. The corner ratios match EngineDemo and
+ * the MotorStoryRig backplate (16 % / 13 % of width).
  *
- * `dark` wraps the screen in a plain `data-theme="nat"` block (no
- * `.theme-root`, spec §2), so one screen can be dark on a Kalk page.
+ * The screen is the app, so it is Glas og Grafit (DESIGN.md) whatever
+ * the page around it is: a plain `data-theme` block, never `.theme-root`.
+ * Light screens carry `data-lys` and stay light on a dark phone; `dark`
+ * is Grafit (the live session). Card and tile corners are scaled to the
+ * drawn phone's width, so they keep the app's proportions.
+ *
+ * `figure` puts the figure behind the top of the screen, as on I dag.
  *
  * `scroll` lets the content run past the fold, as in the app: the
  * screen scrolls inside the frame and fades out above the tab bar.
@@ -40,6 +44,7 @@ export default function PhoneFrame({
   width = 280,
   interactive = false,
   scroll = false,
+  figure = false,
   className,
   children,
 }: {
@@ -49,6 +54,7 @@ export default function PhoneFrame({
   width?: number;
   interactive?: boolean;
   scroll?: boolean;
+  figure?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -57,8 +63,9 @@ export default function PhoneFrame({
     <div
       role={interactive || scroll ? "group" : "img"}
       aria-label={label}
-      className="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--pw)*0.13)] bg-bg text-[11px] leading-[1.4] text-fg"
+      className="relative isolate flex h-full flex-col overflow-hidden rounded-[calc(var(--pw)*0.13)] bg-bg [background-image:var(--light)] text-[11px] leading-[1.4] text-fg"
     >
+      {figure ? <i aria-hidden="true" className="figure left-1/2 top-[6%] w-[92%] -translate-x-1/2" /> : null}
       <PhoneStatusBar />
       {scroll ? (
         <div
@@ -82,7 +89,7 @@ export default function PhoneFrame({
           {children}
         </div>
       )}
-      <PhoneTabBar tab={tab} dark={dark} />
+      <PhoneTabBar tab={tab} />
     </div>
   );
 
@@ -94,14 +101,15 @@ export default function PhoneFrame({
         className,
       )}
     >
-      {dark ? (
-        <div data-theme="nat" className="h-full">
-          {screen}
-        </div>
-      ) : (
-        screen
-      )}
-      {/* Island sits on the bezel, outside any Nat block, so it stays ink. */}
+      <div
+        data-theme={dark ? "grafit" : "glas"}
+        data-lys={dark ? undefined : ""}
+        style={SCREEN_SHAPE}
+        className="h-full"
+      >
+        {screen}
+      </div>
+      {/* Island sits on the bezel, outside the screen's scope, so it stays ink. */}
       <i
         aria-hidden="true"
         className="absolute left-1/2 top-[calc(var(--pw)*0.032_+_9px)] z-10 h-6 w-[31%] -translate-x-1/2 rounded-full bg-fg"
@@ -109,6 +117,12 @@ export default function PhoneFrame({
     </div>
   );
 }
+
+/** The app's 30 px card and 22 px tile on a 375 px phone, scaled to the drawn one. */
+const SCREEN_SHAPE = {
+  "--r-card": "calc(var(--pw) * 0.08)",
+  "--r-tile": "calc(var(--pw) * 0.058)",
+} as CSSProperties;
 
 /**
  * The drawn status bar at the top of a screen. Exported because the
@@ -132,14 +146,18 @@ export function PhoneStatusBar({ className }: { className?: string }) {
   );
 }
 
-/** The drawn tab bar at the foot of a screen. Exported for the same reason. */
+/**
+ * The drawn tab bar at the foot of a screen: the app's floating pill.
+ * Exported for the same reason. `flat` is Nord's bar in the page flow,
+ * kept for the motor demo until that section moves.
+ */
 export function PhoneTabBar({
   tab,
-  dark = false,
+  flat = false,
   className,
 }: {
   tab?: PhoneTab;
-  dark?: boolean;
+  flat?: boolean;
   className?: string;
 }) {
   const t = useTranslations("Marketing.landing");
@@ -152,14 +170,32 @@ export function PhoneTabBar({
     crew: nav("crew"),
   };
 
+  if (!flat) {
+    return (
+      <div aria-hidden="true" className={cn("relative flex-none px-[10px] pb-[18px] pt-1.5", className)}>
+        <div className="pane grid grid-cols-5 rounded-control p-[4px]">
+          {TABS.map((key) => (
+            <span
+              key={key}
+              className={cn(
+                "flex flex-col items-center gap-[2px] rounded-control py-[4px] text-[8px]",
+                key === tab ? "chip font-medium text-fg" : "text-fg-dim",
+              )}
+            >
+              <TabGlyph tab={key} />
+              {tabLabel[key]}
+            </span>
+          ))}
+        </div>
+        <i className="absolute bottom-1.5 left-1/2 h-1 w-[34%] -translate-x-1/2 rounded-full bg-fg opacity-85" />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        "relative grid flex-none grid-cols-5 border-t border-line px-2 pb-5 pt-2",
-        dark ? "bg-bg-3" : "bg-bg-2",
-        className,
-      )}
+      className={cn("relative grid flex-none grid-cols-5 border-t border-line bg-bg-2 px-2 pb-5 pt-2", className)}
     >
       {TABS.map((key) => {
         const on = key === tab;

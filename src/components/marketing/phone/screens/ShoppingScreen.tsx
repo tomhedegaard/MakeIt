@@ -35,7 +35,7 @@ export default function ShoppingScreen({ width, scroll }: { width?: number; scro
         <p className="mt-0.5 text-[10.5px] text-fg-dim">{sh("sub")}</p>
       </div>
 
-      <div data-domain="food" className="flex h-1.5 overflow-hidden bg-line">
+      <div data-domain="food" className="flex h-1.5 overflow-hidden rounded-control bg-line">
         <i data-shop-bar className="block h-full w-[29%] origin-left bg-domain" />
       </div>
       <Label>{sh("done")}</Label>
@@ -58,7 +58,7 @@ export default function ShoppingScreen({ width, scroll }: { width?: number; scro
                 <i
                   data-domain="food"
                   className={cn(
-                    "grid size-3 place-items-center border",
+                    "grid size-3 place-items-center rounded-[3px] border",
                     done ? "border-domain bg-domain" : "border-line-strong",
                   )}
                 />

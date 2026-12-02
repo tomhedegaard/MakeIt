@@ -13,7 +13,10 @@ const layout = readFileSync(new URL("../../app/layout.tsx", import.meta.url), "u
 const card = readFileSync(new URL("../../components/ui/Card.tsx", import.meta.url), "utf8");
 
 // Grafit står to gange: når telefonen er mørk, og når et scope tvinger den.
-const autoBlock = css.match(/@media \(prefers-color-scheme: dark\) \{\n  \[data-theme="glas"\],[\s\S]*?\n\}\n/)?.[0] ?? "";
+// `data-lys` holder et scope lyst, også når telefonen er mørk (landingen).
+const AUTO = '[data-theme="glas"]:not([data-lys])';
+const autoBlock =
+  css.match(/@media \(prefers-color-scheme: dark\) \{\n  \[data-theme="glas"\]:not\(\[data-lys\]\),[\s\S]*?\n\}\n/)?.[0] ?? "";
 const forcedBlock =
   css.match(/\n\[data-theme="grafit"\],\nhtml:has\(\.theme-root\[data-theme="grafit"\]\) \{[\s\S]*?\n\}/)?.[0] ?? "";
 
@@ -66,7 +69,7 @@ describe.each(MODES)("%s token gate (DESIGN.md, Colors)", (_name, theme, worst) 
 
 describe("Glas og Grafit structure (DESIGN.md)", () => {
   it("keeps the two Grafit blocks identical, so dark-by-phone and dark-by-scope cannot drift", () => {
-    const auto = readThemeTokens(autoBlock, '[data-theme="glas"]');
+    const auto = readThemeTokens(autoBlock, AUTO);
     const forced = readThemeTokens(forcedBlock, '[data-theme="grafit"]');
     expect(Object.keys(auto).length).toBeGreaterThan(40);
     expect(auto).toEqual(forced);

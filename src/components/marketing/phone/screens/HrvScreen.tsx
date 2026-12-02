@@ -32,9 +32,9 @@ export default function HrvScreen({
         <Headline>{s("hrv.title")}</Headline>
       </div>
 
-      <Card>
+      <Card glass>
         <Label>{h("latest")}</Label>
-        <p className="mt-1 font-display text-[52px]">
+        <p className="lit mt-1 font-display text-[52px]">
           {t("engine.steps.hrv.value")}
           <small className="ml-1 text-[12px] font-medium">{t("engine.steps.hrv.unit")}</small>
         </p>
@@ -56,7 +56,7 @@ export default function HrvScreen({
             <path
               d={HRV_LINE}
               fill="none"
-              className="stroke-domain"
+              className="stroke-(--chart-ink)"
               strokeWidth="2"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
@@ -68,11 +68,11 @@ export default function HrvScreen({
           </div>
           <div className="mt-1.5 flex gap-2.5 text-[8.5px] text-fg-dim">
             <span className="flex items-center gap-1">
-              <i className="inline-block h-1.5 w-2.5 rounded-sm bg-domain-line" />
+              <i className="inline-block h-1.5 w-2.5 bg-domain-line" />
               {h("legendBand")}
             </span>
             <span className="flex items-center gap-1">
-              <i className="inline-block h-0.5 w-2.5 rounded-sm bg-domain" />
+              <i className="inline-block h-0.5 w-2.5 bg-(--chart-ink)" />
               {t("engine.steps.hrv.label")}
             </span>
           </div>

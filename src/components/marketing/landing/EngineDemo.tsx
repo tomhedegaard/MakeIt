@@ -217,7 +217,7 @@ export default function EngineDemo() {
               </p>
             </div>
           </div>
-          <PhoneTabBar tab="train" className="mt-auto hidden lg:grid" />
+          <PhoneTabBar tab="train" flat className="mt-auto hidden lg:grid" />
         </div>
         {/* Øen ligger på kanten, som på PhoneFrame. Kun telefon-formen. */}
         <i

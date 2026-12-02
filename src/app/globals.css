@@ -108,6 +108,7 @@
  * alt uden for et scope er stadig Nord.
  *
  *   glas   = følger telefonen: Glas i lys, Grafit i mørk
+ *   glas + data-lys = altid lys (landingen og dens telefoner)
  *   grafit = altid mørk (passet)
  *
  * Token-navnene er Nords, så hver eksisterende klasse virker i begge
@@ -195,8 +196,8 @@ html:has(.theme-root[data-theme="glas"]) {
 /* Grafit står to gange: når telefonen er mørk, og når et scope tvinger
  * den. De to blokke skal være ens; glas-theme.test.ts holder dem sammen. */
 @media (prefers-color-scheme: dark) {
-  [data-theme="glas"],
-  html:has(.theme-root[data-theme="glas"]) {
+  [data-theme="glas"]:not([data-lys]),
+  html:has(.theme-root[data-theme="glas"]:not([data-lys])) {
     color-scheme: dark;
 
     --bg:           #000101;
@@ -863,6 +864,14 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   box-shadow: var(--card-shadow, none);
   -webkit-backdrop-filter: var(--card-blur, none);
   backdrop-filter: var(--card-blur, none);
+}
+/* Rude: glaskortets farve, kant og skygge uden slør. Til tegnede skærme
+ * (landingens telefoner), hvor der ikke ligger noget levende bag kortet. */
+.pane {
+  background: var(--card, var(--card-solid));
+  border: 1px solid var(--card-edge, var(--line));
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow, none);
 }
 .glass-tile { --glass-r: var(--r-tile); }
 .glass-pill { --glass-r: var(--r-control); }

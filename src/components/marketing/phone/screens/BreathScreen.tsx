@@ -36,7 +36,7 @@ export default function BreathScreen({ width, scroll }: { width?: number; scroll
           <span
             key={k}
             className={
-              "border px-2 py-1" + (k === "hold" ? "border-fg bg-fg text-bg" : "border-line text-fg-dim")
+              "rounded-control border px-2 py-1 " + (k === "hold" ? "border-fg bg-fg text-bg" : "border-line text-fg-dim")
             }
           >
             {br(k)}
