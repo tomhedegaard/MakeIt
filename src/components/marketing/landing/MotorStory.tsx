@@ -219,7 +219,7 @@ function ReportLine({ step, domain }: { step: MotorStepKey; domain: string }) {
         <span className="text-fg">{t(`${step}.time`)}</span>
         <span>{t(`${step}.source`)}</span>
       </p>
-      <h3 className="mt-7 flex items-center gap-2.5 text-[13px] font-medium text-domain">
+      <h3 className="mt-7 flex items-center gap-2.5 text-[13px] font-medium">
         <i aria-hidden="true" className="size-2 rounded-full bg-domain" />
         {t(`${step}.label`)}
       </h3>

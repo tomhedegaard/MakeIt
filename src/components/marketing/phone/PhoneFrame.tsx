@@ -148,16 +148,13 @@ export function PhoneStatusBar({ className }: { className?: string }) {
 
 /**
  * The drawn tab bar at the foot of a screen: the app's floating pill.
- * Exported for the same reason. `flat` is Nord's bar in the page flow,
- * kept for the motor demo until that section moves.
+ * Exported for the same reason.
  */
 export function PhoneTabBar({
   tab,
-  flat = false,
   className,
 }: {
   tab?: PhoneTab;
-  flat?: boolean;
   className?: string;
 }) {
   const t = useTranslations("Marketing.landing");
@@ -170,49 +167,22 @@ export function PhoneTabBar({
     crew: nav("crew"),
   };
 
-  if (!flat) {
-    return (
-      <div aria-hidden="true" className={cn("relative flex-none px-[10px] pb-[18px] pt-1.5", className)}>
-        <div className="pane grid grid-cols-5 rounded-control p-[4px]">
-          {TABS.map((key) => (
-            <span
-              key={key}
-              className={cn(
-                "flex flex-col items-center gap-[2px] rounded-control py-[4px] text-[8px]",
-                key === tab ? "chip font-medium text-fg" : "text-fg-dim",
-              )}
-            >
-              <TabGlyph tab={key} />
-              {tabLabel[key]}
-            </span>
-          ))}
-        </div>
-        <i className="absolute bottom-1.5 left-1/2 h-1 w-[34%] -translate-x-1/2 rounded-full bg-fg opacity-85" />
-      </div>
-    );
-  }
-
   return (
-    <div
-      aria-hidden="true"
-      className={cn("relative grid flex-none grid-cols-5 border-t border-line bg-bg-2 px-2 pb-5 pt-2", className)}
-    >
-      {TABS.map((key) => {
-        const on = key === tab;
-        return (
+    <div aria-hidden="true" className={cn("relative flex-none px-[10px] pb-[18px] pt-1.5", className)}>
+      <div className="pane grid grid-cols-5 rounded-control p-[4px]">
+        {TABS.map((key) => (
           <span
             key={key}
             className={cn(
-              "relative flex flex-col items-center gap-[3px] pt-[5px] text-[8px]",
-              on ? "font-medium text-fg" : "text-fg-dim",
+              "flex flex-col items-center gap-[2px] rounded-control py-[4px] text-[8px]",
+              key === tab ? "chip font-medium text-fg" : "text-fg-dim",
             )}
           >
-            {on ? <i className="absolute -top-[9px] h-[2px] w-[22px] bg-signal" /> : null}
             <TabGlyph tab={key} />
             {tabLabel[key]}
           </span>
-        );
-      })}
+        ))}
+      </div>
       <i className="absolute bottom-1.5 left-1/2 h-1 w-[34%] -translate-x-1/2 rounded-full bg-fg opacity-85" />
     </div>
   );

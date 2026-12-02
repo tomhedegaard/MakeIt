@@ -65,7 +65,7 @@ export default function ExerciseTile({ slug, name, playLabel }: { slug: string; 
         setPinned(!stop);
         setLive(!stop);
       }}
-      className="group flex h-full w-full cursor-pointer flex-col bg-bg text-left text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+      className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-tile bg-bg-3 text-left text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
     >
       <span className="relative block aspect-[720/398] w-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element -- static poster from /public */}

@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import DemoLoop from "@/components/marketing/DemoLoop";
 import ExerciseTile from "./ExerciseTile";
 import GalleryRig from "./GalleryRig";
+import ScrollSequence from "./ScrollSequence";
+import { HERO_SEQUENCE } from "@/lib/marketing/landing/hero";
 
 /**
  * The wall: one moving demo, then stills from the real library. The lead
@@ -24,10 +26,16 @@ const WALL = ["back-squat", "bench", "pull-up", "hip-thrust", "ohp", "row", "rdl
  * still while the visitor's scroll slides the tiles sideways
  * (globals.css `[data-gallery="on"]`). Without JS it is the grid it
  * always was.
+ *
+ * Under the wall the library's own lifter does one back-squat rep,
+ * scrubbed by its trip through the viewport (it stood in the hero until
+ * the figure took that place, DESIGN.md, Landing). The poster is the
+ * resting state, so nothing waits for JS or moves with reduced motion.
  */
 export default function ChapterTrain() {
   const t = useTranslations("Marketing.landing.chapters.train");
   const s = useTranslations("Marketing.landing.screens");
+  const h = useTranslations("Marketing.landing.hero");
   const facts = t.raw("facts") as string[];
 
   return (
@@ -51,7 +59,7 @@ export default function ChapterTrain() {
               className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-3 lg:overflow-visible lg:px-0"
             >
               <li
-                className="flex w-[64vw] max-w-[300px] shrink-0 snap-start flex-col bg-bg text-fg lg:col-span-2 lg:row-span-2 lg:w-auto lg:max-w-none"
+                className="flex w-[64vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-tile bg-bg-3 text-fg lg:col-span-2 lg:row-span-2 lg:w-auto lg:max-w-none"
               >
                 <DemoLoop
                   src={`/exercise-demos/${LEAD}.webm`}
@@ -76,13 +84,22 @@ export default function ChapterTrain() {
           <GalleryRig />
         </div>
 
-        <ul className="mt-12 grid gap-x-8 gap-y-5 md:grid-cols-3 lg:mt-16">
-          {facts.map((fact) => (
-            <li key={fact} className="border-t border-line-strong pt-4 text-[clamp(16px,1.3vw,19px)]">
-              {fact}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-12 grid items-end gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
+          <ul className="grid gap-x-8 gap-y-5 md:grid-cols-3 lg:grid-cols-1 lg:gap-y-7">
+            {facts.map((fact) => (
+              <li key={fact} className="border-t border-line-strong pt-4 text-[clamp(16px,1.3vw,19px)]">
+                {fact}
+              </li>
+            ))}
+          </ul>
+          <ScrollSequence
+            fit="contain"
+            base={HERO_SEQUENCE.base}
+            frameCount={HERO_SEQUENCE.frameCount}
+            poster={{ ...HERO_SEQUENCE.poster, alt: h("lifterAlt") }}
+            className="mx-auto aspect-[406/720] h-[clamp(260px,70vw,460px)] w-auto lg:mr-[clamp(0px,6vw,96px)]"
+          />
+        </div>
       </div>
     </section>
   );

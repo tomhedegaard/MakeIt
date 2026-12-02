@@ -61,7 +61,7 @@ export default function CrewAlone() {
                 className={cn(
                   "grid aspect-square place-items-center rounded-full text-[11px] md:text-[13px]",
                   i === YOU
-                    ? "bg-signal font-medium text-bg"
+                    ? "bg-fg font-medium text-bg outline-2 outline-offset-2 outline-fg"
                     : ACTIVE.has(i)
                       ? "bg-fg text-bg"
                       : "border border-line-strong text-fg-dim",
@@ -78,7 +78,7 @@ export default function CrewAlone() {
                 key={p}
                 style={{ ["--i" as string]: i }}
                 className={cn(
-                  "spot-card flex items-center gap-3 border border-line-strong bg-bg py-3 pl-3 pr-3 md:absolute md:max-w-[420px]",
+                  "spot-card flex items-center gap-3 rounded-control border border-line-strong bg-bg-2 py-3 pl-3 pr-5 md:absolute md:max-w-[420px]",
                   at,
                 )}
               >

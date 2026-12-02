@@ -184,7 +184,7 @@ export default function TierLadder({
           data-stack-card
           data-stack-i="0"
           className={cn(
-            "grid gap-6 border p-[clamp(20px,2.6vw,32px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
+            "grid gap-6 rounded-card border p-[clamp(20px,2.6vw,32px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
             legendPanel ? "border-fg bg-fg text-bg" : "border-line bg-bg-2",
           )}
         >

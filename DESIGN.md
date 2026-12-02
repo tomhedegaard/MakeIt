@@ -349,16 +349,17 @@ Linjen er blæk (1,75 px, runde samlinger). Båndet er en flad domænetint med 4
 
 ## Landing
 
-**Status 02.12.2026: landingen er under flytning på grenen `feat/landing-glas`. Telefonskærmene er flyttet. Hero, HRV-kapitlet og natten er en prøve, som Tom skal godkende, før resten bygges.**
+**Status 02.12.2026: landingen er flyttet på grenen `feat/landing-glas` og venter på Toms gennemsyn.** Fortællingen, teksterne og bevægelsen er uændrede (`docs/LANDING_BRIEF.md`, `docs/LANDING_MOTION.md`).
 
-- **Altid lys.** Landingen er Glas med `data-lys` (`<ThemeScope theme="glas" lys>`) og følger ikke telefonens mørke tilstand. Mørket er en del af fortællingen: de blokke, der før var lokale `nat`-blokke (HRV, natten, adgang), er lokale `data-theme="grafit"`-blokke, og nat til morgen (`data-dawn`) blander fra Grafit til Glas. Reglen om, at en mørk blok skal begrundes i indholdet, gælder stadig.
+- **Altid lys.** Landingen er Glas med `data-lys` (`<ThemeScope theme="glas" lys>`) og følger ikke telefonens mørke tilstand. Mørket er en del af fortællingen: HRV-kapitlet, natten og adgangspanelet er lokale `data-theme="grafit"`-blokke, og nat til morgen (`data-dawn`) blander fra Grafit til Glas. En ny mørk blok skal stadig begrundes i indholdet og have en linje her. Brug aldrig `ThemeScope` midt på siden.
 - **Telefonerne er appen.** `PhoneFrame` giver hver skærm sit eget scope (`glas` med `data-lys`, eller `grafit` for passet), så skærmen ligner appen, uanset siden omkring den. Glaskort i en tegnet skærm er `.pane`: glaskortets farve, kant og skygge uden slør.
-- **Figuren i hero** er det samme stillbillede som i appen (`.hero-figure`). Lerfigurens squat under scroll er taget ud af hero og skal flytte til Træning, hvor de 577 klip med samme krop bor.
-- **Dørene** er kort (`.pane`) med domænet som svag tone og prik. Navnet er blæk (The Dot Rule). Træning er neutral.
-- **Glas:** kun menuen er sløret (`glass glass-bar`).
-- **Bevægelse:** reglerne og byggeklodserne i `docs/LANDING_MOTION.md` gælder uændret. Landingens CSS er scopet til `[data-theme="glas"]`.
+- **Figuren i hero** er det samme stillbillede som i appen (`.hero-figure`). Lerfigurens squat under scroll står under øvelsesvæggen i Træning, hvor de 577 klip med samme krop bor.
+- **Domænet er tone og prik.** Dørene i hero er kort (`.pane`) med domænet som svag tone og prik; kapitlernes overskrifter og tal er blæk (The Dot Rule). Træning er neutral. Mad og Sind beholder deres tonede flader.
+- **Glas:** kun menuen er sløret (`glass glass-bar`). Alt andet er faste kort, så siden kan scrolle let.
+- **Former:** kort har kortets hjørner, felter og fliser flisens, og alt trykbart er pilleformet, som i appen.
+- **Bevægelse:** reglerne i `docs/design/NORD.md` (Bevægelse) og byggeklodserne i `docs/LANDING_MOTION.md` gælder uændret. Landingens CSS er scopet til `[data-theme="glas"]`.
 
-Ikke flyttet endnu, kun omfarvet af scopet: Træning, Mad, motoren efter natten, Sind, appen i dagslys, crew, Munk, stemmer, FAQ, adgang, footer og Spørg HQ. Her kan der stå kantede former og domænefarve som tekst, til de er gennemgået.
+Ikke afgjort på landingen: figuren er bleg i lys tilstand og er ikke tegnet til hero; kapitlernes toner er ført videre fra Nord og ikke tegnet om; "Spørg HQ"-panelet og FAQ'en har kun fået nye former. Reduceret bevægelse og en rigtig telefon er ikke prøvet efter flytningen.
 
 ## Do's and Don'ts
 
