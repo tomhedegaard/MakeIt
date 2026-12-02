@@ -204,6 +204,12 @@ const BLUR_BUDGET: Record<string, Record<string, number>> = {
     "app/(app)/reps/page.tsx": 1, // saldoen
     "components/app/MobileTabBar.tsx": 1,
   },
+  "/login": {
+    "app/login/page.tsx": 1, // det segmenterede valg
+  },
+  "/onboarding": {
+    "app/onboarding/OnboardingClient.tsx": 2, // topbjælke og bundbjælke
+  },
   "/glas": {
     "app/glas/page.tsx": 4, // kortet og tre fliser
   },

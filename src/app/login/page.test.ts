@@ -67,9 +67,9 @@ describe("login magic-link invite field", () => {
     expect(en.errors.missing).not.toMatch(/and code/i);
   });
 
-  it("is Nord: themed scope, light viewport, no glow and no gradient", () => {
-    expect(login).toContain('<ThemeScope theme="nord"');
-    expect(login).toMatch(/export const viewport[\s\S]*?themeColor: "#FFFFFF"/);
+  it("is Glas og Grafit: themed scope, chrome in the surface colour, no glow and no gradient", () => {
+    expect(login).toContain('<ThemeScope theme="glas"');
+    expect(login).toContain("export const viewport = GLAS_VIEWPORT;");
     expect(login).not.toMatch(/rgba\(245,\s*242,\s*236/);
     expect(login).not.toMatch(/gradient|--glow/);
   });

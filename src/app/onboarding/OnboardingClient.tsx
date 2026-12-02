@@ -113,7 +113,7 @@ export default function OnboardingClient({
   return (
     <div className="min-h-dvh flex flex-col">
       {/* Top bar */}
-      <header className="safe-top sticky top-0 z-30 bg-bg border-b hairline">
+      <header className="safe-top sticky top-0 z-30 glass glass-bar">
         <Container className="h-14 flex items-center justify-between gap-3">
           <Logo />
           <div className="flex items-center gap-3">
@@ -122,7 +122,7 @@ export default function OnboardingClient({
             </span>
           </div>
         </Container>
-        <div className="h-1 bg-bg-3 overflow-hidden">
+        <div className="h-1 bg-(--inset) overflow-hidden">
           <div
             className="h-full bg-fg transition-all duration-500"
             style={{ width: `${(step / totalSteps) * 100}%` }}
@@ -271,7 +271,7 @@ export default function OnboardingClient({
                 sub={t("step2.introSub")}
               />
 
-              <div className="space-y-3">
+              <div className="card-bleed space-y-3">
                 {LIFT_KEYS.map((k) => (
                   <LiftCard
                     key={k}
@@ -329,7 +329,7 @@ export default function OnboardingClient({
             NEXT does not cover GOAL cards. Content has pb-28 on small
             screens to keep the last cards above the bar. */}
         <div
-          className="sticky bottom-0 lg:static z-30 border-t hairline bg-bg"
+          className="sticky bottom-0 lg:static z-30 glass glass-bar glass-bar-bottom lg:border-t-0 lg:bg-transparent lg:backdrop-filter-none"
           style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
         >
           <Container size="narrow" className="pt-3 flex items-center gap-3">
@@ -449,7 +449,7 @@ function Section({ eyebrow, title, children }: { eyebrow?: string; title: string
 }
 
 function Grid({ children }: { children: React.ReactNode }) {
-  return <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{children}</div>;
+  return <div className="card-bleed grid grid-cols-1 md:grid-cols-2 gap-3">{children}</div>;
 }
 
 function Choice({
@@ -466,7 +466,7 @@ function Choice({
   return (
     <label
       className={cn(
-        "surface-2 rounded-2xl p-5 cursor-pointer touch-app block lift",
+        "surface-2 p-5 cursor-pointer touch-app block lift",
         busy && "pointer-events-none opacity-60",
       )}
       style={{
@@ -552,7 +552,7 @@ function LiftCard({
     if (!busy) onChange({ ...answer, ...patch });
   };
   return (
-    <fieldset className="surface-2 rounded-2xl p-5 space-y-3">
+    <fieldset className="surface-2 p-5 space-y-3">
       <legend className="sr-only">{t(lift)}</legend>
       <div className="font-display text-section" aria-hidden>
         {t(lift)}
@@ -612,7 +612,7 @@ function LiftCard({
 
 function Banner({ children }: { children: React.ReactNode }) {
   return (
-    <div className="surface-2 rounded-lg px-4 py-3 text-copy">
+    <div className="surface-2 rounded-tile px-4 py-3 text-copy">
       · {children}
     </div>
   );
@@ -634,7 +634,7 @@ function Summary({
     { k: t("summary.equip"), v: equip ? t(`equipment.${equip}.title`) : "-" },
   ];
   return (
-    <ul className="surface-2 rounded-lg divide-y hairline overflow-hidden">
+    <ul className="surface-2 card-bleed divide-y hairline overflow-hidden">
       {rows.map((r) => (
         <li key={r.k} className="px-4 py-3 flex items-center gap-4 text-copy">
           <span className="eyebrow w-24 shrink-0">{r.k}</span>

@@ -1,9 +1,9 @@
-import type { Viewport } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import Logo from "@/components/Logo";
 import LanguageSelector from "@/components/LanguageSelector";
 import ThemeScope from "@/components/ui/ThemeScope";
+import { GLAS_VIEWPORT } from "@/lib/design/glas-viewport";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { COMPANY, SUPPORT_MAILTO } from "@/lib/company";
 import {
@@ -21,11 +21,8 @@ export async function generateMetadata() {
   return { title: t("metaTitle", { product: COMPANY.product }) };
 }
 
-// Kalk pilot (spec 2026-09-17). Merges with the root viewport.
-export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
-  colorScheme: "light",
-};
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const viewport = GLAS_VIEWPORT;
 
 type Tab = "magic" | "password" | "oauth";
 type PasswordMode = "signin" | "signup" | "reset";
@@ -51,7 +48,7 @@ export default async function LoginPage({
   const t = await getTranslations("Login");
 
   return (
-    <ThemeScope theme="nord" className="flex-1 flex flex-col">
+    <ThemeScope theme="glas" className="flex-1 flex flex-col">
       <main className="relative z-10 flex-1 flex items-center justify-center px-6 py-24">
         <div className="relative z-10 w-full max-w-md">
           <div className="mb-12 flex items-center justify-between">
@@ -193,22 +190,20 @@ async function TabBar({ active }: { active: Tab }) {
     { key: "oauth", label: t("oauth") },
   ];
   return (
-    <div className="flex gap-1 mb-6 surface-2 rounded-lg p-1 text-micro">
+    // Det segmenterede valg fra DESIGN.md: én glaspille, faner på 44 px.
+    <nav className="seg glass glass-pill mb-6">
       {tabs.map((t) => (
         <Link
           key={t.key}
           href={`/login?tab=${t.key}`}
-          className={`flex-1 text-center px-3 py-2 rounded-md transition-colors ${
-            active === t.key
-              ? "bg-bg-3 text-fg"
-              : "text-fg-dim hover:text-fg"
-          }`}
+          aria-current={active === t.key ? "page" : undefined}
+          className="seg-tab"
           scroll={false}
         >
           {t.label}
         </Link>
       ))}
-    </div>
+    </nav>
   );
 }
 
@@ -424,7 +419,7 @@ async function OAuthForm() {
             type="submit"
             name="provider"
             value="google"
-            className="btn btn-ghost w-full justify-center gap-3"
+            className="btn w-full justify-center gap-3"
           >
             <GoogleGlyph /> {t("continueGoogle")}
           </button>
@@ -432,7 +427,7 @@ async function OAuthForm() {
             type="submit"
             name="provider"
             value="apple"
-            className="btn btn-ghost w-full justify-center gap-3"
+            className="btn w-full justify-center gap-3"
           >
             <AppleGlyph /> {t("continueApple")}
           </button>
@@ -452,7 +447,7 @@ function LoginErrorAlert({
   return (
     <p
       role="alert"
-      className={`flex items-center gap-2 rounded-lg border border-danger/40 bg-danger/15 px-3 py-2 text-copy text-danger ${className}`}
+      className={`alert-danger flex items-center gap-2 px-3 py-2 text-copy ${className}`}
     >
       <DangerGlyph />
       <span>{children}</span>
@@ -505,7 +500,7 @@ function AppleGlyph() {
 async function SentState({ email, reset }: { email?: string; reset: boolean }) {
   const t = await getTranslations("Login.sent");
   return (
-    <div className="surface-2 rounded-2xl p-6">
+    <div className="surface-2 p-6">
       <div className="eyebrow mb-3">{t("eyebrow")}</div>
       <p className="text-fg-dim leading-relaxed mb-4">
         {reset ? t("bodyReset") : t("body")}

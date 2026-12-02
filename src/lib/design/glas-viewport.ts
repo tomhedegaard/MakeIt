@@ -5,7 +5,7 @@ import { youthClaimsFor } from "@/lib/youth/account";
 
 // Glas og Grafit (DESIGN.md): browserens chrome har fladens farve og følger
 // telefonens lys/mørk-indstilling.
-const GLAS_VIEWPORT: Viewport = {
+export const GLAS_VIEWPORT: Viewport = {
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#CDCED3" },
