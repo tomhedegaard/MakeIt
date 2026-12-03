@@ -64,7 +64,7 @@ export default function BodySettingsSection({
   }
 
   return (
-    <section className="surface-2 rounded-2xl p-5 lg:p-7 space-y-4" data-settings="body">
+    <section className="surface-2 card-bleed p-5 lg:p-7 space-y-4" data-settings="body">
       <SectionHeader title={t("title")} />
       <div className="text-meta text-fg-dim max-w-prose">{t("intro")}</div>
 

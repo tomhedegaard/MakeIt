@@ -115,14 +115,14 @@ export default function SettingsClient({
   return (
     <div className="space-y-6">
       {/* Language */}
-      <section className="surface-2 rounded-2xl p-5 lg:p-7 space-y-4">
+      <section className="surface-2 card-bleed p-5 lg:p-7 space-y-4">
         <SectionHeader eyebrow={tl("eyebrow")} title={tl("title")} />
         <p className="text-fg-dim text-meta max-w-md">{tl("description")}</p>
         <LanguageSelector />
       </section>
 
       {/* Profile */}
-      <section className="surface-2 rounded-2xl p-5 lg:p-7 space-y-4">
+      <section className="surface-2 card-bleed p-5 lg:p-7 space-y-4">
         <SectionHeader title={t("profile.title")} />
         <div className="grid gap-3 md:grid-cols-2">
           <Field label={t("profile.handleLabel")}>
@@ -171,9 +171,9 @@ export default function SettingsClient({
       </section>
 
       {/* Notifications */}
-      <section className="surface-2 rounded-2xl p-5 lg:p-7 space-y-4">
+      <section className="surface-2 card-bleed p-5 lg:p-7 space-y-4">
         <SectionHeader title={t("notifications.title")} />
-        <div className="rounded-xl border hairline px-4 py-3 flex items-start gap-4">
+        <div className="rounded-tile border hairline px-4 py-3 flex items-start gap-4">
           <div className="flex-1">
             <div className="text-copy font-medium mb-1">
               {t("notifications.pushTitle")}
@@ -233,7 +233,7 @@ export default function SettingsClient({
       {body}
 
       {/* Account info — read-only */}
-      <section className="surface-2 rounded-2xl p-5 lg:p-7">
+      <section className="surface-2 card-bleed p-5 lg:p-7">
         <SectionHeader title={t("account.title")} />
         <ul className="space-y-3 text-copy">
           <Row k={t("account.email")} v={settings.email ?? "-"} />
@@ -249,7 +249,7 @@ export default function SettingsClient({
       </section>
 
       {/* Data export */}
-      <section className="surface-2 rounded-2xl p-5 lg:p-7">
+      <section className="surface-2 card-bleed p-5 lg:p-7">
         <SectionHeader title={t("data.title")} />
         <p className="text-fg-dim text-meta mb-4 max-w-md">
           {t("data.description")}
@@ -265,7 +265,7 @@ export default function SettingsClient({
 
       {/* Danger zone */}
       <section
-        className="surface-2 rounded-2xl p-5 lg:p-7"
+        className="surface-2 card-bleed p-5 lg:p-7"
         style={{ borderColor: "var(--line-bright)" }}
       >
         <SectionHeader eyebrow={t("danger.eyebrow")} title={t("danger.title")} />
@@ -309,7 +309,7 @@ export default function SettingsClient({
             autoComplete="off"
             placeholder={t("danger.confirmPlaceholder", { phrase: deletePhrase })}
             onChange={(e) => setTyped(e.target.value)}
-            className="w-full rounded-xl border hairline bg-bg px-3 py-2.5 text-copy"
+            className="field"
           />
         </label>
         <div className="flex flex-wrap items-center justify-end gap-3 pt-1">

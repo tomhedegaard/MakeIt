@@ -61,6 +61,7 @@ export async function loadHrvBandCopy(
     legendBand: t("legendBand"),
     legendAvg: t("legendAvg"),
     rangeLabel: t("rangeLabel"),
+    belowBand: t("belowBand"),
   };
 }
 

@@ -139,7 +139,7 @@ export default async function NutritionPage({
       />
       {/* Bottom room under lg: the floating "+ Spiste noget andet" button
           must not sit on top of the footer line when scrolled to the end. */}
-      <Container className="py-8 pb-28 lg:py-12 space-y-8">
+      <Container className="pb-28 lg:pb-12 space-y-8">
       {err === "quota_plan" || err === "quota_swap" ? (
         <QuotaBanner
           kind={err === "quota_plan" ? "plan" : "swap"}
@@ -155,7 +155,8 @@ export default async function NutritionPage({
       <DailyCheckInCard checkin={checkin} hideNumbers={hide} />
 
       {/* Today's intake and the weigh-in share one card, so the plan starts sooner. */}
-      <div className={hide ? "surface-2" : "surface-2 grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] divide-y md:divide-y-0 md:divide-x divide-line"}>
+      {/* The page's one glass card (DESIGN.md, The Glass Rule). */}
+      <div className={hide ? "glass card-bleed overflow-hidden" : "glass card-bleed overflow-hidden grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] divide-y md:divide-y-0 md:divide-x divide-line"}>
         <DailyIntakeCard intake={intake} hideNumbers={hide} />
         {hide ? null : (
           <LogWeightCard
@@ -213,7 +214,7 @@ function KcalAdjustBanner({
 }) {
   const sign = delta > 0 ? "+" : "";
   return (
-    <div className="surface-2 rounded-xl border hairline-strong px-5 py-3 text-copy">
+    <div className="surface-2 border hairline-strong px-5 py-3 text-copy">
       <span className="eyebrow mr-2">{t("page.kcalAdjustEyebrow")}</span>
       {t.rich("page.kcalAdjustBody", {
         sign,
@@ -233,7 +234,7 @@ function FallbackPlanBanner({ t }: { t: T }) {
   return (
     // One quiet line, not a card: the plan below is still the point.
     <p className="max-w-3xl text-meta text-fg-dim">
-      <span className="text-warn">{t("page.fallbackEyebrow")}.</span>{" "}
+      <span className="font-medium text-fg">{t("page.fallbackEyebrow")}.</span>{" "}
       {t("page.fallbackBody")}
     </p>
   );
@@ -251,7 +252,7 @@ function QuotaBanner({
   const reset = describeNextAvailable(limit.nextAvailableAt);
   const label = kind === "plan" ? t("page.quotaLabelPlan") : t("page.quotaLabelSwap");
   return (
-    <div className="surface-2 rounded-xl border border-warn/40 px-5 py-3 text-copy">
+    <div className="surface-2 border border-warn/40 px-5 py-3 text-copy">
       <span className="eyebrow text-warn mr-2">{t("page.quotaEyebrow")}</span>
       {t("page.quotaBody", {
         label,
@@ -296,7 +297,7 @@ function EmptyState({
   );
   const resetLabel = describeNextAvailable(planLimit.nextAvailableAt);
   return (
-    <section className="surface-2 rounded-2xl p-6 lg:p-10 max-w-2xl">
+    <section className="surface-2 p-6 lg:p-10 max-w-2xl">
       <SectionHeader
         eyebrow={t("page.emptyEyebrow", { week: weekStartLabel(weekStart) })}
         title={t("page.emptyTitle")}
@@ -390,7 +391,7 @@ function PlanView({
   return (
     <>
       {/* Macro / meta strip */}
-      <section className={`grid ${hideNumbers ? "grid-cols-3" : "grid-cols-2 md:grid-cols-4"} gap-px bg-line border hairline rounded-lg overflow-hidden`}>
+      <section className={`grid ${hideNumbers ? "grid-cols-3" : "grid-cols-2 md:grid-cols-4"} gap-px bg-line border hairline rounded-tile overflow-hidden`}>
         {hideNumbers ? null : (
           <Stat label={t("page.statKcal")} value={plan.dailyKcal != null ? fmt(plan.dailyKcal) : "-"} />
         )}
@@ -411,7 +412,7 @@ function PlanView({
               <li key={dayKey} className="min-w-0">
                 <a
                   href={`#day-${i}`}
-                  className="block surface-2 rounded-xl p-3 md:p-4 text-center lift transition-colors"
+                  className="block surface-2 rounded-tile p-3 md:p-4 text-center lift transition-colors"
                   style={{
                     background: isToday ? "var(--bg-3)" : undefined,
                     borderColor: isToday ? "var(--line-bright)" : undefined,
@@ -513,14 +514,14 @@ function PlanView({
 
       {/* Supplements */}
       {supplements.length > 0 ? (
-        <section className="surface-2 rounded-2xl p-5 lg:p-6">
+        <section className="surface-2 p-5 lg:p-6">
           <div className="eyebrow mb-3">{t("page.supplementsEyebrow")}</div>
           <p className="text-fg-dim text-meta mb-4 max-w-prose">
             {t("page.supplementsBody")}
           </p>
           <ul className="grid gap-3 md:grid-cols-2">
             {supplements.map((s) => (
-              <li key={s.id} className="border hairline rounded-lg p-4">
+              <li key={s.id} className="border hairline rounded-tile p-4">
                 <div className="flex items-baseline justify-between gap-3 mb-1">
                   <div className="text-copy">{s.title}</div>
                   <span className="text-micro text-fg-dim">
@@ -563,7 +564,7 @@ function PlanView({
 
 function Stat({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="bg-bg p-5">
+    <div className="bg-(--card-solid) p-5">
       <div className="eyebrow mb-1.5">{label}</div>
       <div className="numeric text-section lg:text-title">{value}</div>
     </div>

@@ -1,3 +1,4 @@
+import { glasViewport } from "@/lib/design/glas-viewport";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/Container";
@@ -15,6 +16,9 @@ import { demoDualStream } from "@/lib/data/message-streams";
 import { demoEngineStrip } from "@/lib/adaptive/engine-strip";
 import { loadDualStreamCopy } from "@/lib/ui/sprint-b-copy";
 import { loadStripCopy } from "@/lib/ui/sprint-a-copy";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 /**
  * Member-side chat. One thread with the head coach. Coaches reach
@@ -64,7 +68,7 @@ export default async function MessagesPage() {
 
   return (
     <Container className="py-6 lg:py-12">
-      <div className="pt-2 pb-4 mb-4 border-b hairline">
+      <div className="pt-2 pb-4 mb-4 border-b border-[color:var(--page-rule,var(--line))]">
         <PageTitle
           kicker={t("eyebrow")}
           title={

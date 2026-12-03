@@ -7,6 +7,10 @@ import { getMyBuddy } from "@/lib/data/buddy";
 import type { ReadinessBucket } from "@/lib/hrv/types";
 import { BicepsFlexed, Dumbbell, Eye, Flame, MessageSquare, Moon } from "lucide-react";
 import { ICON } from "@/components/ui/icon";
+import { glasViewport } from "@/lib/design/glas-viewport";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 /**
  * CC-3 — /buddy overview surface.
@@ -129,7 +133,7 @@ export default async function BuddyPage() {
       <section className="space-y-3">
         <div className="eyebrow">{t("recentHeader")}</div>
         {buddy.recentInteractions.length === 0 ? (
-          <div className="surface-2 rounded-lg p-6">
+          <div className="surface-2 p-6">
             <p className="text-fg-dim text-meta">{t("noInteractions")}</p>
           </div>
         ) : (
@@ -139,7 +143,7 @@ export default async function BuddyPage() {
               return (
                 <li
                   key={i.id}
-                  className="surface-2 rounded-lg p-3 flex items-start gap-3"
+                  className="surface-2 rounded-tile p-3 flex items-start gap-3"
                 >
                   {(() => {
                     const Icon = INTERACTION_ICON[i.kind as keyof typeof INTERACTION_ICON];

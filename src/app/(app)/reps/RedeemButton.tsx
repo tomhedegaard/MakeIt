@@ -89,7 +89,7 @@ export default function RedeemButton({
                 <p className="text-fg-dim text-meta mb-5">{reward.description}</p>
               ) : null}
 
-              <div className="surface-2 rounded-lg p-4 mb-5">
+              <div className="rounded-tile border hairline bg-(--inset) p-4 mb-5">
                 <div className="flex items-baseline justify-between mb-3">
                   <span className="text-fg-dim text-meta">{t("price")}</span>
                   <span className="numeric text-card">
@@ -148,7 +148,7 @@ export default function RedeemButton({
                 {t("successBody")}
               </p>
 
-              <div className="surface-2 rounded-lg p-4 text-left mb-6">
+              <div className="rounded-tile border hairline bg-(--inset) p-4 text-left mb-6">
                 <div className="font-display text-card">{reward.name}</div>
                 <div className="text-micro text-fg-faint mt-1">
                   {t("successMeta", {

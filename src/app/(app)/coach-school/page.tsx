@@ -58,7 +58,7 @@ export default async function CoachSchoolTreePage() {
       </div>
 
       {lessons.length === 0 ? (
-        <div className="surface-2 rounded-lg p-6">
+        <div className="surface-2 card-bleed p-6">
           <p className="text-fg-dim text-meta">{t("tree.empty")}</p>
         </div>
       ) : (
@@ -68,19 +68,19 @@ export default async function CoachSchoolTreePage() {
           return (
             <section key={tier} className="space-y-3">
               <div className="eyebrow">{t(`tree.tierHeader.${tier}`)}</div>
-              <ul className="space-y-2">
+              <ul className="card-bleed space-y-2">
                 {group.map((l) => (
                   <li key={l.id}>
                     {l.unlocked ? (
                       <Link
                         href={`/coach-school/lessons/${l.slug}`}
-                        className="surface rounded-lg p-4 hover:bg-bg-3 transition-colors flex items-start gap-4 cursor-pointer"
+                        className="surface-2 lift rounded-tile p-4 flex items-start gap-4"
                       >
                         <LessonRowInner lesson={l} t={t} />
                       </Link>
                     ) : (
                       <div
-                        className="surface-2 rounded-lg p-4 flex items-start gap-4 opacity-60"
+                        className="surface-2 rounded-tile p-4 flex items-start gap-4 opacity-60"
                         aria-disabled="true"
                       >
                         <LessonRowInner lesson={l} t={t} locked />
@@ -116,7 +116,7 @@ function LessonRowInner({
       {locked ? (
         <Lock {...ICON} className="size-5 shrink-0 text-fg-dim" />
       ) : lesson.completedAt ? (
-        <Check {...ICON} className="size-5 shrink-0 text-signal" />
+        <Check {...ICON} className="size-5 shrink-0 text-fg" />
       ) : (
         <ChevronRight {...ICON} className="size-5 shrink-0 text-fg-dim" />
       )}

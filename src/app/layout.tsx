@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
@@ -17,6 +17,16 @@ const sans = Schibsted_Grotesk({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500"],
+});
+
+// Glas og Grafit (DESIGN.md) har også én stemme: Instrument Sans. Den
+// ligger på <html>, fordi sheets portalleres til <body>; globals.css
+// vælger den kun inde i et glas- eller grafit-scope (--font-ui).
+// Variabel skrift: 400 og 500, og 600 til "HQ" i navnet.
+const glas = Instrument_Sans({
+  variable: "--font-glas-stack",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -56,7 +66,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${sans.variable} antialiased`}
+      className={`${sans.variable} ${glas.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

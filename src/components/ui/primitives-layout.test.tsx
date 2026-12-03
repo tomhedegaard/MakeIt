@@ -9,9 +9,10 @@ describe("Card", () => {
   it("is a quiet token surface by default", () => {
     const html = renderToStaticMarkup(<Card>x</Card>);
     expect(html).toContain('data-card="quiet"');
-    // Nord: radius 0, så kortet har ingen rounded-klasse overhovedet.
+    // Hjørnet er scopets: rounded-card er 0 i Nord og 30 px i Glas og
+    // Grafit. Ingen anden rounded-klasse.
     expect(html).toMatch(/class="[^"]*bg-bg-2[^"]*p-5/);
-    expect(html).not.toMatch(/class="[^"]*\brounded-/);
+    expect(html.match(/\brounded-[a-z0-9]+/g)).toEqual(["rounded-card"]);
   });
 
   it("marks the primary card and scopes a domain", () => {

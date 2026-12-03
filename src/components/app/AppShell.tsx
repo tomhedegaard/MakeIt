@@ -13,6 +13,7 @@ import { logoutAction } from "@/app/(app)/actions";
 import MobileTabBar from "@/components/app/MobileTabBar";
 import { youthMayOpen, type YouthClaims } from "@/lib/youth/routes";
 import { YouthProvider } from "@/components/youth/YouthContext";
+import { isMovedRoute } from "@/lib/design/moved";
 
 const NAV = [
   { href: "/dashboard", labelKey: "today",    num: "01" },
@@ -86,6 +87,9 @@ export default function AppShell({
   }, [menuOpen]);
   // Immersive mode for the active workout — hide chrome.
   const immersive = pathname?.startsWith("/session");
+  // Glas og Grafit (DESIGN.md): flyttede ruter får scopet her, så skal og
+  // side skifter sammen. MakeIt Ung er ikke tegnet og bliver i Nord.
+  const glas = !youth && isMovedRoute(pathname);
 
   if (immersive) {
     return (
@@ -97,7 +101,10 @@ export default function AppShell({
 
   return (
     <YouthProvider value={youth}>
-    <div className="relative z-10 flex h-dvh flex-1 lg:h-auto lg:min-h-dvh">
+    <div
+      data-theme={glas ? "glas" : undefined}
+      className={cn("relative z-10 flex h-dvh flex-1 lg:h-auto lg:min-h-dvh", glas && "theme-root")}
+    >
       {/* Desktop sidebar (≥ lg) */}
       <aside className="hidden lg:flex w-[260px] shrink-0 flex-col border-r hairline bg-bg-2/40 sticky top-0 h-dvh">
         <div className="px-6 py-6 border-b hairline">
@@ -119,7 +126,7 @@ export default function AppShell({
                     aria-current={active ? "page" : undefined}
                     data-domain={domain}
                     className={cn(
-                      "group flex items-center gap-3 rounded-md px-3 py-2.5 text-copy transition-colors border-l-2 border-transparent",
+                      "group flex items-center gap-3 rounded-control px-3 py-2.5 text-copy transition-colors border-l-2 border-transparent",
                       active
                         ? "bg-bg-3 text-fg"
                         : "text-fg-dim hover:text-fg hover:bg-bg-3/60",
@@ -129,7 +136,8 @@ export default function AppShell({
                     <span
                       className={cn(
                         "numeric text-micro w-6",
-                        domain
+                        // Domænefarve som tekst holder kun 3:1 på Glas' flade (The Dot Rule).
+                        domain && !glas
                           ? "text-domain"
                           : "text-fg-faint group-hover:text-fg-dim"
                       )}
@@ -139,7 +147,7 @@ export default function AppShell({
                     <span className="tracking-tight">{t(`links.${item.labelKey}`)}</span>
                     {item.href === "/messages" && unreadMessages > 0 ? (
                       <span
-                        className="ml-auto numeric text-micro tabular-nums px-1.5 py-0.5 bg-fg text-bg"
+                        className="ml-auto numeric text-micro tabular-nums rounded-control px-1.5 py-0.5 bg-fg text-bg"
                         aria-label={t("shell.unread", { count: unreadMessages })}
                       >
                         {unreadMessages > 99 ? "99+" : unreadMessages}
@@ -156,7 +164,7 @@ export default function AppShell({
           {member.isCoach ? (
             <Link
               href="/coach"
-              className="block surface-2 p-3 rounded-lg mb-3 hover:bg-bg-3 transition-colors group"
+              className="block surface-2 p-3 mb-3 hover:bg-bg-3 transition-colors group"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -169,7 +177,7 @@ export default function AppShell({
               </div>
             </Link>
           ) : null}
-          <div className="surface-2 p-4 rounded-lg">
+          <div className="surface-2 p-4">
             <div className="flex items-center justify-between">
               <div>
                 <div className="eyebrow mb-1.5">{t("shell.tier")}</div>
@@ -188,12 +196,12 @@ export default function AppShell({
         </div>
       </aside>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         {/* Mobile top header — outside the scrollport. */}
         {/* Nord topbjælke (spec §5): ordmærke til venstre, beskeder og profil
             som 24 px linjeikoner til højre, 1 px linje under. Hvid flade,
-            ingen blur. */}
-        <header className="safe-top lg:hidden relative flex h-14 shrink-0 items-center justify-between pl-5 pr-2 border-b hairline z-30 bg-bg">
+            ingen blur. I Glas og Grafit: ingen linje og ingen egen flade. */}
+        <header className="safe-top lg:hidden relative flex h-14 shrink-0 items-center justify-between pl-5 pr-2 border-b hairline z-30 bg-bg data-glas:border-b-0 data-glas:bg-transparent" data-glas={glas || undefined}>
           <Logo />
           <div className="flex items-center">
             {/* Messages — kept one-tap on mobile after the tab bar
@@ -212,7 +220,7 @@ export default function AppShell({
               {unreadMessages > 0 ? (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 right-1 numeric text-micro tabular-nums px-1 py-0.5 bg-fg text-bg min-w-[14px] text-center"
+                  className="absolute top-1.5 right-1 numeric text-micro tabular-nums rounded-control px-1 py-0.5 bg-fg text-bg min-w-[14px] text-center"
                 >
                   {unreadMessages > 9 ? "9+" : unreadMessages}
                 </span>
@@ -236,7 +244,7 @@ export default function AppShell({
               </summary>
               <nav
                 aria-label={t("shell.menu")}
-                className="absolute right-0 top-full mt-2 w-48 rounded-lg border hairline bg-bg py-1"
+                className="absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-tile border hairline bg-bg-elev py-1"
               >
                 <ul>
                   {([
@@ -271,7 +279,13 @@ export default function AppShell({
         </header>
 
         <main
-          className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-tabbar lg:overflow-visible lg:pb-0"
+          className={cn(
+            "min-h-0 flex-1 overflow-y-auto overscroll-y-contain",
+            // Nord: bjælken er i flow, så kun lidt luft. Glas: bjælken svæver
+            // over scrollporten, så sidste linje skal kunne scrolles fri af den.
+            glas ? "pb-tabbar-float" : "pb-tabbar",
+            "lg:overflow-visible lg:pb-0",
+          )}
         >
           {demoMode ? (
             <div
@@ -285,7 +299,7 @@ export default function AppShell({
         </main>
         {/* In-flow on mobile so main's viewport ends above the tab bar.
             Fixed overlay was why #69's token bump never cleared Learn/Reps. */}
-        <MobileTabBar youth={youth} />
+        <MobileTabBar youth={youth} float={glas} />
       </div>
     </div>
     </YouthProvider>

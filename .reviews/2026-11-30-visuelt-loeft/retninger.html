@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ét system, to tilstande · I dag og HRV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Instrument+Sans:wght@400..600&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#17181a;color:#eceae6;font:400 15px/1.5 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Tavlen ---------- */
+.board{max-width:1480px;margin:0 auto;padding:56px 40px 96px}
+.board>h1{font:500 34px/1.1 "Hanken Grotesk";letter-spacing:-.02em}
+.board>p{max-width:640px;margin-top:10px;color:#a9a7a2}
+.row{display:grid;grid-template-columns:280px auto auto 1fr;gap:36px;align-items:start;margin-top:72px;padding-top:36px;border-top:1px solid #2c2d30}
+.row h2{font:500 26px/1.15 "Hanken Grotesk";letter-spacing:-.02em}
+.row h2 span{color:#8b8985;margin-right:8px}
+.row .lead{margin-top:10px;color:#c9c7c2}
+.row dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.row dt{color:#8b8985}
+.row figure{margin:0}
+.row figcaption{margin-top:12px;font-size:13px;color:#8b8985;text-align:center}
+.phone{zoom:.8;width:414px;padding:12px;border-radius:62px;background:#060607;box-shadow:0 0 0 1.5px #3a3b3e,0 40px 80px -30px #000}
+.phone .screen{border-radius:50px}
+.soma img{display:block;width:100%;max-width:520px;border-radius:18px}
+.soma a{color:#c9c7c2}
+body.solo{background:#000}
+body.solo .board{display:none}
+body.bgonly .screen *{color:transparent!important;text-shadow:none!important}
+body.bgonly .brand img{visibility:hidden}
+
+/* ---------- Fælles skærm (390 × 844) ---------- */
+.screen{--font:"Instrument Sans",sans-serif;--display:var(--font);isolation:isolate;position:relative;width:390px;height:844px;overflow:hidden;background:var(--base);color:var(--ink);font:400 15px/1.35 var(--font);letter-spacing:var(--track,0)}
+.screen svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.light{position:absolute;inset:0;pointer-events:none;z-index:1;background:var(--light)}
+.island{position:absolute;top:11px;left:50%;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:9}
+.status{position:absolute;inset:0 0 auto;height:54px;padding:16px 30px 0 36px;display:flex;justify-content:space-between;align-items:center;font:600 16px/1 var(--font);z-index:8}
+.status i{display:flex;gap:6px;align-items:center}
+.status b{display:block;width:25px;height:12px;border-radius:4px;border:1.5px solid currentColor;opacity:.9;position:relative}
+.status b::after{content:"";position:absolute;inset:1.5px;right:6px;border-radius:1.5px;background:currentColor}
+.status u{display:block;width:17px;height:11px;background:linear-gradient(90deg,currentColor 3px,transparent 3px 4.5px,currentColor 4.5px 7.5px,transparent 7.5px 9px,currentColor 9px 12px,transparent 12px 13.5px,currentColor 13.5px);clip-path:polygon(0 60%,100% 0,100% 100%,0 100%)}
+.top{position:absolute;top:54px;left:20px;right:12px;height:48px;display:flex;align-items:center;justify-content:space-between;z-index:6}
+.brand{display:flex;align-items:baseline;gap:7px;font:600 21px/1 var(--font);letter-spacing:-.03em}
+.brand small{font:400 12.5px/1 var(--font);letter-spacing:0;color:var(--ink2)}
+.brand img{height:10.5px;filter:var(--mark-filter,none);transform:translateY(.5px)}
+.top nav{display:flex;gap:2px}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+
+.head{position:absolute;top:108px;left:20px;right:20px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--c,currentColor);flex:none}
+h1{font:var(--h1-w,500) 42px/1 var(--display);letter-spacing:var(--h1-track,-.035em);margin-top:6px}
+.stats{display:flex;gap:18px;text-align:right;padding-bottom:3px}
+.stats div{font-size:12.5px;color:var(--ink2)}
+.stats b{display:block;font:var(--num-w,500) 22px/1.1 var(--display);letter-spacing:-.02em;color:var(--ink);text-shadow:var(--glow,none)}
+
+.fig{position:absolute;z-index:0;pointer-events:none;max-width:none;mix-blend-mode:screen;filter:var(--fig,none)}
+.hero .fig{mix-blend-mode:normal}
+
+.card{position:absolute;z-index:4;left:14px;right:14px;border-radius:30px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--card-shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.session{top:364px;padding:8px 20px 16px}
+.hq{display:flex;gap:10px;align-items:center;min-height:44px;font-size:13.5px;line-height:1.3;border-bottom:1px solid var(--hair)}
+.hq b{font:600 12.5px/1 var(--font);padding:5px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.session .eyebrow{margin-top:12px}
+.session h2{font:var(--h1-w,500) 27px/1.1 var(--display);letter-spacing:-.025em;margin-top:6px}
+.session p{font-size:14px;color:var(--ink2);margin-top:4px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
+.trio div{font-size:12.5px;color:var(--ink2)}
+.trio div+div{padding-left:14px;border-left:1px solid var(--hair)}
+.trio b{display:block;margin-top:2px;font:var(--num-w,500) 23px/1.1 var(--display);letter-spacing:-.02em;color:var(--ink);text-shadow:var(--glow,none)}
+.trio small{font:400 13px/1 var(--font);letter-spacing:0;color:var(--ink2);text-shadow:none}
+.actions{display:flex;gap:6px;margin-top:14px}
+.btn{height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;font:500 15.5px/1 var(--font);padding:0 16px}
+.btn.primary{flex:1;background:var(--primary);color:var(--primary-ink);box-shadow:var(--primary-shadow,none)}
+.btn.primary svg.i{width:18px;height:18px}
+.btn.ghost{font-weight:400;font-size:14px;color:var(--ink)}
+
+.tiles{position:absolute;z-index:4;top:650px;left:14px;right:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{position:static;height:88px;border-radius:22px;padding:12px 12px 0}
+.tile .eyebrow{font-size:12.5px}
+.tile b{display:block;margin-top:5px;font:var(--num-w,500) 24px/1 var(--display);letter-spacing:-.02em;text-shadow:var(--glow,none)}
+.tile b small{font:400 12.5px/1 var(--font);letter-spacing:0;color:var(--ink2);text-shadow:none}
+.tile span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink2)}
+
+.tabs{position:absolute;z-index:7;left:14px;right:14px;bottom:22px;height:66px;border-radius:33px;display:grid;grid-template-columns:repeat(5,1fr);padding:0 6px;background:var(--tab);border:1px solid var(--card-line);box-shadow:var(--card-shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--ink2);min-height:44px}
+.tabs a.on{color:var(--ink)}
+.tabs a.on svg.i{stroke-width:2.1}
+.tabs a.on::before{content:"";position:absolute;top:8px;left:50%;margin-left:-29px;width:58px;height:50px;border-radius:25px;background:var(--chip);z-index:-1}
+
+/* HRV */
+.head.hrv{display:block}
+.head.hrv p{margin-top:8px;max-width:310px;font-size:13.5px;color:var(--ink2)}
+.seg{position:absolute;z-index:5;top:225px;left:14px;right:14px;height:54px;border-radius:27px;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:var(--card);border:1px solid var(--card-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.seg a{display:grid;place-items:center;border-radius:22px;font-size:14px;color:var(--ink2)}
+.seg a.on{background:var(--seg-on);color:var(--seg-on-ink);font-weight:500;box-shadow:var(--seg-shadow,none)}
+.hero{mix-blend-mode:screen;position:absolute;z-index:2;top:282px;left:0;right:0;height:276px;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000)}
+.gauge{position:absolute;z-index:3;top:288px;left:63px;width:264px;height:264px}
+.gauge svg{position:absolute;inset:0;overflow:visible}
+.disc{position:absolute;inset:50px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--disc,var(--card));border:1px solid var(--card-line);box-shadow:var(--card-shadow);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.disc span{font-size:13px;color:var(--ink2)}
+.disc b{display:block;font:var(--num-w,500) 70px/.95 var(--display);letter-spacing:-.04em;text-shadow:var(--glow,none)}
+.disc b small{font:400 17px/1 var(--font);letter-spacing:0;color:var(--ink2);margin-left:3px;text-shadow:none}
+.read{position:absolute;z-index:4;top:556px;left:0;right:0;text-align:center}
+.read .pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:17px;font:500 14px/1 var(--font);background:var(--card);border:1px solid var(--card-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.read .pill i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--heart);color:var(--on-heart,#fff)}
+.read .pill svg.i{width:14px;height:14px;stroke-width:2.4}
+.read p{margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.read p b{font-weight:500;color:var(--ink)}
+.nights{top:622px;padding:14px 18px 12px;border-radius:26px}
+.nights header{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink2)}
+.nights header b{font:500 15px/1 var(--font);color:var(--ink)}
+.nights header span{display:inline-flex;align-items:center;gap:6px;margin-left:12px}
+.nights header span::before{content:"";width:14px;height:2px;border-radius:1px;background:var(--ink)}
+.nights header span.band::before{height:8px;border-radius:2px;background:var(--band)}
+.nights svg{display:block;width:100%;height:58px;margin-top:8px;overflow:visible}
+
+/* ---------- A · Glas ---------- */
+.screen[data-dir=glas]{--fig:brightness(2.5) contrast(.92);
+  --base:#cdced3;--ink:#111418;--ink2:#40464c;--hair:rgba(17,20,24,.12);
+  --card:rgba(255,255,255,.5);--card-line:rgba(255,255,255,.75);--blur:blur(26px) saturate(1.35);
+  --card-shadow:0 24px 44px -26px rgba(30,36,48,.45),inset 0 1px 0 rgba(255,255,255,.7);
+  --chip:rgba(255,255,255,.62);--tab:rgba(255,255,255,.58);
+  --primary:#111418;--primary-ink:#fff;--primary-shadow:0 12px 22px -12px rgba(17,20,24,.6);
+  --seg-on:#fff;--seg-on-ink:#111418;--seg-shadow:0 4px 12px -6px rgba(30,36,48,.4);
+  --heart:#b3202f;--body:#a8380b;--food:#116a35;--mind:#1d4ed8;--band:rgba(179,32,47,.2);
+  --light:radial-gradient(120% 70% at 12% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(104,110,124,.28))}
+/* ---------- B · Grafit ---------- */
+.screen[data-dir=grafit]{
+  --base:#000101;--ink:#f4f1ea;--ink2:#a4a8ad;--hair:rgba(255,255,255,.1);
+  --card:rgba(24,26,29,.56);--card-line:rgba(255,255,255,.1);--blur:blur(24px) saturate(1.2);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 50px -30px #000;
+  --chip:rgba(255,255,255,.1);--tab:rgba(22,24,27,.66);
+  --primary:#f4ecdd;--primary-ink:#141312;--primary-shadow:0 0 34px -6px rgba(255,236,205,.45);
+  --seg-on:rgba(255,255,255,.14);--seg-on-ink:#f4f1ea;
+  --heart:#f2545b;--on-heart:#19090a;--body:#ff9c41;--food:#45c487;--mind:#5b9df5;--band:rgba(242,84,91,.26);
+  --glow:0 0 26px rgba(255,236,205,.42);--mark-filter:invert(1);--disc-edge:#0b0c0d;
+  --light:radial-gradient(90% 46% at 70% 0%,rgba(190,205,225,.13),rgba(0,0,0,0) 70%)}
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>Ét system, to tilstande.</h1>
+  <p>Glas om dagen, Grafit om natten og under et pas. Samme skrift (Instrument Sans), samme former, samme figur og samme tal. Kun lyset skifter. Soma står til højre i hver række.</p>
+  <div id="rows"></div>
+</div>
+<div id="solo"></div>
+
+<script>
+// Alt indhold her er skrevet i filen selv. Det eneste udefra er ?only=, og det slås op i en fast liste.
+const I = {
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  cal:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  bell:'<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+  food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  mind:'<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>',
+  crew:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  right:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  down:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const put = (id, html) => document.getElementById(id).replaceChildren(document.createRange().createContextualFragment(html));
+
+// Figurens placering pr. retning: [bredde, venstre, top] på I dag, og det samme for nærbilledet på HRV.
+const FIG = {idag:[500,-40,-18], hrv:[760,-162,-433]};
+const fig = k => { const [w,x,y] = FIG[k]; return `<img class="fig" src="img/figur-grafit.png" alt="" style="width:${w}px;left:${x}px;top:${y}px">`; };
+
+const chrome = `
+  <div class="island"></div>
+  <div class="status"><span>9.41</span><i><u></u><b></b></i></div>
+  <div class="top">
+    <div class="brand">HQ <small>by</small><img src="../../public/brand/makeit-wordmark.png" alt="MAKEIT"></div>
+    <nav><a class="iconbtn" aria-label="Beskeder">${ic('msg')}</a><a class="iconbtn" aria-label="Profil">${ic('user')}</a></nav>
+  </div>`;
+const tabs = `<nav class="tabs">${[['cal','I dag'],['bell','Træn'],['food','Mad'],['mind','Mind'],['crew','Crew']].map(([i,l],n)=>`<a class="${n?'':'on'}">${ic(i)}${l}</a>`).join('')}</nav>`;
+
+function idag(dir){
+  return `<div class="screen" data-dir="${dir}">
+  ${fig('idag')}
+  <div class="light"></div>${chrome}
+  <div class="head">
+    <div><div class="eyebrow">Mandag 30. november</div><h1>I dag.</h1></div>
+    <div class="stats"><div>Stribe<b>12 dage</b></div><div>Reps · Athlete<b>1.420</b></div></div>
+  </div>
+  <section class="card session">
+    <div class="hq"><b>// HQ</b><span>HRV er lav i morges. Tag det roligt i toppen.</span></div>
+    <div class="eyebrow"><i class="dot" style="--c:var(--body)"></i>Dagens session · STR-12 · uge 4</div>
+    <h2>Dag A · Squat</h2>
+    <p>Topsæt @ RPE 8, 3×3 backoff</p>
+    <div class="trio"><div>Øvelser<b>4</b></div><div>Sæt<b>16</b></div><div>Ca. tid<b>65 <small>min</small></b></div></div>
+    <div class="actions"><a class="btn primary">Start pas ${ic('right')}</a><a class="btn ghost">Behold original</a></div>
+  </section>
+  <div class="tiles">
+    <div class="card tile"><div class="eyebrow"><i class="dot" style="--c:var(--heart)"></i>Hjerte</div><b>43 <small>ms</small></b><span>Under bånd</span></div>
+    <div class="card tile"><div class="eyebrow"><i class="dot" style="--c:var(--food)"></i>Mad</div><b>0 <small>kcal</small></b><span>af 2.400</span></div>
+    <div class="card tile"><div class="eyebrow"><i class="dot" style="--c:var(--mind)"></i>Sind</div><b>2 <small>af 5</small></b><span>Energi</span></div>
+  </div>
+  ${tabs}</div>`;
+}
+
+// Måleren: 40–62 ms over 270°. Båndet 51–57 ms, snit 54 ms, i morges 43 ms.
+function gauge(){
+  const c=132, r=122, a = ms => (135 + (ms-40)/22*270) * Math.PI/180;
+  const p = (ms, rad=r) => [c + rad*Math.cos(a(ms)), c + rad*Math.sin(a(ms))];
+  const arc = (m0, m1) => { const [x0,y0]=p(m0), [x1,y1]=p(m1); return `M${x0} ${y0}A${r} ${r} 0 ${(m1-m0)/22*270>180?1:0} 1 ${x1} ${y1}`; };
+  let ticks=''; for(let m=40;m<=62;m++){ const [x0,y0]=p(m, r-(m%5?5:9)), [x1,y1]=p(m); ticks+=`<path d="M${x0} ${y0}L${x1} ${y1}" opacity="${m%5?.35:.8}"/>`; }
+  const [mx,my]=p(43), [s0x,s0y]=p(54,r-13), [s1x,s1y]=p(54,r+6);
+  return `<svg viewBox="0 0 264 264" fill="none" stroke="var(--ink)" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+    <path d="${arc(40,62)}" opacity=".28"/>${ticks}
+    <path d="${arc(51,57)}" stroke="var(--heart)" stroke-width="7" opacity=".55"/>
+    <path d="M${s0x} ${s0y}L${s1x} ${s1y}" stroke="var(--heart)" stroke-width="2"/>
+    <circle cx="${mx}" cy="${my}" r="13" fill="var(--heart)" stroke="none" opacity=".22"/>
+    <circle cx="${mx}" cy="${my}" r="6.5" fill="var(--heart)" stroke="var(--disc-edge,#fff)" stroke-width="2"/>
+  </svg>`;
+}
+function nights(){
+  const d=[58,57,56,56,56,55,54,53,52,51,51,44,43,43], W=318, H=70, x=i=>i*W/(d.length-1), y=v=>H-(v-40)/(60-40)*H;
+  const line=d.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="HRV de seneste 14 nætter, fra 58 til 43 ms">
+    <rect x="0" y="${y(57)}" width="${W}" height="${y(51)-y(57)}" rx="4" fill="var(--band)"/>
+    <path d="${line}" fill="none" stroke="var(--ink)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x(13)}" cy="${y(43)}" r="4.5" fill="var(--heart)"/>
+  </svg>`;
+}
+function hrv(dir){
+  return `<div class="screen" data-dir="${dir}">
+  <div class="hero">${fig('hrv')}</div>
+  <div class="light"></div>${chrome}
+  <div class="head hrv">
+    <div class="eyebrow"><i class="dot" style="--c:var(--heart)"></i>Hjerte</div><h1>HRV.</h1>
+    <p>Din hjerterytmevariabilitet: et dagligt mål for, hvor klar din krop er til at træne.</p>
+  </div>
+  <nav class="seg"><a class="on">I dag</a><a>Forløb</a><a>Indsigt</a><a>Lær</a></nav>
+  <div class="gauge">${gauge()}<div class="disc"><div><span>HRV i morges</span><b>43<small>ms</small></b></div></div></div>
+  <div class="read">
+    <div class="pill"><i>${ic('down')}</i>Lav · under dit bånd</div>
+    <p>Dit normalområde <b>51–57 ms</b> · dit snit <b>54 ms</b></p>
+  </div>
+  <section class="card nights">
+    <header><b>14 nætter</b><div><span>Nat</span><span class="band">Dit bånd</span></div></header>
+    ${nights()}
+  </section>
+  ${tabs}</div>`;
+}
+
+const DIRS = [
+  {id:'glas', letter:'Lys', name:'Glas', lead:'Dagen. Kølig lysegrå flade, frostet glas, sort som eneste stærke farve. Figuren står som lys i fladen.',
+   spec:{Flade:'Kølig lysegrå',Glas:'Frostet og lyst',Figur:'Samme krop, lagt ind som lys',Hovedknap:'Sort'}},
+  {id:'grafit', letter:'Mørk', name:'Grafit', lead:'Natten og passet. Næsten sort flade, røgfarvet glas, og tallene er det eneste, der lyser.',
+   spec:{Flade:'Næsten sort',Glas:'Røgfarvet, næsten usynligt',Figur:'Samme krop, tegnet af én lyskant',Hovedknap:'Varmt lys'}},
+];
+const SOMA = 'https://media.designrush.com/inspiration_images/1115895/conversions/8_3cb48d3b4d7d-desktop.jpg';
+const [wantDir, wantKind] = (new URLSearchParams(location.search).get('only') || '').split('-');
+const solo = DIRS.find(d => d.id === wantDir);
+if (solo) {
+  document.body.className = 'solo';
+  put('solo', wantKind === 'hrv' ? hrv(solo.id) : idag(solo.id));
+} else {
+  put('rows', DIRS.map(d => `<section class="row">
+    <div><h2><span>${d.letter}</span>${d.name}</h2><p class="lead">${d.lead}</p>
+      <dl>${Object.entries(d.spec).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
+    <figure><div class="phone">${idag(d.id)}</div><figcaption>I dag</figcaption></figure>
+    <figure><div class="phone">${hrv(d.id)}</div><figcaption>HRV</figcaption></figure>
+    <figure class="soma"><img src="${SOMA}" alt="Soma, app-design af Rondesignlab" loading="lazy"><figcaption>Reference: Soma (Rondesignlab) · <a href="https://www.designrush.com/best-designs/apps/soma-app-design">se hele sagen</a></figcaption></figure>
+  </section>`).join(''));
+}
+
+// Til check.py: ?bg=1 skjuler al tekst, ?probe=1 skriver tekstfelter og trykflader ud som JSON.
+const q = new URLSearchParams(location.search);
+if (q.has('bg')) document.body.classList.add('bgonly');
+if (q.has('probe')) document.fonts.ready.then(() => {
+  const texts = [], walk = document.createTreeWalker(document.querySelector('.screen'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    if (!n.textContent.trim()) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    const c = getComputedStyle(n.parentElement);
+    for (const b of r.getClientRects()) texts.push({t: n.textContent.trim().slice(0, 28), x: b.x, y: b.y, w: b.width, h: b.height, color: c.color, size: parseFloat(c.fontSize), weight: +c.fontWeight});
+  }
+  const taps = [...document.querySelectorAll('.screen a')].map(a => { const b = a.getBoundingClientRect(); return {t: (a.textContent.trim() || a.getAttribute('aria-label')), w: b.width, h: b.height}; });
+  const pre = document.createElement('pre'); pre.id = 'probe'; pre.textContent = JSON.stringify({texts, taps}); document.body.append(pre);
+});
+</script>
+</body>
+</html>

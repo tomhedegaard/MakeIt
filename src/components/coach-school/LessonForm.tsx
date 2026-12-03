@@ -18,9 +18,9 @@ import type { LessonDetail } from "@/lib/data/lessons";
 type EvalScore = "needs_work" | "on_track" | "strong";
 
 const SCORE_PILL: Record<EvalScore, string> = {
-  needs_work: "border border-danger text-danger",
-  on_track: "border hairline-strong",
-  strong: "bg-bg-3",
+  needs_work: "rounded-control border border-danger text-danger",
+  on_track: "rounded-control border hairline-strong",
+  strong: "chip",
 };
 
 interface Result {
@@ -74,7 +74,7 @@ export default function LessonForm({ lesson }: { lesson: LessonDetail }) {
 
   if (result) {
     return (
-      <div className="surface rounded-lg p-5 space-y-4">
+      <div className="surface-2 card-bleed p-5 space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div className="eyebrow">{t("lesson.resultHeader")}</div>
           <div className="numeric text-section">
@@ -89,7 +89,7 @@ export default function LessonForm({ lesson }: { lesson: LessonDetail }) {
         </p>
 
         {result.practiceEvalScore ? (
-          <div className="surface-2 rounded-md p-3 space-y-2">
+          <div className="rounded-tile border hairline bg-(--inset) p-3 space-y-2">
             <div className="flex items-center gap-2">
               <span className="eyebrow">{t("lesson.evalHeader")}</span>
               <span
@@ -124,7 +124,7 @@ export default function LessonForm({ lesson }: { lesson: LessonDetail }) {
         <div className="eyebrow">{t("lesson.quizHeader")}</div>
         <ol className="space-y-4 list-none">
           {lesson.quiz.map((q, qIdx) => (
-            <li key={qIdx} className="surface rounded-lg p-4 space-y-3">
+            <li key={qIdx} className="surface-2 card-bleed p-4 space-y-3">
               <div className="flex items-start gap-3">
                 <span className="numeric text-section text-fg-faint shrink-0">
                   {String(qIdx + 1).padStart(2, "0")}
@@ -166,7 +166,7 @@ export default function LessonForm({ lesson }: { lesson: LessonDetail }) {
       {lesson.practiceScenario ? (
         <section className="space-y-3">
           <div className="eyebrow">{t("lesson.practiceHeader")}</div>
-          <div className="surface rounded-lg p-4 space-y-3">
+          <div className="surface-2 card-bleed p-4 space-y-3">
             {lesson.practiceScenario.context ? (
               <p className="text-meta text-fg-faint">
                 {lesson.practiceScenario.context}

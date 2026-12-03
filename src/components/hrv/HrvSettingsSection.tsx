@@ -99,7 +99,7 @@ export default function HrvSettingsSection({
   }
 
   return (
-    <section className="surface-2 rounded-2xl p-5 lg:p-7 space-y-5">
+    <section className="surface-2 card-bleed p-5 lg:p-7 space-y-5">
       <SectionHeader eyebrow={t("eyebrow")} title={t("title")} />
 
       {/* Consent to share HRV with coaches (0068): same control as on /hrv. */}
@@ -109,7 +109,7 @@ export default function HrvSettingsSection({
       <div className="space-y-3">
         <div className="eyebrow">{t("connected")}</div>
         {connections.length === 0 ? (
-          <div className="rounded-xl border hairline px-4 py-4 space-y-3">
+          <div className="rounded-tile border hairline px-4 py-4 space-y-3">
             <p className="text-copy text-fg-dim">
               {t("empty")}
             </p>
@@ -129,7 +129,7 @@ export default function HrvSettingsSection({
                 {connections.length > 1 && !connection.isPrimary ? (
                   <button
                     type="button"
-                    className="text-meta text-fg-dim border border-line-strong px-3 py-1.5 touch-app lift disabled:opacity-50 aria-disabled:opacity-50"
+                    className="text-meta text-fg-dim border border-line-strong rounded-control px-3 py-1.5 touch-app lift disabled:opacity-50 aria-disabled:opacity-50"
                     onClick={() => makePrimary(connection.id)}
                     aria-disabled={primaryPending}
                   >

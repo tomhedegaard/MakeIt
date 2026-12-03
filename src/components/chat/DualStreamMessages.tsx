@@ -46,7 +46,7 @@ export default function DualStreamMessages({
     >
       <section
         data-stream="munk"
-        className="surface-2 rounded-2xl overflow-hidden flex flex-col min-h-[280px]"
+        className="surface-2 card-bleed overflow-hidden flex flex-col min-h-[280px]"
       >
         <header className="px-5 py-4 border-b hairline">
           <div data-identity="coach" className="eyebrow mb-2">{copy.munkRole}</div>
@@ -67,7 +67,7 @@ export default function DualStreamMessages({
 
       <section
         data-stream="motor"
-        className="surface-2 rounded-2xl overflow-hidden flex flex-col min-h-[280px]"
+        className="surface-2 card-bleed overflow-hidden flex flex-col min-h-[280px]"
       >
         <header className="px-5 py-4 border-b hairline">
           <div data-identity="motor" className="eyebrow mb-2">{copy.motorRole}</div>

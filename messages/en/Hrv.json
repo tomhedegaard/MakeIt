@@ -27,7 +27,8 @@
     "disclaimer": "HRV is a recovery signal, not a diagnosis.",
     "legendBand": "Your band",
     "legendAvg": "Your avg",
-    "rangeLabel": "Personal normal range"
+    "rangeLabel": "Personal normal range",
+    "belowBand": "below your band"
   },
   "trends": {
     "eyebrow": "Recovery",

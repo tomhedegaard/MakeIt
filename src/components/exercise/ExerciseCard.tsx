@@ -37,9 +37,9 @@ export default async function ExerciseCard({
     return (
       <Link
         href={href}
-        className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-bg-3/60 transition-colors"
+        className="flex items-center gap-3 px-3 py-2 rounded-tile hover:bg-bg-3/60 transition-colors"
       >
-        <div className="shrink-0 surface-2 rounded-md p-1">
+        <div className="shrink-0 surface-2 rounded-tile p-1">
           <AnatomyThumb
             view={view}
             label={figureLabel}
@@ -65,7 +65,7 @@ export default async function ExerciseCard({
       className="surface-2 lift block min-w-0 overflow-hidden"
     >
       <div className="flex gap-4 p-4 sm:p-5">
-        <div className="shrink-0 surface-2 rounded-lg p-2">
+        <div className="shrink-0 surface-2 rounded-tile p-2">
           <AnatomyThumb
             view={view}
             label={figureLabel}

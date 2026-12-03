@@ -85,7 +85,7 @@ function WearableConnectBody() {
               aria-disabled={pending !== null}
               aria-busy={pending === provider.id}
               className={cn(
-                "surface-2 rounded-2xl p-5 text-left flex items-center justify-between gap-4 touch-app",
+                "surface-2 p-5 text-left flex items-center justify-between gap-4 touch-app",
                 pending !== null ? "opacity-70" : "lift",
               )}
             >
@@ -107,7 +107,7 @@ function WearableConnectBody() {
             <div
               key={provider.id}
               aria-disabled
-              className="surface-2 rounded-2xl p-5 flex items-center justify-between gap-4 opacity-45"
+              className="surface-2 p-5 flex items-center justify-between gap-4 opacity-45"
             >
               <span className="font-display text-card">
                 {provider.name}
@@ -123,7 +123,7 @@ function WearableConnectBody() {
       {error ? (
         <p
           role="alert"
-          className="mt-4 text-copy text-fg border border-line-strong rounded-lg px-4 py-3"
+          className="mt-4 text-copy text-fg border border-line-strong rounded-tile px-4 py-3"
         >
           {error}
         </p>

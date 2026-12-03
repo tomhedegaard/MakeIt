@@ -79,7 +79,7 @@ export default function SessionRunner({
 
   if (!running) {
     return (
-      <div className="rounded-2xl border hairline bg-bg-2/40 p-6 md:p-8 space-y-4">
+      <div className="rounded-card border hairline bg-(--soft-card) p-6 md:p-8 space-y-4">
         <SectionHeader eyebrow={t("eyebrow")} title={title} />
         {subtitle ? <p className="text-fg-dim">{subtitle}</p> : null}
         <p className="text-fg-dim text-meta">
@@ -97,7 +97,7 @@ export default function SessionRunner({
             <button
               type="button"
               onClick={() => setRunning(true)}
-              className="inline-flex items-center justify-center bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center rounded-control bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity"
             >
               {t("start")}
             </button>
@@ -152,7 +152,7 @@ export default function SessionRunner({
           type="button"
           onClick={complete}
           aria-disabled={pending}
-          className="inline-flex items-center justify-center bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity aria-disabled:opacity-50"
+          className="inline-flex items-center justify-center rounded-control bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity aria-disabled:opacity-50"
         >
           {pending ? t("saving") : t("finish")}
         </button>

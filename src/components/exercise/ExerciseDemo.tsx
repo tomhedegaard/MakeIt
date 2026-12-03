@@ -117,7 +117,7 @@ function DemoVideo({
       muted
       playsInline
       poster={poster}
-      className="rounded-lg w-full max-w-[240px]"
+      className="rounded-tile w-full max-w-[240px]"
     >
       <source src={webm} type="video/webm" />
       <source src={mp4} type="video/mp4" />

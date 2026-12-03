@@ -8,7 +8,7 @@ export function PrimaryMuscleTags({ muscles }: { muscles: MuscleGroup[] }) {
   return (
     <div className="flex gap-1 flex-wrap">
       {muscles.map((m) => (
-        <span key={m} className="px-2 py-0.5 text-micro bg-bg-3 text-fg-dim">
+        <span key={m} className="chip px-2 py-0.5 text-micro text-fg-dim">
           {MUSCLE_LABELS[m]}
         </span>
       ))}

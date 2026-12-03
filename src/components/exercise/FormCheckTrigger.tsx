@@ -39,7 +39,7 @@ export default function FormCheckTrigger({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full sm:w-auto flex items-center justify-between gap-4 surface-2 rounded-xl px-5 py-4 lift touch-app"
+        className="w-full sm:w-auto flex items-center justify-between gap-4 surface-2 rounded-tile px-5 py-4 lift touch-app"
       >
         <span className="flex items-center gap-3 text-left">
           <Video {...ICON} className="size-5 text-fg-dim shrink-0" />

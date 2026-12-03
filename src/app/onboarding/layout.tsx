@@ -1,12 +1,12 @@
-import type { Viewport } from "next";
 import { redirect } from "next/navigation";
 import ThemeScope from "@/components/ui/ThemeScope";
+import { GLAS_VIEWPORT } from "@/lib/design/glas-viewport";
 import { getSession } from "@/lib/auth";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { isYouthAccount } from "@/lib/youth/account";
 
-// Onboarding is Kalk (spec §2): light browser chrome. Merges with the root viewport.
-export const viewport: Viewport = { themeColor: "#FFFFFF", colorScheme: "light" };
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const viewport = GLAS_VIEWPORT;
 
 export default async function OnboardingLayout({
   children,
@@ -19,7 +19,7 @@ export default async function OnboardingLayout({
   if (member && (await isYouthAccount(member.id))) redirect("/dashboard");
 
   return (
-    <ThemeScope theme="nord" className="relative z-10 min-h-dvh">
+    <ThemeScope theme="glas" className="relative z-10 min-h-dvh">
       {children}
     </ThemeScope>
   );

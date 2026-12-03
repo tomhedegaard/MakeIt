@@ -234,7 +234,7 @@ export default function LifestyleLogCard({
   }
 
   return (
-    <section className="surface-2 rounded-2xl p-5 lg:p-7 space-y-5">
+    <section className="surface-2 p-5 lg:p-7 space-y-5">
       <SectionHeader eyebrow={t("eyebrow")} title={t("title")} />
 
       <Row label={t("alcohol")}>
@@ -331,7 +331,7 @@ export default function LifestyleLogCard({
       {error ? (
         <p
           role="alert"
-          className="text-copy text-fg border border-line-strong rounded-lg px-3 py-2"
+          className="text-copy text-fg border border-line-strong rounded-tile px-3 py-2"
         >
           {error}
         </p>

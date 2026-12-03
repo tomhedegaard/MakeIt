@@ -362,7 +362,7 @@ export default function OffPlanLogButton({
                             aria-pressed={answers[q.id] === o}
                             onClick={() => setAnswers((a) => ({ ...a, [q.id]: o }))}
                             className={cn(
-                              "border px-2.5 py-1.5 text-micro",
+                              "rounded-control border px-2.5 py-1.5 text-micro",
                               answers[q.id] === o ? "border-fg bg-fg text-bg" : "border-line-strong text-fg",
                             )}
                           >

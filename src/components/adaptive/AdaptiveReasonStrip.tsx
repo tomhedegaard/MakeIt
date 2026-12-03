@@ -1,6 +1,7 @@
 import MotorGlyph from "@/components/adaptive/MotorGlyph";
 import DomainMark, { type Domain } from "@/components/brand/DomainMark";
 import MunkMark from "@/components/brand/MunkMark";
+import { cn } from "@/lib/utils";
 import type {
   EngineStripModel,
   StripStepKey,
@@ -25,17 +26,34 @@ export type AdaptiveStripCopy = {
 export default function AdaptiveReasonStrip({
   model,
   copy,
+  glass = false,
 }: {
   model: EngineStripModel;
   copy: AdaptiveStripCopy;
+  /** Glas og Grafit (DESIGN.md): HQ's line on top of a glass card, "// HQ" as a chip and the gloss beside it. */
+  glass?: boolean;
 }) {
   if (model.steps.length === 0) return null;
 
   return (
     <details
       data-engine-strip=""
-      className="group border-t hairline"
+      className={cn("group hairline", glass ? "border-b" : "border-t")}
     >
+      {glass ? (
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-5 py-2 select-none touch-app">
+          <span className="chip flex shrink-0 items-center gap-1 px-2 py-1 text-micro font-(--hq-weight)">
+            <MotorGlyph className="size-3.5" />
+            {copy.role}
+          </span>
+          <p data-engine-gloss="" className="flex-1 text-meta">
+            {copy.gloss}
+          </p>
+          <span aria-hidden className="text-fg-dim text-micro group-open:rotate-180 transition-transform">
+            ↓
+          </span>
+        </summary>
+      ) : (
       <summary className="cursor-pointer list-none px-5 py-3 select-none touch-app hover:bg-bg-2">
         <div className="flex items-center gap-3">
           <MotorGlyph className="text-fg-dim" />
@@ -54,8 +72,9 @@ export default function AdaptiveReasonStrip({
           {copy.gloss}
         </p>
       </summary>
+      )}
 
-      <div className="px-5 pb-4 space-y-3">
+      <div className={cn("px-5 pb-4 space-y-3", glass && "pt-1")}>
         {/* Attribution lives in the opened strip only: "HQ" plus the gloss
             already say who adapted the week. */}
         <div className="flex items-center gap-2 text-micro text-fg-faint">

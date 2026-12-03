@@ -25,7 +25,8 @@ export default function Logo({
   const stacked = variant === "sender";
   return (
     <div className={cn("flex select-none", stacked ? "flex-col gap-1.5" : "items-baseline gap-2", className)}>
-      <span className={cn("font-display", stacked ? "text-title" : "text-section")}>HQ</span>
+      {/* 500 i Nord, 600 i Glas og Grafit (DESIGN.md, The Signature Rule). */}
+      <span className={cn("font-display font-(--hq-weight)", stacked ? "text-title" : "text-section")}>HQ</span>
       <span className="flex items-baseline gap-1.5 text-micro text-fg-dim">
         by
         <MakeItWordmark className="text-fg" />

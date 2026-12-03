@@ -16,10 +16,10 @@ import type { LiveCase } from "@/lib/data/coach-school";
  * itself with a stamped confirmation.
  */
 const PILL_FOR_DECISION: Record<CoachDecision, string> = {
-  approve: "bg-bg-3",
-  modify: "border hairline-strong",
-  escalate: "border border-fg",
-  reject: "border border-danger text-danger",
+  approve: "chip",
+  modify: "rounded-control border hairline-strong",
+  escalate: "rounded-control border border-fg",
+  reject: "rounded-control border border-danger text-danger",
 };
 
 export default function LiveDecisionCard({ liveCase }: { liveCase: LiveCase }) {
@@ -58,7 +58,7 @@ export default function LiveDecisionCard({ liveCase }: { liveCase: LiveCase }) {
 
   if (heldReason) {
     return (
-      <div className="surface rounded-lg p-5 space-y-3" aria-live="polite">
+      <div className="surface-2 p-5 space-y-3" aria-live="polite">
         <div className="flex items-center justify-between gap-4">
           <div className="eyebrow">@{liveCase.memberHandle}</div>
           <div className="text-meta text-fg-dim">
@@ -77,7 +77,7 @@ export default function LiveDecisionCard({ liveCase }: { liveCase: LiveCase }) {
 
   if (sent) {
     return (
-      <div className="surface rounded-lg p-5 space-y-3">
+      <div className="surface-2 p-5 space-y-3">
         <div className="flex items-center justify-between gap-4">
           <div className="eyebrow">@{liveCase.memberHandle}</div>
           <div className="text-micro text-fg-faint">
@@ -103,7 +103,7 @@ export default function LiveDecisionCard({ liveCase }: { liveCase: LiveCase }) {
   }
 
   return (
-    <div className="surface rounded-lg p-5 space-y-4">
+    <div className="surface-2 p-5 space-y-4">
       <div className="flex items-baseline justify-between gap-4">
         <div className="eyebrow">@{liveCase.memberHandle}</div>
         <div className="text-micro text-fg-faint">
@@ -111,7 +111,7 @@ export default function LiveDecisionCard({ liveCase }: { liveCase: LiveCase }) {
         </div>
       </div>
 
-      <div className="surface-2 rounded-md p-3 space-y-1">
+      <div className="rounded-tile border hairline bg-(--inset) p-3 space-y-1">
         <div className="eyebrow mb-1">{t("conditionsHeader")}</div>
         <ul className="text-micro text-fg/90 space-y-0.5">
           {Object.entries(liveCase.conditionsMet).map(([k, v]) => (

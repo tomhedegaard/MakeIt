@@ -44,11 +44,11 @@ export default async function CoachSchoolSandboxPage() {
       </div>
 
       {cases.length === 0 ? (
-        <div className="surface-2 rounded-lg p-6">
+        <div className="surface-2 card-bleed p-6">
           <p className="text-fg-dim text-meta">{t("empty")}</p>
         </div>
       ) : (
-        <ul className="space-y-4">
+        <ul className="card-bleed space-y-4">
           {cases.map((c) => (
             <li key={c.alertId}>
               <SandboxCaseCard sandboxCase={c} isDemo={!SUPABASE_ENABLED} />

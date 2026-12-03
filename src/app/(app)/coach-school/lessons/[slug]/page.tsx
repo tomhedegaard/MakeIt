@@ -34,7 +34,7 @@ export default async function CoachSchoolLessonPage({
     <Container className="py-6 lg:py-12 space-y-6">
       <Link
         href="/coach-school"
-        className="inline-flex items-center text-meta text-fg-faint hover:text-fg"
+        className="inline-flex min-h-11 items-center text-meta text-fg-dim hover:text-fg"
       >
         {t("lesson.backToTree")}
       </Link>
@@ -48,7 +48,7 @@ export default async function CoachSchoolLessonPage({
       </div>
 
       {/* Video — v0 placeholder when the bucket URL isn't yet recorded. */}
-      <section className="surface rounded-xl overflow-hidden bg-bg-3">
+      <section className="surface-2 card-bleed overflow-hidden">
         {lesson.videoUrl ? (
           <video
             src={lesson.videoUrl}
@@ -58,7 +58,7 @@ export default async function CoachSchoolLessonPage({
             className="w-full max-h-[420px] object-contain bg-media"
           />
         ) : (
-          <div className="aspect-video flex items-center justify-center text-fg-faint text-meta">
+          <div className="aspect-video flex items-center justify-center bg-(--inset) text-fg-dim text-meta">
             {t("lesson.videoPlaceholder")}
           </div>
         )}

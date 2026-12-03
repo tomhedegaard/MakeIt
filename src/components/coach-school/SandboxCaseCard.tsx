@@ -23,10 +23,10 @@ import type { SandboxCase } from "@/lib/data/coach-school";
  */
 const PILL_FOR_DECISION: Record<CoachDecision, string> = {
   // Nord: decisions read as ink weight, not hue. Status red only for reject.
-  approve: "bg-bg-3",
-  modify: "border hairline-strong",
-  escalate: "border border-fg",
-  reject: "border border-danger text-danger",
+  approve: "chip",
+  modify: "rounded-control border hairline-strong",
+  escalate: "rounded-control border border-fg",
+  reject: "rounded-control border border-danger text-danger",
 };
 
 export default function SandboxCaseCard({
@@ -83,7 +83,7 @@ export default function SandboxCaseCard({
 
   if (heldReason) {
     return (
-      <div className="surface rounded-lg p-5 space-y-3" aria-live="polite">
+      <div className="surface-2 p-5 space-y-3" aria-live="polite">
         <div className="flex items-center justify-between gap-4">
           <div className="eyebrow">@{sandboxCase.memberHandle}</div>
           <div className="text-meta text-fg-dim">
@@ -102,7 +102,7 @@ export default function SandboxCaseCard({
 
   if (revealed) {
     return (
-      <div className="surface rounded-lg p-5 space-y-4">
+      <div className="surface-2 p-5 space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div>
             <div className="eyebrow mb-1">@{sandboxCase.memberHandle}</div>
@@ -115,7 +115,7 @@ export default function SandboxCaseCard({
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="surface-2 rounded-md p-3">
+          <div className="rounded-tile border hairline bg-(--inset) p-3">
             <div className="eyebrow mb-1">{t("revealed.youHeader")}</div>
             <div
               className={`inline-flex items-center px-3 py-1 text-micro ${PILL_FOR_DECISION[revealed.beast]}`}
@@ -123,7 +123,7 @@ export default function SandboxCaseCard({
               {t(`decisions.${revealed.beast}`)}
             </div>
           </div>
-          <div className="surface-2 rounded-md p-3">
+          <div className="rounded-tile border hairline bg-(--inset) p-3">
             <div className="eyebrow mb-1">{t("revealed.munkHeader")}</div>
             <div
               className={`inline-flex items-center px-3 py-1 text-micro ${PILL_FOR_DECISION[revealed.munk]}`}
@@ -146,7 +146,7 @@ export default function SandboxCaseCard({
   }
 
   return (
-    <div className="surface rounded-lg p-5 space-y-4">
+    <div className="surface-2 p-5 space-y-4">
       <div className="flex items-baseline justify-between gap-4">
         <div className="eyebrow">@{sandboxCase.memberHandle}</div>
         <div className="text-micro text-fg-faint">
@@ -154,7 +154,7 @@ export default function SandboxCaseCard({
         </div>
       </div>
 
-      <div className="surface-2 rounded-md p-3 space-y-1">
+      <div className="rounded-tile border hairline bg-(--inset) p-3 space-y-1">
         <div className="eyebrow mb-1">{t("conditionsHeader")}</div>
         <ul className="text-micro text-fg/90 space-y-0.5">
           {Object.entries(sandboxCase.conditionsMet).map(([k, v]) => (

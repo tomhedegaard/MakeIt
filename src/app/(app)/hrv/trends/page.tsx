@@ -76,7 +76,7 @@ export default async function HrvTrendsPage() {
         title={t("title")}
         subtitle={t("subtitle")}
       />
-      <Container className="py-8 lg:py-12 space-y-8">
+      <Container className="pb-8 lg:pb-12 space-y-8">
         <HrvSubNav />
 
         {state === "empty" ? (
@@ -109,7 +109,7 @@ function StateProvisional({
   copy: Awaited<ReturnType<typeof loadHrvBandCopy>>;
 }) {
   return (
-    <section className="surface-2 rounded-2xl overflow-hidden">
+    <section className="surface-2 max-md:-mx-1.5 overflow-hidden">
       <div className="px-6 py-5 md:px-8 border-b hairline flex items-center gap-2">
         <span className="pulse-dot" />
         <span className="eyebrow eyebrow-domain">{copy.buildingTitle}</span>
@@ -151,7 +151,7 @@ function StateActive({
     <div className="space-y-8">
       <section
         id="band"
-        className="surface-2 rounded-2xl overflow-hidden"
+        className="surface-2 max-md:-mx-1.5 overflow-hidden"
       >
         <div className="px-6 py-5 md:px-8 border-b hairline flex items-center justify-between gap-3 flex-wrap">
           <span className="eyebrow eyebrow-domain">{copy.steadyEyebrow}</span>
@@ -193,7 +193,7 @@ function StateActive({
         </div>
       </section>
 
-      <section className="surface-2 rounded-2xl overflow-hidden">
+      <section className="surface-2 max-md:-mx-1.5 overflow-hidden">
         <div className="px-6 py-5 md:px-8 border-b hairline">
           <span className="eyebrow">{t("distribution.eyebrow")}</span>
         </div>

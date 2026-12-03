@@ -146,7 +146,7 @@ export default function AudioRecorder({
   }
 
   return (
-    <div className="rounded-xl border hairline-strong px-3 py-2 flex items-center gap-3 bg-bg-2">
+    <div className="rounded-tile border hairline-strong px-3 py-2 flex items-center gap-3 bg-bg-2">
       {state === "idle" ? (
         <>
           <button

@@ -53,7 +53,7 @@ export default function SkipDaysCard({
   }
 
   return (
-    <section className="surface-2 rounded-2xl p-5">
+    <section className="surface-2 p-5">
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
           <div className="eyebrow mb-1">{t("eyebrow")}</div>

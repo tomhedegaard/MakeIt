@@ -24,7 +24,7 @@ export default function LanguageSelector() {
     <div
       role="group"
       aria-label={t("title")}
-      className="inline-flex border hairline-strong p-1"
+      className="inline-flex border hairline-strong rounded-control p-1"
     >
       {locales.map((locale) => {
         const isActive = locale === active;
@@ -35,7 +35,7 @@ export default function LanguageSelector() {
             onClick={() => select(locale)}
             aria-disabled={pending}
             aria-pressed={isActive}
-            className="px-4 py-1.5 text-copy font-medium transition-colors aria-disabled:opacity-60 touch-app"
+            className="rounded-control px-4 py-1.5 text-copy font-medium transition-colors aria-disabled:opacity-60 touch-app"
             style={{
               background: isActive ? "var(--fg)" : "transparent",
               color: isActive ? "var(--bg)" : "var(--fg-dim)",

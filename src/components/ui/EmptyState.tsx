@@ -24,7 +24,7 @@ export default function EmptyState({
       {...rest}
       data-empty-state
       className={cn(
-        "bg-bg-2 border border-line p-5 flex flex-col items-start gap-3",
+        "bg-bg-2 border border-line rounded-card p-5 flex flex-col items-start gap-3",
         className,
       )}
     >

@@ -39,19 +39,20 @@ export type HrvBandView = {
   readings: ChartReading[];
 };
 
-export type BandRangeModel = {
-  state: BandMaturity;
-  width: number;
-  height: number;
-  trackY: number;
-  trackX1: number;
-  trackX2: number;
-  band: { x: number; width: number } | null;
-  avgX: number | null;
-  markX: number | null;
+/**
+ * Måleren (DESIGN.md): en skala i ms, som altid rummer morgenens måling,
+ * snittet og båndet. Ingen score, kun de målte millisekunder.
+ */
+export type GaugeModel = {
+  minMs: number;
+  maxMs: number;
+  /** One tick per `stepMs`; `major` ticks are drawn longer. */
+  ticks: { ms: number; major: boolean }[];
+  band: { lowMs: number; highMs: number } | null;
+  avgMs: number | null;
+  markMs: number;
 };
 
-const RANGE_PAD = 8;
 
 /**
  * Collapse a 5-bucket readiness into the three-word Heart label.
@@ -145,67 +146,42 @@ export function buildHrvBandView(readings: ChartReading[]): HrvBandView {
 }
 
 /**
- * Compact horizontal range used on /hrv (TrendChart language, not a
- * second chart dialect): faint track, personal band fill, dashed avg,
- * today's mark.
+ * Scale for the gauge. Null until there is a reading. The band and the
+ * average join the scale only once the band is steady.
  */
-export function buildBandRangeModel(
-  view: HrvBandView,
-  viewport: { width: number; height: number } = { width: 280, height: 36 },
-): BandRangeModel {
-  const { width, height } = viewport;
-  const trackY = height / 2;
-  const trackX1 = RANGE_PAD;
-  const trackX2 = width - RANGE_PAD;
-  const inner = trackX2 - trackX1;
+export function buildGaugeModel(view: HrvBandView): GaugeModel | null {
+  if (view.latestMs == null) return null;
+  const steady = view.state === "steady";
+  const band =
+    steady && view.bandLowMs != null && view.bandHighMs != null
+      ? { lowMs: view.bandLowMs, highMs: view.bandHighMs }
+      : null;
+  const avgMs = steady ? view.avgMs : null;
 
-  if (view.state !== "steady" || view.avgMs == null || view.latestMs == null) {
-    return {
-      state: view.state,
-      width,
-      height,
-      trackY,
-      trackX1,
-      trackX2,
-      band: null,
-      avgX: null,
-      markX: null,
-    };
+  const values = [view.latestMs];
+  if (avgMs != null) values.push(avgMs);
+  if (band) values.push(band.lowMs, band.highMs);
+  let minMs = Math.min(...values);
+  let maxMs = Math.max(...values);
+  // Air at both ends, and never a scale narrower than 20 ms.
+  const pad = Math.max(3, Math.round((maxMs - minMs) * 0.15));
+  minMs -= pad;
+  maxMs += pad;
+  const short = 20 - (maxMs - minMs);
+  if (short > 0) {
+    minMs -= Math.floor(short / 2);
+    maxMs += Math.ceil(short / 2);
   }
+  minMs = Math.max(0, Math.round(minMs));
+  maxMs = Math.round(maxMs);
 
-  const values = [view.latestMs, view.avgMs];
-  if (view.bandLowMs != null) values.push(view.bandLowMs);
-  if (view.bandHighMs != null) values.push(view.bandHighMs);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max - min || 1;
-  const pad = span * 0.18;
-  const domainMin = min - pad;
-  const domainMax = max + pad;
-  const domain = domainMax - domainMin || 1;
-
-  const xFor = (ms: number) => trackX1 + ((ms - domainMin) / domain) * inner;
-
-  const avgX = xFor(view.avgMs);
-  const markX = xFor(view.latestMs);
-  let band: BandRangeModel["band"] = null;
-  if (view.bandLowMs != null && view.bandHighMs != null) {
-    const left = xFor(view.bandLowMs);
-    const right = xFor(view.bandHighMs);
-    band = { x: left, width: Math.max(2, right - left) };
+  const span = maxMs - minMs;
+  const stepMs = span <= 45 ? 1 : span <= 90 ? 2 : 5;
+  const ticks: GaugeModel["ticks"] = [];
+  for (let ms = Math.ceil(minMs / stepMs) * stepMs; ms <= maxMs; ms += stepMs) {
+    ticks.push({ ms, major: ms % (stepMs * 5) === 0 });
   }
-
-  return {
-    state: view.state,
-    width,
-    height,
-    trackY,
-    trackX1,
-    trackX2,
-    band,
-    avgX,
-    markX,
-  };
+  return { minMs, maxMs, ticks, band, avgMs, markMs: view.latestMs };
 }
 
 /** Warm-up state for the same count — re-export so pages share one import. */

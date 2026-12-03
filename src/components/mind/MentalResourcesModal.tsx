@@ -172,7 +172,7 @@ function MentalResourcesDialog({
           {error ? (
             <div
               role="alert"
-              className="border border-danger/30 bg-danger/5 px-4 py-3 text-copy text-danger"
+              className="alert-danger px-4 py-3 text-copy text-danger"
             >
               {error}
             </div>

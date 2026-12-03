@@ -65,7 +65,7 @@ export default function SessionExerciseDemo({
       data-session-demo=""
       className="shrink-0 w-[104px] space-y-1.5"
     >
-      <div className="relative surface overflow-hidden">
+      <div className="relative rounded-tile border hairline bg-(--inset) overflow-hidden">
         <video
           ref={ref}
           data-session-demo-video=""
@@ -91,7 +91,7 @@ export default function SessionExerciseDemo({
             else video.pause();
           }}
           aria-label={paused ? playLabel : pauseLabel}
-          className="absolute bottom-0 right-0 size-11 flex items-center justify-center bg-bg text-fg border-l border-t hairline"
+          className="absolute bottom-0 right-0 size-11 flex items-center justify-center bg-bg text-fg border-l border-t hairline rounded-tl-tile"
         >
           {paused ? <Play {...ICON} className="size-5" /> : <Pause {...ICON} className="size-5" />}
         </button>

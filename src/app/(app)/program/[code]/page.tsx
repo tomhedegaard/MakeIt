@@ -58,7 +58,7 @@ export default async function ProgramDetailPage({
 
   return (
     <>
-      <div className="border-b hairline">
+      <div className="border-b border-[color:var(--page-rule,var(--line))]">
         <Container className="py-8 md:py-12">
           <div className="eyebrow mb-3 flex flex-wrap items-center gap-2">
             <Link href="/coaching" className="hover:text-fg">
@@ -76,7 +76,7 @@ export default async function ProgramDetailPage({
             </p>
           ) : null}
 
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-px bg-line border hairline rounded-lg overflow-hidden">
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-px bg-line border hairline rounded-tile overflow-hidden">
             <Meta label={t("meta.weeks")} value={program.weeks} />
             <Meta label={t("meta.days")} value={program.days.length} />
             <Meta
@@ -114,7 +114,7 @@ export default async function ProgramDetailPage({
         </section>
 
         {program.days.length === 0 ? (
-          <div className="surface-2 rounded-2xl p-8 text-meta text-fg-dim">
+          <div className="surface-2 card-bleed p-8 text-meta text-fg-dim">
             {t("emptyDays")}
           </div>
         ) : (
@@ -150,7 +150,7 @@ async function DayCard({ day }: { day: ProgramDetailDay }) {
 
   return (
     <li>
-      <article className="surface-2 rounded-2xl overflow-hidden">
+      <article className="surface-2 card-bleed overflow-hidden">
         <header className="px-5 pt-5 pb-4 border-b hairline">
           <div className="flex items-end justify-between gap-4 mb-2">
             <div className="min-w-0">
@@ -248,7 +248,7 @@ function MuscleChips({ muscles }: { muscles: MuscleGroup[] }) {
       {muscles.slice(0, 3).map((m) => (
         <span
           key={m}
-          className="px-1.5 py-0.5 bg-bg-3 text-fg-dim"
+          className="chip px-1.5 py-0.5 text-fg-dim"
         >
           {MUSCLE_LABELS[m]}
         </span>

@@ -37,7 +37,6 @@ import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import PageTitle from "@/components/ui/PageTitle";
 import SectionHeader from "@/components/ui/SectionHeader";
-import NarrativeBand from "@/components/ui/NarrativeBand";
 import Avatar from "@/components/ui/Avatar";
 import KeepOriginal from "@/components/dashboard/KeepOriginal";
 import MorningSignal from "@/components/dashboard/MorningSignal";
@@ -65,8 +64,12 @@ import {
 import { generatedSessionTitleKey } from "@/lib/i18n/member-bodycopy";
 import YouthToday from "@/components/youth/YouthToday";
 import { youthClaimsFor } from "@/lib/youth/account";
+import { glasViewport } from "@/lib/design/glas-viewport";
 
 type Translator = Awaited<ReturnType<typeof getTranslations<"Dashboard">>>;
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 function localizeGeneratedTitle(title: string, t: Translator): string {
   const key = generatedSessionTitleKey(title);
@@ -271,36 +274,36 @@ export default async function TodayPage() {
     : demoInsightStream();
 
   return (
-    <Container className="py-6 lg:py-12 space-y-8">
+    <Container className="relative isolate py-6 lg:py-12 space-y-8">
+      {/* Figuren (DESIGN.md): bag titlen og videre ned bag sessionskortet.
+          Pynt; teksten står fri af dens lyse dele eller på glas. Desktop er
+          ikke tegnet endnu, så dér vises den ikke. */}
+      <div aria-hidden className="figure left-1/2 -top-24 w-125 -translate-x-1/2 lg:hidden" />
       <FirstTimeTour />
 
       {/* 1. header: the date and "I dag." The week, the program and the
-          HQ/Munk line live on Træn, so the two tabs no longer open alike.
-          The kicker carries Krop's colour via data-domain. */}
-      <div data-domain="body">
-      <PageTitle
-        className="pt-2"
-        kicker={todayHeading(locale)}
-        title={t("greeting.title")}
-        action={
-          <div className="flex gap-6 sm:text-right">
+          HQ/Munk line live on Træn, so the two tabs no longer open alike. */}
+      <div className="relative pt-2">
+        <PageTitle kicker={todayHeading(locale)} title={t("greeting.title")} />
+        {/* Nøgletallene står på titlens linje, til højre (DESIGN.md, I dag). */}
+          <div className="absolute bottom-0.5 right-0 flex gap-5 text-right">
             <div>
-              <div className="eyebrow mb-1">{t("greeting.streakLabel")}</div>
-              <div className="numeric text-title">{stats?.streakDays ?? (connected ? 0 : 12)}</div>
-              <div className="text-micro text-fg-faint">{t("greeting.streakUnit")}</div>
+              <div className="text-micro text-fg-dim">{t("greeting.streakLabel")}</div>
+              <div>
+                <span className="font-display text-section numeric lit">{stats?.streakDays ?? (connected ? 0 : 12)}</span>{" "}
+                <span className="text-meta text-fg-dim">{t("greeting.streakUnit")}</span>
+              </div>
             </div>
             {/* Reps balance: the numbers card that carried it moved to Træn (#160). */}
             <Link href="/reps" className="block lift">
-              <div className="eyebrow mb-1">{t("greeting.repsLabel")}</div>
-              <div className="numeric text-title">
+              <div className="text-micro text-fg-dim">
+                {t("greeting.repsLabel")} · {member.tier}
+              </div>
+              <div className="font-display text-section numeric lit">
                 {new Intl.NumberFormat(intlLocaleTag(locale)).format(stats?.repsBalance ?? (connected ? 0 : 1420))}
               </div>
-              <div className="text-micro text-fg-faint">{member.tier}</div>
             </Link>
           </div>
-        }
-      />
-
       </div>
 
       {/*
@@ -309,69 +312,70 @@ export default async function TodayPage() {
         order. The rail spans the flexible middle row, so it starts right
         under the morning signal instead of waiting for the session card.
       */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr_auto_auto] lg:gap-x-10 items-start">
+      {/* På telefon står figuren fri mellem titlen og sessionskortet. */}
+      <div className="max-lg:mt-40 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr_auto_auto] lg:gap-x-10 items-start">
       {/* 2. todaySession */}
       <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
       {today ? (
-        <Card
-          variant="primary"
-          domain="body"
-          as="section"
+        // The one glass card on the page (DESIGN.md, The Glass Rule): HQ's
+        // line on top, then the session, its three numbers and the action.
+        <section
+          data-card="primary"
+          data-domain="body"
           data-dashboard="todaySession"
           aria-label={t("todaySession.ariaLabel")}
-          className="p-0 overflow-hidden"
+          className="glass overflow-hidden max-md:-mx-1.5"
         >
-          <div className="px-5 pt-5 pb-4 border-b hairline">
-            <span className="domain-stroke mb-3" aria-hidden />
-            <div className="flex items-center gap-2 mb-3 flex-wrap">
+          <AdaptiveReasonStrip model={engineStrip} copy={stripCopy} glass />
+
+          <div className="px-5 pt-3 pb-4">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="eyebrow eyebrow-domain">{t("todaySession.eyebrow", { programCode: today.programCode, week: today.week })}</span>
               {today.isDeload ? (
-                <span className="ml-auto numeric text-micro border hairline-strong px-2 py-0.5">
+                <span className="chip ml-auto numeric text-micro px-2 py-0.5">
                   {t("todaySession.deload")}
                 </span>
               ) : null}
             </div>
-            <h2 className="font-display text-section mb-2">
+            <h2 className="font-display text-section mt-1.5">
               {today.dayLabel}
             </h2>
-            <p className="text-fg-dim text-meta md:text-copy">{today.title}</p>
-          </div>
+            <p className="mt-1 text-fg-dim text-meta md:text-copy">{today.title}</p>
 
-          <AdaptiveReasonStrip model={engineStrip} copy={stripCopy} />
-
-          <div className="grid grid-cols-3 gap-px bg-line border-b hairline">
-            <div className="bg-bg-2 px-4 py-3">
-              <div className="eyebrow mb-1">{t("todaySession.exercises")}</div>
-              <div className="numeric text-section">{today.exerciseCount}</div>
-            </div>
-            <div className="bg-bg-2 px-4 py-3">
-              <div className="eyebrow mb-1">{t("todaySession.sets")}</div>
-              <div className="numeric text-section">{today.setCount}</div>
-            </div>
-            <div className="bg-bg-2 px-4 py-3">
-              <div className="eyebrow mb-1">{t("todaySession.estTime")}</div>
-              <div className="numeric text-section">
-                {today.estimatedMinutes}{" "}
-                <span className="text-fg-dim text-meta">{t("todaySession.minuteUnit")}</span>
+            <div className="mt-3 grid grid-cols-3 divide-x">
+              <div>
+                <div className="text-micro text-fg-dim">{t("todaySession.exercises")}</div>
+                <div className="mt-0.5 font-display text-section numeric lit">{today.exerciseCount}</div>
+              </div>
+              <div className="pl-3.5">
+                <div className="text-micro text-fg-dim">{t("todaySession.sets")}</div>
+                <div className="mt-0.5 font-display text-section numeric lit">{today.setCount}</div>
+              </div>
+              <div className="pl-3.5">
+                <div className="text-micro text-fg-dim">{t("todaySession.estTime")}</div>
+                <div className="mt-0.5">
+                  <span className="font-display text-section numeric lit">{today.estimatedMinutes}</span>{" "}
+                  <span className="text-fg-dim text-meta">{t("todaySession.minuteUnit")}</span>
+                </div>
               </div>
             </div>
+
+            {/* Start sits above the exercise list so it stays above the fold on phones (spec §6). */}
+            <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+              <Link href={`/session/${today.id}`} className="btn btn-primary flex-1">
+                {t("todaySession.start")}
+              </Link>
+              {adaptation ? (
+                <KeepOriginal
+                  modifierId={adaptation.modifierId}
+                  sessionId={today.id}
+                  accepted={adaptation.acceptedByMember}
+                />
+              ) : null}
+            </div>
           </div>
 
-          {/* Start sits above the exercise list so it stays above the fold on phones (spec §6). */}
-          <div className="p-4 lg:p-5 flex flex-col items-stretch gap-3 border-b hairline">
-            <Link href={`/session/${today.id}`} className="btn btn-primary btn-xl">
-              {t("todaySession.start")}
-            </Link>
-            {adaptation ? (
-              <KeepOriginal
-                modifierId={adaptation.modifierId}
-                sessionId={today.id}
-                accepted={adaptation.acceptedByMember}
-              />
-            ) : null}
-          </div>
-
-          <ul className="divide-y hairline">
+          <ul className="divide-y border-t hairline">
             {today.exercises.map((ex, i) => {
               const row = (
                 <>
@@ -398,7 +402,7 @@ export default async function TodayPage() {
               );
             })}
           </ul>
-        </Card>
+        </section>
       ) : (
         <EmptyState
           role="region"
@@ -406,6 +410,7 @@ export default async function TodayPage() {
           data-dashboard="todaySession"
           data-domain="body"
           data-today-empty=""
+          className="max-md:-mx-1.5"
           title={t("todaySession.emptyTitle")}
           body={t("todaySession.emptyBody")}
           actionHref="/coaching"
@@ -452,7 +457,7 @@ export default async function TodayPage() {
           linkLabel={t("upcoming.seeWeek")}
         />
         {upcoming && upcoming.length > 0 ? (
-          <ul className="surface-2 divide-y hairline overflow-hidden">
+          <ul className="surface-2 divide-y hairline overflow-hidden max-md:-mx-1.5">
             {upcoming.map((row) => (
               <li key={row.id}>
                 <Link
@@ -467,7 +472,7 @@ export default async function TodayPage() {
             ))}
           </ul>
         ) : upcoming === null ? (
-          <ul className="surface-2 divide-y hairline overflow-hidden">
+          <ul className="surface-2 divide-y hairline overflow-hidden max-md:-mx-1.5">
             {mockUpcoming(t, locale).map((row) => (
               <li key={row.d} className="px-4 py-3 flex items-center gap-4">
                 <span className="eyebrow w-16 shrink-0">{row.d}</span>
@@ -477,7 +482,7 @@ export default async function TodayPage() {
             ))}
           </ul>
         ) : (
-          <div className="surface-2 p-6 text-meta text-fg-dim">
+          <div className="surface-2 p-6 text-meta text-fg-dim max-md:-mx-1.5">
             {t("upcoming.empty")}
           </div>
         )}
@@ -491,19 +496,19 @@ export default async function TodayPage() {
           linkLabel={t("crew.seeFeed")}
         />
         {feed && feed.length > 0 ? (
-          <ul className="space-y-2.5">
+          <ul className="surface-2 divide-y hairline overflow-hidden max-md:-mx-1.5">
             {feed.map((row) => (
               <CrewRow key={row.id} {...row} prLabel={t("crew.prBadge")} />
             ))}
           </ul>
         ) : feed === null ? (
-          <ul className="space-y-2.5">
+          <ul className="surface-2 divide-y hairline overflow-hidden max-md:-mx-1.5">
             {mockFeed(t).map((row, i) => (
               <CrewRow key={i} id={String(i)} {...row} prLabel={t("crew.prBadge")} />
             ))}
           </ul>
         ) : (
-          <div className="surface-2 p-6 text-meta text-fg-dim">
+          <div className="surface-2 p-6 text-meta text-fg-dim max-md:-mx-1.5">
             {t("crew.empty")}
             <div className="mt-3">
               <Link href="/community" className="btn btn-sm">{t("crew.share")}</Link>
@@ -519,15 +524,15 @@ export default async function TodayPage() {
         {/* Fortællebånd (spec §6.1): the human signature sits at the bottom
             of the day, after HQ's reading. */}
         {reviewedCount > 0 ? (
-          <NarrativeBand
-            kicker={t("formChecks.bandKicker")}
-            title={`${t("formChecks.answeredBefore")} ${t("formChecks.answeredCount", { count: reviewedCount })}`}
-            action={
-              <Link href="/profile#form-checks" className="btn btn-sm">
-                {t("formChecks.seeAnswer")}
-              </Link>
-            }
-          />
+          <Card as="section" className="max-md:-mx-1.5">
+            <SectionHeader
+              eyebrow={t("formChecks.bandKicker")}
+              title={`${t("formChecks.answeredBefore")} ${t("formChecks.answeredCount", { count: reviewedCount })}`}
+            />
+            <Link href="/profile#form-checks" className="btn btn-sm">
+              {t("formChecks.seeAnswer")}
+            </Link>
+          </Card>
         ) : null}
       </div>
       </div>
@@ -551,7 +556,7 @@ function CrewRow({
   who, what, when, pr, prLabel,
 }: Pick<CrewItem, "id" | "who" | "what" | "when" | "pr"> & { tier?: string; prLabel: string }) {
   return (
-    <li className="surface-2 p-4 flex items-center gap-3">
+    <li className="px-4 py-3 flex items-center gap-3">
       <Avatar handle={who} />
       <div className="flex-1 min-w-0">
         <div className="text-copy break-words">
@@ -561,7 +566,7 @@ function CrewRow({
         <div className="text-micro text-fg-faint mt-0.5">{when}</div>
       </div>
       {pr ? (
-        <span className="numeric text-micro border hairline-strong px-2 py-0.5 shrink-0">
+        <span className="chip numeric text-micro px-2 py-0.5 shrink-0">
           {prLabel}
         </span>
       ) : null}

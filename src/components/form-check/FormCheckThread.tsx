@@ -40,7 +40,7 @@ export default function FormCheckThread({
               data-form-thread-item={item.id}
               data-form-thread-status={item.status}
               data-queue-type={item.type}
-              className="surface rounded-xl px-4 py-3 space-y-2"
+              className="rounded-tile border hairline bg-(--inset) px-4 py-3 space-y-2"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="text-copy">{liftLabel(item)}</span>

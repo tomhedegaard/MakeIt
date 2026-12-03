@@ -1,3 +1,4 @@
+import { glasViewport } from "@/lib/design/glas-viewport";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/Container";
@@ -11,6 +12,9 @@ import { createClient } from "@/lib/supabase/server";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { hasAdultConfirmation } from "@/lib/auth/age";
 import { youthClaimsFor } from "@/lib/youth/account";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 export default async function SettingsPage() {
   const member = await getSession();

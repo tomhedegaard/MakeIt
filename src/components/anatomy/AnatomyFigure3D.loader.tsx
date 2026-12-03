@@ -7,7 +7,7 @@ import type AnatomyFigure3D from "./AnatomyFigure3D";
 const Loaded = dynamic(() => import("./AnatomyFigure3D"), {
   ssr: false,
   loading: () => (
-    <div className="surface-2 rounded-2xl flex items-center justify-center w-full h-full">
+    <div className="surface-2 flex items-center justify-center w-full h-full">
       <span className="text-micro text-fg-faint">
         Loading 3D…
       </span>

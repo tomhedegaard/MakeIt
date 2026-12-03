@@ -41,7 +41,7 @@ export default function MessageBubble({
       ) : null}
 
       <div
-        className="max-w-[85%] sm:max-w-[70%] rounded-2xl border hairline overflow-hidden"
+        className="max-w-[85%] sm:max-w-[70%] rounded-tile border hairline overflow-hidden"
         style={bubbleStyle}
       >
         {message.kind === "image" && message.mediaUrl ? (

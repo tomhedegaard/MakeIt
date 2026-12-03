@@ -1,3 +1,4 @@
+import { glasViewport } from "@/lib/design/glas-viewport";
 import { formatNumber } from "@/lib/utils";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -10,15 +11,22 @@ import { getSession } from "@/lib/auth";
 import { getMyFormChecks, type MyFormCheck } from "@/lib/data/me";
 import { getMyLifts, type LiftPr, type LiftStats } from "@/lib/data/lifts";
 import { COMPANY } from "@/lib/company";
+import { SUPABASE_ENABLED } from "@/lib/supabase/env";
+import { youthClaimsFor } from "@/lib/youth/account";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 export default async function ProfilePage() {
   const m = (await getSession())!;
-  const [formChecks, lifts] = await Promise.all([
+  const [formChecks, lifts, youth] = await Promise.all([
     // Pull a deeper history (was 8) so members can see real progression
     // over months. Volume is naturally low (Athlete = 1/month) so 50
     // is comfortable headroom even for power users.
     getMyFormChecks(m.id, 50),
     getMyLifts(m.id),
+    // MakeIt Ung is still Nord and always light; everyone else follows the phone.
+    SUPABASE_ENABLED ? youthClaimsFor(m.id) : null,
   ]);
   const reviewed = formChecks.filter((f) => f.reviewedAt);
   const pending = formChecks.filter((f) => !f.reviewedAt);
@@ -61,7 +69,7 @@ export default async function ProfilePage() {
             {lifts.map((l) => (
               <article
                 key={l.key}
-                className="surface-2 rounded-2xl p-5 lift"
+                className="surface-2 card-bleed p-5 lift"
               >
                 <div className="flex items-end justify-between mb-1">
                   <div className="eyebrow">{l.label}</div>
@@ -80,7 +88,7 @@ export default async function ProfilePage() {
                   ) : null}
                 </div>
                 <div className="flex items-baseline gap-1.5 mb-3">
-                  <span className="numeric text-title">
+                  <span className="numeric text-title lit">
                     {l.currentE1rm != null ? l.currentE1rm : "-"}
                   </span>
                   <span className="text-fg-dim text-micro">{t("lifts.e1rmUnit")}</span>
@@ -112,7 +120,7 @@ export default async function ProfilePage() {
                 {t("prs.autoDetected")}
               </span>
             </div>
-            <ul className="surface-2 rounded-2xl divide-y hairline overflow-hidden">
+            <ul className="surface-2 card-bleed divide-y hairline overflow-hidden">
               {recentPRs.map((pr, i) => (
                 <li
                   key={`${pr.date}-${pr.exerciseName}-${i}`}
@@ -141,7 +149,7 @@ export default async function ProfilePage() {
 
         {/* Settings + Billing */}
         <div className="grid gap-6 md:grid-cols-2">
-          <section className="surface-2 rounded-lg p-8">
+          <section className="surface-2 card-bleed p-8">
             <div className="eyebrow mb-4">{t("settings.eyebrow")}</div>
             <ul className="space-y-3 text-copy">
               <li className="flex items-center justify-between border-b hairline pb-3">
@@ -158,12 +166,12 @@ export default async function ProfilePage() {
               </li>
               <li className="flex items-center justify-between">
                 <span className="text-fg-dim">{t("settings.theme")}</span>
-                <span>{t("settings.themeValue")}</span>
+                <span>{t(youth ? "settings.themeValue" : "settings.themeValueAuto")}</span>
               </li>
             </ul>
           </section>
 
-          <section className="surface-2 rounded-lg p-8">
+          <section className="surface-2 card-bleed p-8">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <div className="eyebrow mb-2">{t("billing.eyebrow")}</div>
@@ -182,7 +190,7 @@ export default async function ProfilePage() {
         {/* Form-checks */}
         <section
           id="form-checks"
-          className="surface-2 rounded-lg p-6 md:p-8"
+          className="surface-2 card-bleed p-6 md:p-8"
           aria-label={t("formChecks.ariaLabel")}
         >
           <div className="flex items-end justify-between gap-4 mb-5">
@@ -198,7 +206,7 @@ export default async function ProfilePage() {
               </p>
             </div>
             {reviewed.length > 0 ? (
-              <span className="numeric text-micro border hairline-strong px-2 py-1 inline-flex items-center gap-2 shrink-0">
+              <span className="numeric text-micro border hairline-strong rounded-control px-2 py-1 inline-flex items-center gap-2 shrink-0">
                 <span className="size-1.5 rounded-full bg-fg" />
                 {reviewed.length === 1
                   ? t("formChecks.coachRepliesOne", { count: reviewed.length })
@@ -216,7 +224,7 @@ export default async function ProfilePage() {
               <FormCheckProgressionCard progression={progression} />
               <ul className="space-y-4">
               {formChecks.map((f) => (
-                <li key={f.id} className="surface rounded-xl overflow-hidden">
+                <li key={f.id} className="rounded-tile border hairline bg-(--inset) overflow-hidden">
                   <header className="px-5 pt-5 pb-3 flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="eyebrow mb-1">
@@ -278,7 +286,7 @@ export default async function ProfilePage() {
                         </div>
                       ) : null}
                       {f.aiFix ? (
-                        <div className="sm:col-span-2 rounded-lg surface-2 p-3">
+                        <div className="sm:col-span-2 rounded-tile border hairline bg-(--card-solid) p-3">
                           <div className="eyebrow mb-1.5">{t("formChecks.coachTip")}</div>
                           <p className="text-copy text-fg/90">{f.aiFix}</p>
                         </div>
@@ -292,7 +300,7 @@ export default async function ProfilePage() {
                       style={{ background: "var(--bg-3)" }}
                     >
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="numeric text-micro border hairline-strong px-2 py-0.5 inline-flex items-center gap-1.5">
+                        <span className="numeric text-micro border hairline-strong rounded-control px-2 py-0.5 inline-flex items-center gap-1.5">
                           <span className="size-1.5 rounded-full bg-fg" />
                           Mikael Munk · @Munk
                         </span>

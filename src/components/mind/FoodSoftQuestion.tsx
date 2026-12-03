@@ -8,7 +8,7 @@ import { getTranslations } from "next-intl/server";
 export default async function FoodSoftQuestion() {
   const t = await getTranslations("Mind.foodQuestion");
   return (
-    <section data-mind-food-question aria-labelledby="mind-food-question" className="border hairline bg-bg-2 p-5 space-y-3">
+    <section data-mind-food-question aria-labelledby="mind-food-question" className="rounded-card border hairline bg-bg-2 p-5 space-y-3">
       <h2 id="mind-food-question" className="font-display text-card">
         {t("title")}
       </h2>

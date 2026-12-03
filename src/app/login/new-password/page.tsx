@@ -1,9 +1,9 @@
-import type { Viewport } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Logo from "@/components/Logo";
 import ThemeScope from "@/components/ui/ThemeScope";
+import { GLAS_VIEWPORT } from "@/lib/design/glas-viewport";
 import { COMPANY } from "@/lib/company";
 import { createClient } from "@/lib/supabase/server";
 import { newPasswordAction } from "../actions";
@@ -13,10 +13,8 @@ export async function generateMetadata() {
   return { title: t("metaTitle", { product: COMPANY.product }) };
 }
 
-export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
-  colorScheme: "light",
-};
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const viewport = GLAS_VIEWPORT;
 
 /**
  * Landing for the reset mail: /auth/callback has exchanged the code,
@@ -37,7 +35,7 @@ export default async function NewPasswordPage({
   const errLabel = err ? (te.has(err) ? te(err) : te("fallback")) : null;
 
   return (
-    <ThemeScope theme="nord" className="flex-1 flex flex-col">
+    <ThemeScope theme="glas" className="flex-1 flex flex-col">
       <main className="relative z-10 flex-1 flex items-center justify-center px-6 py-24">
         <div className="relative z-10 w-full max-w-md">
           <div className="mb-12">
@@ -52,7 +50,7 @@ export default async function NewPasswordPage({
           {errLabel ? (
             <p
               role="alert"
-              className="mb-4 rounded-lg border border-danger/40 bg-danger/15 px-3 py-2 text-copy text-danger"
+              className="alert-danger mb-4 px-3 py-2 text-copy"
             >
               {errLabel}
             </p>

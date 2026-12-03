@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type Theme = "nord" | "nat";
+export type Theme = "nord" | "nat" | "glas" | "grafit";
 
 /**
  * The only way to switch a surface's theme (Nord, spec 2026-09-26 §3).
@@ -12,6 +12,10 @@ export type Theme = "nord" | "nat";
  * anywhere on a light page turns the whole page dark. For a dark
  * fortællebånd inside a light page use a plain `data-theme="nat"`
  * wrapper without `.theme-root`. Server component.
+ *
+ * Glas og Grafit (DESIGN.md) er det nye system: "glas" følger telefonens
+ * lys/mørk-indstilling, "grafit" er altid mørk (passet). Begge løftes
+ * til <html> som Nat.
  */
 export default function ThemeScope({
   theme,

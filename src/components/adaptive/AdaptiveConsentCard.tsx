@@ -57,7 +57,7 @@ export default function AdaptiveConsentCard({ eligible }: Props) {
   return (
     <section
       aria-labelledby="adaptive-consent-heading"
-      className="surface-2 rounded-2xl p-6 lg:p-7 space-y-4 border hairline"
+      className="surface-2 p-6 lg:p-7 space-y-4 border hairline"
     >
       <SectionHeader
         id="adaptive-consent-heading"
@@ -92,7 +92,7 @@ export default function AdaptiveConsentCard({ eligible }: Props) {
           type="button"
           aria-disabled={pending}
           onClick={enable}
-          className="flex-1 rounded-lg border hairline bg-fg text-bg px-4 py-3 text-copy lift touch-app aria-disabled:opacity-60"
+          className="flex-1 rounded-control border hairline bg-fg text-bg px-4 py-3 text-copy lift touch-app aria-disabled:opacity-60"
         >
           Slå adaptiv tilpasning til
         </button>

@@ -47,12 +47,12 @@ export default function MorningSignal({
 
   return (
     <section aria-label={t("label")}>
-      <ul className={`grid grid-cols-2 ${cards.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"} lg:grid-cols-1 gap-2`}>
+      <ul className={`grid grid-cols-2 ${cards.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"} lg:grid-cols-1 gap-2 max-md:-mx-1.5`}>
         {cards.map((card) => (
           <li
             key={card.domain}
             data-domain={card.domain}
-            className="min-w-0 flex flex-col border hairline bg-bg-2 max-sm:odd:last:col-span-2"
+            className="glass glass-tile min-w-0 flex flex-col max-sm:odd:last:col-span-2"
           >
             <Link href={card.href} className="relative flex min-w-0 flex-1 flex-col gap-1 p-4 sm:p-5 lift touch-app">
               <span className="sr-only">
@@ -60,7 +60,7 @@ export default function MorningSignal({
               </span>
               <span aria-hidden className="flex min-w-0 flex-col gap-1">
                 <span className="eyebrow eyebrow-domain">{t(`labels.${card.domain}`)}</span>
-                <span className={card.value !== undefined ? "numeric text-title text-fg" : "text-section text-fg"}>
+                <span className={card.value !== undefined ? "font-display numeric text-section text-fg lit" : "text-section text-fg"}>
                   {headline(card)}
                 </span>
                 {card.value !== undefined ? (

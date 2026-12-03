@@ -229,7 +229,7 @@ function Choice({
       type="button"
       onClick={onCheck}
       className={cn(
-        "surface-2 rounded-2xl p-5 cursor-pointer touch-app text-left w-full transition-colors lift",
+        "surface-2 p-5 cursor-pointer touch-app text-left w-full transition-colors lift",
         checked && "bg-bg-3 border-line-bright"
       )}
     >

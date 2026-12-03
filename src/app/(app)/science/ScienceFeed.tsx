@@ -6,6 +6,7 @@ import { intlLocaleTag } from "@/i18n/config";
 import { DOMAIN_COLOR, DOMAIN_ORDER } from "@/lib/science/domains";
 import type { DomainKey } from "@/lib/science/config";
 import type { ScienceFeedItem } from "@/lib/data/science";
+import { cn } from "@/lib/utils";
 
 type DomainFilter = DomainKey | "all";
 
@@ -82,13 +83,18 @@ function FilterChip({
   children: React.ReactNode;
 }) {
   return (
+    // Pille på 44 px; den valgte er en chip. Domænefarven er en prik,
+    // aldrig tekst eller kant (DESIGN.md, The Dot Rule).
     <button
       type="button"
       onClick={onClick}
-      data-active={active}
-      className="border px-3.5 py-1.5 text-meta transition-colors hairline text-fg-dim hover:text-fg data-[active=true]:text-fg data-[active=true]:border-line-bright"
-      style={color && active ? { color, borderColor: color } : undefined}
+      aria-pressed={active}
+      className={cn(
+        "inline-flex min-h-11 items-center gap-2 rounded-control border px-3.5 text-meta transition-colors duration-200 ease-out",
+        active ? "chip border-transparent font-medium text-fg" : "hairline-strong text-fg-dim hover:text-fg",
+      )}
     >
+      {color ? <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: color }} /> : null}
       {children}
     </button>
   );
@@ -125,19 +131,16 @@ function Card({ item }: { item: ScienceFeedItem }) {
   const titleDa = locale === "da" ? item.titleDa : null;
   const conclusionDa = locale === "da" ? item.sourceConclusionDa : null;
   return (
-    <li className="flex overflow-hidden surface">
-      <span className="w-[5px] shrink-0" style={{ background: color }} aria-hidden />
+    <li className="surface-2 card-bleed">
       <div className="px-5 py-4 min-w-0">
         <div className="mb-2 flex flex-wrap items-center gap-2.5 text-micro">
-          <span
-            className="border px-2.5 py-0.5 font-medium"
-            style={{ color, borderColor: color }}
-          >
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: color }} />
             {t(`domains.${item.domain}`)}
           </span>
-          <span className="border surface-2 px-2.5 py-0.5">{item.evidenceBadge}</span>
+          <span className="chip px-2.5 py-0.5">{item.evidenceBadge}</span>
           {item.verified && (
-            <span className="text-food" title={t("verifiedTitle")}>
+            <span className="text-fg-dim" title={t("verifiedTitle")}>
               ✓ {t("verified")}
             </span>
           )}

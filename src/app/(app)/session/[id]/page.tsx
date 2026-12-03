@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { TODAY_SESSION } from "@/lib/workout";
 import ThemeScope from "@/components/ui/ThemeScope";
 import { COMPANY } from "@/lib/company";
@@ -17,9 +17,11 @@ import { getFormCheckQuota } from "@/lib/data/form-check-quota-server";
 import { getActiveAdaptationForSession } from "@/lib/data/adaptive";
 import { applyAdaptationToSession } from "@/lib/adaptive/apply";
 import { getTodaysReadinessNudge } from "@/lib/data/hrv";
+import { sessionViewport, youthViewer } from "@/lib/design/glas-viewport";
 
-// Nat: the live session stays dark inside the light Nord app (spec §3.2, §7.9).
-export const viewport: Viewport = { themeColor: "#111111", colorScheme: "dark" };
+// The live session is always dark (DESIGN.md): Grafit, and Nord's Nat for
+// MakeIt Ung, which has not moved. The browser chrome follows.
+export const generateViewport = sessionViewport;
 
 // Overrides the (app) layout's appleWebApp wholesale (shallow merge).
 export const metadata: Metadata = {
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
 
 // AppShell's immersive wrapper is not flex, so min-h-dvh (not flex-1)
 // keeps the light app background from showing under short content.
-function Nat({ children }: { children: React.ReactNode }) {
+function Dark({ youth, children }: { youth: boolean; children: React.ReactNode }) {
   return (
-    <ThemeScope theme="nat" className="min-h-dvh">
+    <ThemeScope theme={youth ? "nat" : "grafit"} className="min-h-dvh">
       {children}
     </ThemeScope>
   );
@@ -42,6 +44,7 @@ export default async function SessionPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const youth = Boolean(await youthViewer());
 
   if (SUPABASE_ENABLED) {
     const member = await getSession();
@@ -55,9 +58,9 @@ export default async function SessionPage({
     // SessionClient automatically.
     if (session.status === "scheduled") {
       return (
-        <Nat>
-          <SessionPreview session={session} />
-        </Nat>
+        <Dark youth={youth}>
+          <SessionPreview session={session} youth={youth} />
+        </Dark>
       );
     }
 
@@ -71,14 +74,14 @@ export default async function SessionPage({
     // accessory sets, paused replacement) and renders the markers.
     const adaptedSession = applyAdaptationToSession(session, adaptation);
     return (
-      <Nat>
+      <Dark youth={youth}>
         <SessionClient
           session={adaptedSession}
           formCheckQuota={quota}
           readinessNudge={readinessNudge}
           adaptation={adaptation}
         />
-      </Nat>
+      </Dark>
     );
   }
 
@@ -90,9 +93,9 @@ export default async function SessionPage({
   if (!session) notFound();
   if (session.status === "scheduled") {
     return (
-      <Nat>
-        <SessionPreview session={session} />
-      </Nat>
+      <Dark youth={youth}>
+        <SessionPreview session={session} youth={youth} />
+      </Dark>
     );
   }
   const quota: FormCheckQuota = {
@@ -103,13 +106,13 @@ export default async function SessionPage({
     hasRemaining: true,
   };
   return (
-    <Nat>
+    <Dark youth={youth}>
       <SessionClient
         session={session}
         formCheckQuota={quota}
         readinessNudge={null}
         adaptation={null}
       />
-    </Nat>
+    </Dark>
   );
 }

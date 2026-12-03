@@ -13,6 +13,10 @@ import { communityChallengeProgress } from "@/lib/community/challenge-progress";
 import Avatar from "@/components/ui/Avatar";
 import Progress from "@/components/ui/Progress";
 import { cn, formatNumber } from "@/lib/utils";
+import { glasViewport } from "@/lib/design/glas-viewport";
+
+// Glas og Grafit (DESIGN.md): chrome in the surface colour, both modes.
+export const generateViewport = glasViewport;
 
 const STORIES = [
   { who: "@Munk",      tier: "Athlete", trained: true },
@@ -140,7 +144,8 @@ export default async function CrewPage() {
       {/* Monthly challenge hero — demo only. Fail-closed on connected
           env (not feed-null), so a new member never sees May as live. */}
       {!SUPABASE_ENABLED ? (
-      <section className="surface-2 rounded-2xl overflow-hidden">
+      // The page's one glass card (DESIGN.md, The Glass Rule).
+      <section className="glass card-bleed overflow-hidden">
         <div className="px-5 pt-5 pb-3">
           <div className="flex items-center justify-between mb-3">
             <div className="eyebrow">
@@ -187,7 +192,7 @@ export default async function CrewPage() {
         </dl>
       </section>
       ) : (
-      <section className="surface-2 rounded-2xl overflow-hidden px-5 py-6">
+      <section className="surface-2 card-bleed overflow-hidden px-5 py-6">
         <SectionHeader eyebrow={t("challengeEmptyEyebrow")} title={t("challengeEmptyTitle")} />
         <p className="text-fg-dim text-meta max-w-md">{t("challengeEmptyBody")}</p>
       </section>
@@ -205,7 +210,7 @@ export default async function CrewPage() {
         </div>
 
         {isEmpty ? (
-          <div className="surface-2 rounded-2xl p-8">
+          <div className="surface-2 p-8">
             <div className="font-display text-section mb-2">{t("emptyTitle")}</div>
             <p className="text-fg-dim text-meta mb-4 max-w-sm">
               {t("emptyBody")}
@@ -232,7 +237,7 @@ export default async function CrewPage() {
       {/* Leaderboard — demo only. Invented totals stay in demo;
           connected members see an honest empty line. */}
       {!useReal ? (
-      <section className="surface-2 rounded-2xl overflow-hidden">
+      <section className="surface-2 card-bleed overflow-hidden">
         <div className="px-5 py-4 border-b hairline flex items-center justify-between">
           <SectionHeader
             className="mb-0"
@@ -256,7 +261,7 @@ export default async function CrewPage() {
         </ul>
       </section>
       ) : (
-      <section className="surface-2 rounded-2xl overflow-hidden px-5 py-5">
+      <section className="surface-2 card-bleed overflow-hidden px-5 py-5">
         <div className="eyebrow mb-1">{t("leaderboardEyebrow")}</div>
         <p className="text-meta text-fg-dim">{t("leaderboardEmpty")}</p>
       </section>
@@ -265,14 +270,14 @@ export default async function CrewPage() {
       {/* IRL meet — demo fixture only. Connected members get an honest
           empty, not 24/05 Open House as a live event. */}
       {!SUPABASE_ENABLED ? (
-      <section className="surface-2 rounded-2xl p-5">
+      <section className="surface-2 card-bleed p-5">
         <SectionHeader className="mb-1" eyebrow={t("meetEyebrow")} title={t("meetTitle")} />
         <p className="text-meta text-fg-dim">
           {t("meetDescription", { date: meetLabel(cal.meet, tag) })}
         </p>
       </section>
       ) : (
-      <section className="surface-2 rounded-2xl p-5">
+      <section className="surface-2 card-bleed p-5">
         <SectionHeader className="mb-1" eyebrow={t("meetEmptyEyebrow")} title={t("meetEmptyTitle")} />
         <p className="text-meta text-fg-dim">
           {t("meetEmptyBody")}

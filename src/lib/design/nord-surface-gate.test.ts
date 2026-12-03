@@ -237,9 +237,10 @@ describe("theme scopes (spec §2)", () => {
     expect(src).toMatch(/colorScheme: "dark"/);
   });
 
-  it("/onboarding is Nord lys with light browser chrome", () => {
+  // Flyttet til Glas og Grafit 02.12.2026 (DESIGN.md).
+  it("/onboarding is Glas og Grafit with chrome in the surface colour", () => {
     const src = read("app/onboarding/layout.tsx");
-    expect(src).toMatch(/<ThemeScope theme="nord"/);
-    expect(src).toMatch(/colorScheme: "light"/);
+    expect(src).toMatch(/<ThemeScope theme="glas"/);
+    expect(src).toContain("export const viewport = GLAS_VIEWPORT;");
   });
 });

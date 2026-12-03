@@ -78,7 +78,7 @@ export default function KeepOriginal({ modifierId, sessionId, accepted }: Props)
     <div className="flex flex-col items-start gap-2">
       <button
         type="button"
-        className="btn btn-sm"
+        className="btn btn-ghost"
         aria-disabled={isPending}
         onClick={keep}
       >

@@ -231,7 +231,7 @@ export default function VideoRecorder({
   }
 
   return (
-    <div className="rounded-xl border hairline-strong bg-bg-2 p-3 space-y-3">
+    <div className="rounded-tile border hairline-strong bg-bg-2 p-3 space-y-3">
       {state === "idle" ? (
         <div className="flex items-center gap-3">
           <button
@@ -257,7 +257,7 @@ export default function VideoRecorder({
 
       {state === "recording" ? (
         <>
-          <div className="relative rounded-lg overflow-hidden bg-media aspect-video max-h-[280px] mx-auto">
+          <div className="relative rounded-tile overflow-hidden bg-media aspect-video max-h-[280px] mx-auto">
             <video
               ref={liveVideoRef}
               muted
@@ -297,7 +297,7 @@ export default function VideoRecorder({
             src={previewUrlRef.current}
             controls
             playsInline
-            className="rounded-lg w-full max-h-[280px] mx-auto bg-media"
+            className="rounded-tile w-full max-h-[280px] mx-auto bg-media"
           />
           <div className="flex items-center gap-3">
             <button

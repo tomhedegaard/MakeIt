@@ -48,7 +48,7 @@ export default async function AdaptiveLearnPage() {
         title={t("title")}
         subtitle={t("subtitle")}
       />
-      <Container className="py-8 lg:py-12 space-y-8">
+      <Container className="pb-8 lg:pb-12 space-y-8">
         <HrvSubNav />
 
         {/* ---------- 1. Hero ---------- */}
@@ -60,7 +60,7 @@ export default async function AdaptiveLearnPage() {
         {/* ---------- 2. Demo AdaptationCard ---------- */}
         <section className="space-y-3">
           <div className="eyebrow">{t("example.eyebrow")}</div>
-          <article className="surface-2 rounded-2xl p-5 lg:p-6 space-y-3">
+          <article className="surface-2 p-5 lg:p-6 space-y-3">
             <div className="flex items-baseline justify-between gap-3">
               <p className="eyebrow">{t("example.title")}</p>
               <span className="text-micro text-fg-dim">
@@ -74,14 +74,14 @@ export default async function AdaptiveLearnPage() {
               <button
                 type="button"
                 disabled
-                className="flex-1 rounded-lg border hairline bg-bg-2 px-3 py-2 text-meta opacity-60 cursor-not-allowed"
+                className="flex-1 rounded-tile border hairline bg-bg-2 px-3 py-2 text-meta opacity-60 cursor-not-allowed"
               >
                 {t("example.accept")}
               </button>
               <button
                 type="button"
                 disabled
-                className="flex-1 rounded-lg border hairline px-3 py-2 text-meta text-fg-dim opacity-60 cursor-not-allowed"
+                className="flex-1 rounded-tile border hairline px-3 py-2 text-meta text-fg-dim opacity-60 cursor-not-allowed"
               >
                 {t("example.keep")}
               </button>
@@ -95,7 +95,7 @@ export default async function AdaptiveLearnPage() {
         {/* ---------- 3. Expanded reasoning ---------- */}
         <section className="space-y-3">
           <div className="eyebrow">{t("reasoningEyebrow")}</div>
-          <div className="surface-2 rounded-2xl p-5 lg:p-6">
+          <div className="surface-2 p-5 lg:p-6">
             <ReasoningDetailPanel
               signals={baseline}
               ruleDecision={{
@@ -113,7 +113,7 @@ export default async function AdaptiveLearnPage() {
         {/* ---------- 4. Counterfactual playground ---------- */}
         <section className="space-y-3">
           <div className="eyebrow">{t("playground.eyebrow")}</div>
-          <div className="surface-2 rounded-2xl p-5 lg:p-6 space-y-3">
+          <div className="surface-2 p-5 lg:p-6 space-y-3">
             <p className="text-meta text-fg-dim">
               {t("playground.body")}
             </p>
@@ -129,7 +129,7 @@ export default async function AdaptiveLearnPage() {
         <section className="space-y-4 max-w-2xl">
           <h2 className="font-display text-section">{t("bounds.title")}</h2>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="surface-2 rounded-2xl p-5 space-y-2">
+            <div className="surface-2 p-5 space-y-2">
               <h3 className="font-display text-card">{t("bounds.engineTitle")}</h3>
               <ul className="text-meta text-fg-dim space-y-1 list-disc list-inside marker:text-fg-faint">
                 {(t.raw("bounds.engine") as string[]).map((item) => (
@@ -137,7 +137,7 @@ export default async function AdaptiveLearnPage() {
                 ))}
               </ul>
             </div>
-            <div className="surface-2 rounded-2xl p-5 space-y-2">
+            <div className="surface-2 p-5 space-y-2">
               <h3 className="font-display text-card">{t("bounds.coachTitle")}</h3>
               <ul className="text-meta text-fg-dim space-y-1 list-disc list-inside marker:text-fg-faint">
                 {(t.raw("bounds.coach") as string[]).map((item) => (

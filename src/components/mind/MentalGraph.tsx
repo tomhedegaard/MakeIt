@@ -138,7 +138,7 @@ export default function MentalGraph({
           ))}
         </ul>
       </div>
-      <div className="border hairline bg-bg p-4">
+      <div className="rounded-card border hairline bg-(--card-solid) p-4">
         {hasData ? (
           <>
             <div className="grid grid-cols-[auto_1fr] gap-x-2">

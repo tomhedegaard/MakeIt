@@ -62,7 +62,7 @@ export default function ConnectionStatus({
   }
 
   return (
-    <div className="surface-2 rounded-2xl p-5">
+    <div className="surface-2 p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function ConnectionStatus({
       {error ? (
         <p
           role="alert"
-          className="mt-3 text-copy text-fg border border-line-strong rounded-lg px-3 py-2"
+          className="mt-3 text-copy text-fg border border-line-strong rounded-tile px-3 py-2"
         >
           {error}
         </p>

@@ -116,7 +116,7 @@ export default function ConnectDotsStream({
     <section data-adapt-dots="" aria-label={copy.title} className="space-y-3">
       <SectionHeader title={copy.title} />
 
-      <ul className="space-y-2.5">
+      <ul className="space-y-2.5 max-md:-mx-1.5">
         {visible.map((card) => {
           const cardCopy = copy.cards[card.id];
           return (
@@ -132,16 +132,12 @@ export default function ConnectDotsStream({
                     <span
                       key={domain}
                       data-domain={domain}
-                      className="inline-flex items-center gap-1.5 border px-2 py-0.5"
-                      style={{
-                        background: "var(--domain-tint)",
-                        borderColor: "var(--domain-line)",
-                        color: "var(--domain)",
-                      }}
+                      className="chip inline-flex items-center gap-1.5 px-2 py-0.5"
                     >
+                      {/* The Dot Rule: the mark carries the domain, the label is ink. */}
                       <DomainMark
                         domain={domain as Domain}
-                        className="size-3.5"
+                        className="size-3.5 text-domain"
                       />
                       <span className="text-micro">
                         {copy.domains[domain]}
@@ -162,7 +158,7 @@ export default function ConnectDotsStream({
                   <Link
                     href={card.moreHref}
                     data-more-about={card.moreAbout}
-                    className="inline-flex min-h-11 items-center text-meta text-fg-dim hover:text-fg border hairline px-4"
+                    className="inline-flex min-h-11 items-center rounded-control text-meta text-fg-dim hover:text-fg border hairline px-4"
                   >
                     {copy.moreAbout} {copy.domains[card.moreAbout]}
                   </Link>

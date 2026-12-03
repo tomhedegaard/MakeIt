@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { isNativeApp } from "@/lib/platform";
-import { schemeFromDocument, statusBarPlugin, syncStatusBar } from "@/lib/native/status-bar";
+import { schemeFromDocument, statusBarPlugin, syncStatusBar, systemFromDocument } from "@/lib/native/status-bar";
 
 /**
  * Reads the active theme straight from the DOM (not computed `color-scheme`,
@@ -15,18 +15,21 @@ import { schemeFromDocument, statusBarPlugin, syncStatusBar } from "@/lib/native
  */
 export default function NativeChrome() {
   const pathname = usePathname();
-  const lastScheme = useRef<"light" | "dark" | null>(null);
+  const lastScheme = useRef<string | null>(null);
   const pendingFrame = useRef<number | null>(null);
 
   useEffect(() => {
     if (!isNativeApp()) return;
+    // A Glas surface follows the phone's light/dark setting (DESIGN.md).
+    const phoneDark = window.matchMedia("(prefers-color-scheme: dark)");
 
     const sync = () => {
       pendingFrame.current = null;
-      const scheme = schemeFromDocument(document);
-      if (scheme === lastScheme.current) return;
-      lastScheme.current = scheme;
-      void syncStatusBar(statusBarPlugin(), scheme);
+      const scheme = schemeFromDocument(document, phoneDark.matches);
+      const system = systemFromDocument(document);
+      if (`${system}:${scheme}` === lastScheme.current) return;
+      lastScheme.current = `${system}:${scheme}`;
+      void syncStatusBar(statusBarPlugin(), scheme, system);
     };
 
     const scheduleSync = () => {
@@ -38,9 +41,11 @@ export default function NativeChrome() {
 
     const observer = new MutationObserver(scheduleSync);
     observer.observe(document.body, { childList: true, subtree: true });
+    phoneDark.addEventListener("change", scheduleSync);
 
     return () => {
       observer.disconnect();
+      phoneDark.removeEventListener("change", scheduleSync);
       if (pendingFrame.current !== null) cancelAnimationFrame(pendingFrame.current);
     };
   }, [pathname]);

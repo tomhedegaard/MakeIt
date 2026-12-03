@@ -16,17 +16,17 @@ export default function AppLoadingSkeleton() {
       </header>
 
       <div className="grid gap-4 md:grid-cols-12">
-        <div className="md:col-span-7 surface-2 rounded-xl p-6 space-y-4">
+        <div className="md:col-span-7 surface-2 p-6 space-y-4">
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-6 w-1/2" />
           <SkeletonLines count={4} />
         </div>
         <div className="md:col-span-5 space-y-4">
-          <div className="surface-2 rounded-xl p-6 space-y-3">
+          <div className="surface-2 p-6 space-y-3">
             <Skeleton className="h-3 w-16" />
             <Skeleton className="h-8 w-1/3" />
           </div>
-          <div className="surface-2 rounded-xl p-6 space-y-3">
+          <div className="surface-2 p-6 space-y-3">
             <Skeleton className="h-3 w-20" />
             <SkeletonLines count={3} />
           </div>

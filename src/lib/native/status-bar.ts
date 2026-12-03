@@ -10,7 +10,13 @@ export type StatusBarPlugin = {
   setBackgroundColor: (o: { color: string }) => Promise<void>;
 };
 
-const BACKGROUND = { LIGHT: "#FFFFFF", DARK: "#111111" } as const;
+// Glas og Grafit (DESIGN.md): bjælken har fladens farve i begge tilstande.
+const BACKGROUND = {
+  nord: { LIGHT: "#FFFFFF", DARK: "#111111" },
+  glas: { LIGHT: "#CDCED3", DARK: "#000101" },
+} as const;
+
+export type ChromeSystem = keyof typeof BACKGROUND;
 
 /** Capacitor naming: LIGHT = dark text for light backgrounds. */
 export function statusBarStyleFor(colorScheme: string): StatusBarStyle {
@@ -25,16 +31,34 @@ export function statusBarStyleFor(colorScheme: string): StatusBarStyle {
  * both are present, and light is the fallback because Nord lys now sits on
  * `:root`.
  */
-export function schemeFromDocument(doc: Pick<Document, "querySelector">): "light" | "dark" {
+export function schemeFromDocument(
+  doc: Pick<Document, "querySelector">,
+  /** The phone's own setting; only a "glas" scope follows it. */
+  prefersDark = false,
+): "light" | "dark" {
   if (doc.querySelector('.theme-root[data-theme="nat"]')) return "dark";
+  if (doc.querySelector('.theme-root[data-theme="grafit"]')) return "dark";
+  if (doc.querySelector('.theme-root[data-theme="glas"]')) return prefersDark ? "dark" : "light";
   return "light";
 }
 
-export async function syncStatusBar(plugin: StatusBarPlugin | undefined, colorScheme: string): Promise<boolean> {
+/** Which system paints the bar. Nord nat wins, as it does in the CSS. */
+export function systemFromDocument(doc: Pick<Document, "querySelector">): ChromeSystem {
+  if (doc.querySelector('.theme-root[data-theme="nat"]')) return "nord";
+  if (doc.querySelector('.theme-root[data-theme="grafit"]')) return "glas";
+  if (doc.querySelector('.theme-root[data-theme="glas"]')) return "glas";
+  return "nord";
+}
+
+export async function syncStatusBar(
+  plugin: StatusBarPlugin | undefined,
+  colorScheme: string,
+  system: ChromeSystem = "nord",
+): Promise<boolean> {
   if (!plugin) return false;
   const style = statusBarStyleFor(colorScheme);
   await plugin.setStyle({ style }).catch(() => {});
-  await plugin.setBackgroundColor({ color: BACKGROUND[style] }).catch(() => {});
+  await plugin.setBackgroundColor({ color: BACKGROUND[system][style] }).catch(() => {});
   return true;
 }
 

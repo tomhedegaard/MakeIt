@@ -103,6 +103,288 @@
 }
 
 /* ---------------------------------------------------------------- *
+ * Glas og Grafit (DESIGN.md) — ét system i to tilstande, "kun lyset
+ * skifter". En flade flyttes ved at give den <ThemeScope theme="glas">;
+ * alt uden for et scope er stadig Nord.
+ *
+ *   glas   = følger telefonen: Glas i lys, Grafit i mørk
+ *   grafit = altid mørk (passet)
+ *
+ * Token-navnene er Nords, så hver eksisterende klasse virker i begge
+ * systemer. Rækkefølgen bærer: Glas, så Grafit, så Nord nat — den
+ * sidste vinder på <html>, når to scopes mødes på samme side.
+ * ---------------------------------------------------------------- */
+[data-theme="glas"],
+html:has(.theme-root[data-theme="glas"]) {
+  color-scheme: light;
+
+  --bg:           #CDCED3;
+  --bg-2:         #E6E6E9; /* card-solid: kortet uden slør */
+  --bg-3:         #F5F5F7; /* chipfyld (hvid 62 %) på card-solid */
+  --bg-elev:      #E6E6E9;
+
+  --fg:           #111418;
+  --fg-body:      #111418;
+  --fg-dim:       #40464C; /* 4,56:1 mod fladens mørkeste punkt #B1B3BB */
+  --fg-faint:     #40464C; /* faint udgår; navnet lever for gamle klasser */
+
+  /* Hårstreg er blæk 12 %. strong og bright er afledt, ikke tegnet. */
+  --line:         rgba(17, 20, 24, 0.12);
+  --line-strong:  rgba(17, 20, 24, 0.2);
+  --line-bright:  rgba(17, 20, 24, 0.32);
+
+  --steel:        #E6E6E9;
+
+  /* Blæk er interaktion. Mos findes ikke her. */
+  --signal:       #111418;
+  --signal-ink:   #111418;
+  --on-signal:    #FFFFFF;
+
+  /* Domæner er prikker og data, aldrig tekst (The Dot Rule). */
+  --heart: #B3202F;
+  --food:  #116A35;
+  --body:  #A8380B;
+  --mind:  #1D4ED8;
+
+  --heart-tint: color-mix(in oklab, var(--heart) 20%, transparent);
+  --food-tint:  color-mix(in oklab, var(--food) 20%, transparent);
+  --body-tint:  color-mix(in oklab, var(--body) 20%, transparent);
+  --mind-tint:  color-mix(in oklab, var(--mind) 20%, transparent);
+
+  --heart-line: color-mix(in oklab, var(--heart) 32%, transparent);
+  --food-line:  color-mix(in oklab, var(--food) 32%, transparent);
+  --body-line:  color-mix(in oklab, var(--body) 32%, transparent);
+  --mind-line:  color-mix(in oklab, var(--mind) 32%, transparent);
+  --mind-energy: #6D28D9;
+  --mind-stress: #1D4ED8;
+  --mind-focus:  #0B647D; /* Nords #0E7490 mørknet: 3,2:1 mod #B1B3BB */
+
+  /* Status: kun på kort og i alerts, med ikon og ord. */
+  --ok:     #0E5C2E;
+  --warn:   #6B5200;
+  --danger: #9C1F15;
+
+  --scrim: rgba(17, 20, 24, 0.45);
+  --media: #111418;
+
+  /* Muskelfiguren fortsætter som datagrafik; neutralerne er afledt. */
+  --anatomy-body:   #DCDCE0;
+  --anatomy-edge:   #B4B6BD;
+  --anatomy-idle:   #D0D1D6;
+  --anatomy-accent: #A8380B;
+  --muscle-primary:   var(--body);
+  --muscle-secondary: color-mix(in oklab, var(--body) 50%, var(--bg));
+  --muscle-tertiary:  color-mix(in oklab, var(--body) 24%, var(--bg));
+
+  /* Glas, lys og figur */
+  --card-solid:  #E6E6E9;
+  --card:        rgba(255, 255, 255, 0.5);
+  --card-edge:   rgba(255, 255, 255, 0.75);
+  --card-blur:   blur(26px) saturate(1.35);
+  --card-shadow: 0 24px 44px -26px rgba(30, 36, 48, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --chip:        rgba(255, 255, 255, 0.62);
+  --light:       radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(104, 110, 124, 0.28));
+  --btn-shadow:  0 12px 22px -12px rgba(17, 20, 24, 0.6);
+  --seg-on:      #FFFFFF;
+  --seg-shadow:  0 4px 12px -6px rgba(30, 36, 48, 0.4);
+  --band-opacity: 0.2;
+  --num-glow:    none; /* Glas har ingen glød; blækket bærer tallet */
+  --fig-img:     url("/figur/figur-glas.webp");
+}
+
+/* Grafit står to gange: når telefonen er mørk, og når et scope tvinger
+ * den. De to blokke skal være ens; glas-theme.test.ts holder dem sammen. */
+@media (prefers-color-scheme: dark) {
+  [data-theme="glas"],
+  html:has(.theme-root[data-theme="glas"]) {
+    color-scheme: dark;
+
+    --bg:           #000101;
+    --bg-2:         #0D0F11;
+    --bg-3:         #252729;
+    --bg-elev:      #0D0F11;
+
+    --fg:           #F4F1EA;
+    --fg-body:      #F4F1EA;
+    --fg-dim:       #A4A8AD;
+    --fg-faint:     #A4A8AD;
+
+    --line:         rgba(255, 255, 255, 0.1);
+    --line-strong:  rgba(255, 255, 255, 0.2);
+    --line-bright:  rgba(255, 255, 255, 0.32);
+
+    --steel:        #0D0F11;
+
+    --signal:       #F4ECDD;
+    --signal-ink:   #F4ECDD;
+    --on-signal:    #141312;
+
+    --heart: #F2545B;
+    --food:  #45C487;
+    --body:  #FF9C41;
+    --mind:  #5B9DF5;
+
+    --heart-tint: color-mix(in oklab, var(--heart) 26%, transparent);
+    --food-tint:  color-mix(in oklab, var(--food) 26%, transparent);
+    --body-tint:  color-mix(in oklab, var(--body) 26%, transparent);
+    --mind-tint:  color-mix(in oklab, var(--mind) 26%, transparent);
+
+    --heart-line: color-mix(in oklab, var(--heart) 32%, transparent);
+    --food-line:  color-mix(in oklab, var(--food) 32%, transparent);
+    --body-line:  color-mix(in oklab, var(--body) 32%, transparent);
+    --mind-line:  color-mix(in oklab, var(--mind) 32%, transparent);
+    --mind-energy: #9F8CFB;
+    --mind-stress: #5B9DF5;
+    --mind-focus:  #6FE0E8;
+
+    --ok:     #45C487;
+    --warn:   #FACC15;
+    --danger: #F87171;
+
+    --scrim: rgba(0, 0, 0, 0.7);
+    --media: #000000;
+
+    --anatomy-body:   #15171A;
+    --anatomy-edge:   #34373B;
+    --anatomy-idle:   #1E2023;
+    --anatomy-accent: #FF9C41;
+    --muscle-primary:   var(--body);
+    --muscle-secondary: color-mix(in oklab, var(--body) 50%, var(--bg));
+    --muscle-tertiary:  color-mix(in oklab, var(--body) 24%, var(--bg));
+
+    --card-solid:  #0D0F11;
+
+    --card:        rgba(24, 26, 29, 0.56);
+    --card-edge:   rgba(255, 255, 255, 0.1);
+    --card-blur:   blur(24px) saturate(1.2);
+    --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 50px -30px #000;
+    --chip:        rgba(255, 255, 255, 0.1);
+    --light:       radial-gradient(90% 46% at 70% 0%, rgba(190, 205, 225, 0.13), rgba(0, 0, 0, 0) 70%);
+    --btn-shadow:  0 0 34px -6px rgba(255, 236, 205, 0.45);
+    --seg-on:      rgba(255, 255, 255, 0.14);
+    --seg-shadow:  none;
+    --band-opacity: 0.26;
+    --num-glow:    0 0 26px rgba(255, 236, 205, 0.42);
+    --fig-img:     url("/figur/figur-grafit.webp");
+  }
+}
+
+[data-theme="grafit"],
+html:has(.theme-root[data-theme="grafit"]) {
+  color-scheme: dark;
+
+  --bg:           #000101;
+  --bg-2:         #0D0F11;
+  --bg-3:         #252729;
+  --bg-elev:      #0D0F11;
+
+  --fg:           #F4F1EA;
+  --fg-body:      #F4F1EA;
+  --fg-dim:       #A4A8AD;
+  --fg-faint:     #A4A8AD;
+
+  --line:         rgba(255, 255, 255, 0.1);
+  --line-strong:  rgba(255, 255, 255, 0.2);
+  --line-bright:  rgba(255, 255, 255, 0.32);
+
+  --steel:        #0D0F11;
+
+  --signal:       #F4ECDD;
+  --signal-ink:   #F4ECDD;
+  --on-signal:    #141312;
+
+  --heart: #F2545B;
+  --food:  #45C487;
+  --body:  #FF9C41;
+  --mind:  #5B9DF5;
+
+  --heart-tint: color-mix(in oklab, var(--heart) 26%, transparent);
+  --food-tint:  color-mix(in oklab, var(--food) 26%, transparent);
+  --body-tint:  color-mix(in oklab, var(--body) 26%, transparent);
+  --mind-tint:  color-mix(in oklab, var(--mind) 26%, transparent);
+
+  --heart-line: color-mix(in oklab, var(--heart) 32%, transparent);
+  --food-line:  color-mix(in oklab, var(--food) 32%, transparent);
+  --body-line:  color-mix(in oklab, var(--body) 32%, transparent);
+  --mind-line:  color-mix(in oklab, var(--mind) 32%, transparent);
+  --mind-energy: #9F8CFB;
+  --mind-stress: #5B9DF5;
+  --mind-focus:  #6FE0E8;
+
+  --ok:     #45C487;
+  --warn:   #FACC15;
+  --danger: #F87171;
+
+  --scrim: rgba(0, 0, 0, 0.7);
+  --media: #000000;
+
+  --anatomy-body:   #15171A;
+  --anatomy-edge:   #34373B;
+  --anatomy-idle:   #1E2023;
+  --anatomy-accent: #FF9C41;
+  --muscle-primary:   var(--body);
+  --muscle-secondary: color-mix(in oklab, var(--body) 50%, var(--bg));
+  --muscle-tertiary:  color-mix(in oklab, var(--body) 24%, var(--bg));
+
+  --card-solid:  #0D0F11;
+
+  --card:        rgba(24, 26, 29, 0.56);
+  --card-edge:   rgba(255, 255, 255, 0.1);
+  --card-blur:   blur(24px) saturate(1.2);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 50px -30px #000;
+  --chip:        rgba(255, 255, 255, 0.1);
+  --light:       radial-gradient(90% 46% at 70% 0%, rgba(190, 205, 225, 0.13), rgba(0, 0, 0, 0) 70%);
+  --btn-shadow:  0 0 34px -6px rgba(255, 236, 205, 0.45);
+  --seg-on:      rgba(255, 255, 255, 0.14);
+  --seg-shadow:  none;
+  --band-opacity: 0.26;
+  --num-glow:    0 0 26px rgba(255, 236, 205, 0.42);
+  --fig-img:     url("/figur/figur-grafit.webp");
+}
+
+/* Formen er den samme i begge tilstande: skrift, hjørner, skala. */
+[data-theme="glas"],
+[data-theme="grafit"],
+html:has(.theme-root[data-theme="glas"]),
+html:has(.theme-root[data-theme="grafit"]) {
+  --font-ui: var(--font-glas-stack);
+
+  --r-control: 999px; /* alt trykbart er pilleformet */
+  --r-card:    30px;
+  --r-tile:    22px;  /* fliser og felter */
+  --btn-h:     3.125rem;
+
+  --ts-hero:          4.5rem;   /* 72 */
+  --ts-title:         2.625rem; /* 42 */
+  --ts-title-track:   -0.035em;
+  --ts-section:       1.5rem;   /* 24 */
+  --ts-section-track: -0.025em;
+  --ts-copy-lh:       1.4;
+
+  --btn-fill: var(--signal);
+  --btn-ink:  var(--on-signal);
+
+  /* Kicker står i dæmpet; domænet er en prik foran (The Dot Rule). */
+  --kicker:        var(--fg-dim);
+  --kicker-weight: 400;
+  --kicker-domain: var(--fg-dim);
+  --kicker-dot:    "";
+
+  --hq-weight: 600; /* "HQ" i navnet og stemmemærket // HQ */
+  --domain-stroke: none;
+  --inset: var(--chip); /* felt inde i et kort: chipfyld, ikke en ny flade */
+  --soft-card: var(--card-solid); /* Nords svage kort er et fast kort her */
+  --domain-text: var(--fg); /* domænefarve er aldrig tekst (The Dot Rule) */
+  --alert-base: var(--card-solid); /* en alert står på et kort, ikke på fladen */
+  --card-bleed: -6px;   /* kort står 14 px fra kanten på telefon, tekst 20 px */
+  --chart-ink: var(--fg); /* grafens linje er blæk; domænet er bånd og prik */
+  --page-rule: transparent; /* ingen linje under sidehovedet */
+
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- *
  * Nord nat (spec §3.2) — kun /session under et pas og coach-konsollen.
  * Samme blok bærer <html>-løftet, så root-niveau-UI (cookie-bar, sheets
  * portalleret til body) aldrig blander de to flader. Ét sted at rette:
@@ -166,7 +448,79 @@ html:has(.theme-root[data-theme="nat"]) {
   --muscle-tertiary:  color-mix(in oklab, var(--body) 24%, var(--bg));
 }
 
+/* Nords form. Hvert Nord-scope gentager den, så et Nord-scope inde i en
+ * Glas-flade ikke arver Glas' skrift, hjørner og skala. `initial` slår
+ * glas-tokens fra, så .glass og kickeren falder tilbage til Nords flade. */
+:root,
+[data-theme="nord"],
+[data-theme="nat"],
+html:has(.theme-root[data-theme="nat"]) {
+  --font-ui: var(--font-sans-stack);
+
+  --r-control: 0;
+  --r-card:    0;
+  --r-tile:    0;
+  --btn-h:     3rem;
+
+  --ts-hero:          4rem;     /* 64 */
+  --ts-title:         2.125rem; /* 34 */
+  --ts-title-track:   -0.03em;
+  --ts-section:       1.375rem; /* 22 */
+  --ts-section-track: -0.02em;
+  --ts-copy-lh:       1.5;
+
+  --btn-fill:   var(--fg);
+  --btn-ink:    var(--bg);
+  --btn-shadow: none;
+  --num-glow:   none;
+
+  --kicker:        var(--signal-ink);
+  --kicker-weight: 500;
+  --kicker-domain: initial;
+  --kicker-dot:    none;
+
+  --card:        initial;
+  --card-edge:   initial;
+  --card-blur:   initial;
+  --card-shadow: initial;
+  --chip:        initial;
+  --light:       initial;
+  --fig-img:     initial;
+  --card-solid:  var(--bg);
+  --hq-weight:   500;
+  --domain-stroke: initial;
+  --chart-ink:   initial;
+  --inset:       var(--bg-2);
+  --soft-card:   color-mix(in oklab, var(--bg-2) 30%, transparent);
+  --domain-text: initial;
+  --alert-base:  initial;
+  --card-bleed:  initial;
+  --page-rule:   initial;
+  --seg-on:      initial;
+  --seg-shadow:  initial;
+  --band-opacity: initial;
+}
+[data-theme="nord"],
+[data-theme="nat"] {
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
 .theme-root { background: var(--bg); color: var(--fg); }
+
+/* Lyset: ét fast lag over fladen og under indholdet. Scopet er sin egen
+ * stabel, så laget (z-index -1) bliver over fladen og under indholdet. */
+/* Egen bundfarve, så scopet også står rigtigt, hvor <html> ikke kan løftes
+ * (ældre WebViews uden :has()). Lyslaget ligger over den. */
+.theme-root:is([data-theme="glas"], [data-theme="grafit"]) { isolation: isolate; background-color: var(--bg); }
+.theme-root:is([data-theme="glas"], [data-theme="grafit"])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--light);
+  pointer-events: none;
+}
 
 /* data-domain scope — set once on a layout/section/card, every
  * descendant resolves text-domain / bg-domain-tint / border-domain-line
@@ -224,14 +578,19 @@ html:has(.theme-root[data-theme="nat"]) {
   /* Én skrift (spec §4). De tre navne bliver stående, så de 119 filer
    * der bruger font-display og de 167 der bruger font-mono ikke skal
    * røres — de peger alle på Schibsted Grotesk nu. */
-  --font-sans:    var(--font-sans-stack);
-  --font-display: var(--font-sans-stack);
-  --font-mono:    var(--font-sans-stack);
+  --font-sans:    var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-mono:    var(--font-ui);
 
   /* Radius 0 overalt (spec §7.2). Sat som tema, så hver eksisterende
    * rounded-sm/md/lg/xl/2xl bliver 0 uden en filændring. rounded-full
    * er en egen værdi: cirkler (avatarer, dots, skyder-knop) forbliver
-   * cirkler, præcis som briefen beskriver dem. */
+   * cirkler, præcis som briefen beskriver dem.
+   * rounded-card og rounded-tile følger scopet: 0 i Nord, 30 og 22 px
+   * i Glas og Grafit. */
+  --radius-card: var(--r-card);
+  --radius-tile: var(--r-tile);
+  --radius-control: var(--r-control);
   --radius-xs:  0;
   --radius-sm:  0;
   --radius-md:  0;
@@ -244,7 +603,7 @@ html:has(.theme-root[data-theme="nat"]) {
   /* Type-skalaen (spec §4). Hver størrelse bærer sin egen linjehøjde,
    * spærring og vægt, så text-title alene giver hele rollen. Brød hedder
    * text-copy, fordi text-body allerede er domænefarven Krop. */
-  --text-hero: 4rem;             /* 64 — HRV 43 ms, Reps 1.420, topsæt 135 kg */
+  --text-hero: var(--ts-hero);   /* 64 (Glas 72) — HRV 43 ms, Reps 1.420, topsæt 135 kg */
   --text-hero--line-height: 0.95;
   --text-hero--letter-spacing: -0.04em;
   --text-hero--font-weight: 500;
@@ -252,20 +611,20 @@ html:has(.theme-root[data-theme="nat"]) {
   --text-hero-lg--line-height: 0.95;
   --text-hero-lg--letter-spacing: -0.04em;
   --text-hero-lg--font-weight: 500;
-  --text-title: 2.125rem;        /* 34 — "Din uge." */
+  --text-title: var(--ts-title); /* 34 (Glas 42) — "Din uge." */
   --text-title--line-height: 1;
-  --text-title--letter-spacing: -0.03em;
+  --text-title--letter-spacing: var(--ts-title-track);
   --text-title--font-weight: 500;
-  --text-section: 1.375rem;      /* 22 */
+  --text-section: var(--ts-section); /* 22 (Glas 24) */
   --text-section--line-height: 1.1;
-  --text-section--letter-spacing: -0.02em;
+  --text-section--letter-spacing: var(--ts-section-track);
   --text-section--font-weight: 500;
   --text-card: 1.0625rem;        /* 17 — korttitel, øvelsesnavn */
   --text-card--line-height: 1.25;
   --text-card--letter-spacing: -0.01em;
   --text-card--font-weight: 500;
   --text-copy: 0.9375rem;        /* 15 — brødtekst */
-  --text-copy--line-height: 1.5;
+  --text-copy--line-height: var(--ts-copy-lh);
   --text-meta: 0.8125rem;        /* 13 — metadata og kicker */
   --text-meta--line-height: 1.35;
   --text-micro: 0.75rem;         /* 12 — tabelhoveder, tidsstempler */
@@ -296,7 +655,7 @@ html { color-scheme: light; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   /* Brødtekst er 15/1,5 uden spærring (spec §4). Vi sender kun 400 og
    * 500, så synthesis holdes slukket: en font-bold falder til 500 i
    * stedet for at blive kunstigt fed. */
@@ -322,7 +681,7 @@ body {
  * Type system — strength editorial
  * ---------------------------------------------------------------- */
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-ui), system-ui, sans-serif;
   /* Sentence case er den største enkeltforskel fra Kalk (spec §7.1):
    * ingen text-transform her, og ingen andre steder. */
   font-weight: var(--display-weight);
@@ -335,20 +694,32 @@ body {
  * (spec §4). Inde i en [data-domain]-scope overtager domænefarven. */
 .eyebrow {
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--kicker-weight);
   line-height: 1.35;
   letter-spacing: 0;
-  color: var(--signal-ink);
+  color: var(--kicker);
 }
 
 /* Opt-in domain kicker — colored only inside a [data-domain] scope,
- * falls back to the monochrome .eyebrow color everywhere else */
-[data-domain] .eyebrow-domain { color: var(--domain); }
+ * falls back to the monochrome .eyebrow color everywhere else.
+ * I Glas og Grafit er domænet en prik på 7 px foran en dæmpet kicker
+ * (The Dot Rule); i Nord er --kicker-dot none, og teksten bærer farven. */
+[data-domain] .eyebrow-domain { color: var(--kicker-domain, var(--domain)); }
+[data-domain] .eyebrow-domain::before {
+  content: var(--kicker-dot);
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--domain);
+  vertical-align: 0.06em;
+}
 
 /* Dashboard tile accent — the one place a structural stroke is allowed.
  * Short 24×2px bar in the tile's domain hue (docs/DOMAIN_COLOR_SYSTEM.md §3) */
 .domain-stroke {
-  display: block;
+  /* Glas og Grafit: domænet er en prik, ikke en streg (The Dot Rule). */
+  display: var(--domain-stroke, block);
   width: 24px; height: 2px;
   background: var(--domain, var(--line-bright));
 }
@@ -365,8 +736,9 @@ body {
 /* ---------------------------------------------------------------- *
  * Surfaces & utilities
  * ---------------------------------------------------------------- */
-.surface         { background: var(--bg-2); border: 1px solid var(--line); }
-.surface-2       { background: var(--bg); border: 1px solid var(--line); } /* kort: hvid flade, 1 px linje (spec §2) */
+.surface         { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-card); }
+/* kort: hvid flade, 1 px linje i Nord (spec §2); card-solid i Glas og Grafit */
+.surface-2       { background: var(--card-solid); border: 1px solid var(--line); border-radius: var(--r-card); }
 .hairline        { border-color: var(--line); }
 .hairline-strong { border-color: var(--line-strong); }
 
@@ -374,7 +746,6 @@ body {
 *:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
-  border-radius: 0;
 }
 
 /* Buttons (spec §5). Primær er blæk-fyldt, sekundær er 1 px blæk-
@@ -383,24 +754,33 @@ body {
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 0.5rem;
-  height: 3rem;
+  height: var(--btn-h);
   padding: 0 1.25rem;
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0;
   border: 1px solid var(--fg);
-  border-radius: 0;
+  border-radius: var(--r-control);
   background: transparent;
   color: var(--fg);
   transition: background 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
   cursor: pointer;
   white-space: nowrap;
 }
-.btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.btn-primary:hover { background: transparent; color: var(--fg); }
+/* Hover kun, hvor der er en mus: på touch bliver :hover hængende efter et
+ * tryk, så "Log sæt" ellers stod omvendt mellem hvert sæt. */
+@media (hover: hover) {
+  .btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn-primary:hover { background: transparent; color: var(--fg); box-shadow: none; }
+  .btn-ghost:hover { background: transparent; border-color: transparent; text-decoration: underline; }
+}
+/* Fyld, tekst og skygge er tokens: blæk i Nord og Glas, varmt lys med
+ * glød i Grafit. */
+.btn-primary { background: var(--btn-fill); color: var(--btn-ink); border-color: var(--btn-fill); box-shadow: var(--btn-shadow); }
 .btn-ghost { border-color: transparent; color: var(--signal-ink); }
-.btn-ghost:hover { background: transparent; border-color: transparent; text-decoration: underline; }
+/* Knap oven på et øvelsesklip. Klippets scene er lys i begge tilstande, så
+ * knappen får kortets flade bag sig; i Nord er den hvid på en lys scene. */
+.btn-on-media { background: var(--card-solid); }
 .btn-sm { height: 2.75rem; padding: 0 0.875rem; font-size: 0.8125rem; } /* 44 px touch-mål */
 /* Optaget, ikke slukket: en knap med disabled smider fokus til <body>,
  * så en server-handling i gang markeres med aria-disabled og en guard. */
@@ -413,7 +793,7 @@ body {
   background: var(--bg-3);
   color: var(--fg);
   border: 1px solid var(--line-strong);
-  border-radius: 0;
+  border-radius: var(--r-tile);
   padding: 0.625rem 0.875rem;
   font: inherit;
   font-size: var(--text-copy);
@@ -457,7 +837,7 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   padding: 0 1rem;
   background: var(--bg-3);
   border: 1px solid var(--line-strong);
-  border-radius: 0;
+  border-radius: var(--r-tile);
   color: var(--fg);
   font-size: 0.9375rem;
   letter-spacing: 0;
@@ -467,6 +847,112 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 .field:focus  { border-color: var(--fg); background: var(--bg-2); outline: none; }
 .field:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .field::placeholder { color: var(--fg-faint); }
+
+/* ---------------------------------------------------------------- *
+ * Glas (DESIGN.md, The Glass Rule) — det eneste sted slør, kortskygge
+ * og glød kommer fra. Glas ligger kun direkte på fladen eller figuren,
+ * aldrig på glas, og højst seks slørede flader er synlige ad gangen.
+ * I Nord er glas-tokens slået fra, så .glass er et fladt kort magen til
+ * .surface-2. Sider, som både Nord (MakeIt Ung) og Glas ser, bruger
+ * derfor kun klasser, der er ens i Nord.
+ * ---------------------------------------------------------------- */
+.glass {
+  background: var(--card, var(--card-solid));
+  border: 1px solid var(--card-edge, var(--line));
+  border-radius: var(--glass-r, var(--r-card));
+  box-shadow: var(--card-shadow, none);
+  -webkit-backdrop-filter: var(--card-blur, none);
+  backdrop-filter: var(--card-blur, none);
+}
+.glass-tile { --glass-r: var(--r-tile); }
+.glass-pill { --glass-r: var(--r-control); }
+/* Bjælke i fuld bredde (passets top og bund): glas uden hjørner og skygge,
+ * med én hårstreg mod indholdet. I Nord en fast flade med linje, som før. */
+.glass-bar { --glass-r: 0; border-width: 0 0 1px; box-shadow: none; }
+.glass-bar-bottom { border-width: 1px 0 0; }
+
+/* The Solid Fallback Rule: kortet skal kunne læses uden slør. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--card-solid); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass {
+    background: var(--card-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass { border-color: var(--line-bright); }
+}
+
+/* Segmenteret valg (DESIGN.md): en glaspille på 54 px med faner på 44 px.
+ * Glasset kommer fra .glass .glass-pill på beholderen. */
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: 54px;
+  padding: 4px;
+}
+.seg-tab {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--r-control);
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+  transition: background 200ms ease-out, color 200ms ease-out;
+}
+.seg-tab[aria-current="page"] {
+  background: var(--seg-on);
+  color: var(--fg);
+  font-weight: 500;
+  box-shadow: var(--seg-shadow, none);
+}
+
+/* Kort står tættere på kanten end tekst på telefon (DESIGN.md, Layout).
+ * 0 i Nord. */
+@media (max-width: 47.99rem) {
+  .card-bleed { margin-inline: var(--card-bleed, 0); }
+}
+
+/* Fejlbesked. Statusfarve som tekst holder kun AA på et kort, så i Glas
+ * og Grafit ligger tonen oven på card-solid; i Nord er den som før. */
+.alert-danger {
+  border: 1px solid color-mix(in oklab, var(--danger) 30%, transparent);
+  border-radius: var(--r-tile);
+  background:
+    linear-gradient(color-mix(in oklab, var(--danger) 5%, transparent) 0 0),
+    var(--alert-base, transparent);
+  color: var(--danger);
+}
+
+/* Chip: fyld inde i et glaskort i stedet for et nyt slør. */
+.chip { background: var(--chip, var(--bg-3)); border-radius: var(--r-control); }
+
+/* The Lit Numbers Rule: kun datatal lyser, og kun i Grafit. */
+.lit { text-shadow: var(--num-glow); }
+
+/* Figuren: ét billede bagt i to slags lys (figur-glas og figur-grafit,
+ * se .reviews/2026-11-30-visuelt-loeft/figur.py). Tokenet vælger filen,
+ * så kun den ene hentes. Pynt: aria-hidden, ingen tekst på dens lyse
+ * dele. Forælderen skal være `relative isolate`, så figuren ligger under
+ * indholdet og over fladen. */
+.figure {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 3 / 4;
+  background: var(--fig-img) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Figuren som nærbillede (HRV): et udsnit, tonet ud i top og bund. */
+.figure-crop {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#0000, #000 14%, #000 84%, #0000);
+  mask-image: linear-gradient(#0000, #000 14%, #000 84%, #0000);
+}
 
 /* Card hover lift */
 .lift { transition: transform 200ms ease-out, border-color 200ms ease-out, background 200ms ease-out; }
@@ -524,6 +1010,7 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   grid-template-columns: 56px 1fr 56px;
   align-items: stretch;
   border: 1px solid var(--line-strong);
+  border-radius: var(--r-tile);
   overflow: hidden;
   background: var(--bg-2);
   user-select: none;
@@ -630,6 +1117,7 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   height: 44px;
   display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
   background: transparent;
   color: var(--fg);
   font-size: 0.9375rem;
@@ -657,6 +1145,7 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   left: 0; right: 0; bottom: 0;
   background: var(--bg-2);
   border-top: 1px solid var(--line-strong);
+  border-radius: var(--r-card) var(--r-card) 0 0;
   padding: 18px 18px calc(18px + var(--safe-bottom));
   z-index: 61;
   max-height: 92dvh;
@@ -665,6 +1154,7 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
 }
 .sheet-grabber {
   width: 38px; height: 4px;
+  border-radius: var(--r-control);
   background: var(--line-bright);
   margin: 0 auto 12px;
 }
@@ -726,6 +1216,36 @@ nav.tabbar {
  * ingen domænefarve i selve bjælken. */
 /* 24 px linjeikoner, 1,5 px streg (spec §5) */
 .tab-icon { width: 24px; height: 24px; }
+
+/* Glas og Grafit (DESIGN.md, Fanebjælke): bjælken svæver som en pille i
+ * glas, 14 px fra siderne og 22 px plus safe area fra bunden, og
+ * indholdet scroller under den. AppShell sætter klassen på flyttede
+ * ruter; glasset sidder på rækken (.glass .glass-pill). */
+nav.tabbar.tabbar-float {
+  position: absolute;
+  inset: auto 14px calc(22px + var(--safe-bottom)) 14px;
+  width: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.tabbar-float .tabbar-row { min-height: 66px; padding: 0 6px; }
+.tabbar-float .tab { gap: 4px; min-height: 44px; font-size: 0.75rem; font-weight: 400; }
+.tabbar-float .tab[data-active="true"]::before {
+  top: 50%;
+  width: 58px; height: 50px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--r-control);
+  background: var(--chip);
+  z-index: -1;
+}
+.tabbar-float .tab-icon { width: 22px; height: 22px; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar-float .tab[data-active="true"] .tab-icon { stroke-width: 2.1; }
+/* Luft under sidste linje, når bjælken ligger oven på scrollporten. */
+.pb-tabbar-float {
+  padding-bottom: calc(112px + var(--safe-bottom));
+  scroll-padding-bottom: calc(112px + var(--safe-bottom));
+}
 
 /* ---------------------------------------------------------------- *
  * Big touch primary (mobile-first session CTA)

@@ -14,7 +14,7 @@ export default async function CoachReflection({ bodyMd }: { bodyMd: string }) {
   const sections = splitOnH2(bodyMd);
 
   return (
-    <article className="space-y-8 rounded-2xl border hairline bg-bg-2/30 p-6 md:p-8">
+    <article className="space-y-8 rounded-card border hairline bg-(--soft-card) p-6 md:p-8">
       <header>
         <div data-identity="motor" className="eyebrow">{t("eyebrow")}</div>
         <div className="text-micro text-fg-faint mt-1">
