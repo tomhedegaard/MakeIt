@@ -164,12 +164,12 @@ export default function EngineDemo() {
         aria-live="polite"
         data-demo-card
         className={[
-          "relative order-1 w-full border border-line bg-bg-2 lg:order-2",
+          "relative order-1 w-full rounded-card border border-line bg-bg-2 lg:order-2",
           "lg:[--pw:288px] lg:aspect-[9/19.5] lg:w-[var(--pw)] lg:flex-none",
           "lg:rounded-[calc(var(--pw)*0.16)] lg:border-0 lg:bg-fg lg:p-[calc(var(--pw)*0.032)]",
         ].join(" ")}
       >
-        <div className="flex h-full flex-col overflow-hidden lg:rounded-[calc(var(--pw)*0.13)] lg:bg-bg">
+        <div className="flex h-full flex-col overflow-hidden rounded-[inherit] lg:rounded-[calc(var(--pw)*0.13)] lg:bg-bg">
           <PhoneStatusBar className="hidden lg:flex" />
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="border-b border-line px-4 pb-3 pt-4 lg:px-5 lg:pb-3.5 lg:pt-1">
@@ -178,7 +178,7 @@ export default function EngineDemo() {
               <span className="sr-only">{announcement}</span>
             </div>
             <div className="flex flex-1 flex-col gap-3.5 px-4 pb-4 pt-4 lg:gap-4 lg:px-5 lg:pb-5 lg:pt-5">
-              <div className="border border-line-strong bg-bg-elev p-4 lg:bg-bg-2 lg:p-[18px]">
+              <div className="rounded-tile border border-line-strong bg-bg-elev p-4 lg:bg-bg-2 lg:p-[18px]">
                 <p className="text-micro text-fg-dim">{t("topSetLabel")}</p>
                 <p className="mt-2 flex items-baseline gap-2.5">
                   {result.changed ? (
@@ -200,10 +200,10 @@ export default function EngineDemo() {
               ) : null}
 
               <div className="flex gap-2">
-                <span className="border border-line-strong px-2.5 py-1.5 text-micro text-fg-dim">
+                <span className="rounded-control border border-line-strong px-2.5 py-1.5 text-micro text-fg-dim">
                   {t("whySleep", { hours })}
                 </span>
-                <span className="border border-line-strong px-2.5 py-1.5 text-micro text-fg-dim">
+                <span className="rounded-control border border-line-strong px-2.5 py-1.5 text-micro text-fg-dim">
                   {t("whyHrv", { ms: sliders.hrv })}
                 </span>
               </div>
@@ -217,7 +217,7 @@ export default function EngineDemo() {
               </p>
             </div>
           </div>
-          <PhoneTabBar tab="train" className="mt-auto hidden lg:grid" />
+          <PhoneTabBar tab="train" className="mt-auto hidden lg:block" />
         </div>
         {/* Øen ligger på kanten, som på PhoneFrame. Kun telefon-formen. */}
         <i

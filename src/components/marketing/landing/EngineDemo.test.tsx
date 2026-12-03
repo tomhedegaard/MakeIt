@@ -75,7 +75,7 @@ describe("EngineDemo", () => {
     expect(panel).toMatch(/lg:bg-bg\b/);
     // Status- og fanebjælken er PhoneFrames egne, kun synlige fra lg.
     expect(panel).toMatch(/hidden lg:flex/);
-    expect(panel).toMatch(/hidden lg:grid/);
+    expect(panel).toMatch(/hidden lg:block/);
   });
 
   it("sætter resultatet før skyderne på mobil og bytter om fra lg", () => {

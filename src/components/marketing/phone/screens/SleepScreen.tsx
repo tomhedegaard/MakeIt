@@ -40,7 +40,7 @@ export default function SleepScreen({ width, scroll = false }: { width?: number;
               </text>
             </g>
           ))}
-          <path d={HYPNOGRAM} fill="none" strokeWidth="2" strokeLinejoin="round" className="stroke-domain" />
+          <path d={HYPNOGRAM} fill="none" strokeWidth="2" strokeLinejoin="round" className="stroke-(--chart-ink)" />
           <text x="34" y="91" fontSize="6.5" className="fill-fg-dim">
             {s("sleep.start")}
           </text>

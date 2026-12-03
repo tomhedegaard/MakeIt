@@ -16,7 +16,7 @@ export default function ChapterMind() {
     <section id="mind" aria-labelledby="mind-heading" className="scroll-mt-[68px] overflow-x-clip bg-mind-tint text-fg">
       <div className="mx-auto grid max-w-[1360px] gap-14 px-4 py-[clamp(72px,9vw,140px)] md:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-24">
         <div>
-          <h2 id="mind-heading" className="font-display max-w-[9em] text-[clamp(48px,7vw,112px)] leading-[0.9]! text-mind">
+          <h2 id="mind-heading" className="font-display max-w-[9em] text-[clamp(48px,7vw,112px)] leading-[0.9]!">
             {t("heading")}
           </h2>
           <p className="mt-6 max-w-[46ch] text-[clamp(17px,1.35vw,20px)] text-fg-body">{t("sub")}</p>

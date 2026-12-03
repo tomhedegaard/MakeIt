@@ -8,13 +8,24 @@ import { useRef, type ReactNode } from "react";
  * (touch and keyboard get the plain link), and never with reduced motion
  * (`.door-phone` in globals.css ignores the variables then).
  */
-export default function TiltDoor({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+export default function TiltDoor({
+  href,
+  domain,
+  className,
+  children,
+}: {
+  href: string;
+  domain?: string;
+  className: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLAnchorElement>(null);
 
   return (
     <a
       ref={ref}
       href={href}
+      data-domain={domain}
       className={className}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse" || !ref.current) return;

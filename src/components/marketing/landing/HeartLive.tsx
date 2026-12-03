@@ -157,7 +157,7 @@ export default function HeartLive({ labels }: { labels: HeartLiveLabels }) {
               aria-pressed={device === i}
               onClick={() => setDevice(i)}
               className={cn(
-                "font-display cursor-pointer px-3 py-1.5 text-[clamp(24px,2.6vw,38px)] leading-none transition-colors duration-200 motion-reduce:transition-none",
+                "font-display min-h-11 cursor-pointer rounded-control px-4 py-1.5 text-[clamp(24px,2.6vw,38px)] leading-none transition-colors duration-200 motion-reduce:transition-none",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg",
                 device === i ? "bg-fg text-bg" : "text-fg-dim hover:text-fg",
               )}
@@ -173,14 +173,17 @@ export default function HeartLive({ labels }: { labels: HeartLiveLabels }) {
         <p aria-live="polite" className="text-[13px] text-fg-dim">
           {labels.soon[device] ? labels.appleNote : fill(labels.syncedFrom, { device: labels.devices[device] })}
         </p>
-        <p className="font-display mt-2 flex items-baseline gap-3 leading-[0.85] text-domain">
+        <p className="lit font-display mt-2 flex items-baseline gap-3 leading-[0.85]">
           <span className="numeric text-[clamp(96px,13vw,200px)] tracking-[-0.04em]">{ms}</span>
           <span className="text-[clamp(24px,2.4vw,36px)]">{labels.unit}</span>
         </p>
         <p className="mt-4 flex gap-3 text-[clamp(16px,1.3vw,19px)]">
           <span>{nightLabel}</span>
           <span className="text-fg-dim">·</span>
-          <span className={ms < BAND.lo ? "text-domain" : undefined}>{status}</span>
+          <span className="flex items-center gap-2">
+            {ms < BAND.lo ? <i aria-hidden="true" className="size-2 rounded-full bg-domain" /> : null}
+            {status}
+          </span>
         </p>
 
         <svg
@@ -205,7 +208,7 @@ export default function HeartLive({ labels }: { labels: HeartLiveLabels }) {
             d={path}
             fill="none"
             pathLength={1}
-            className="stroke-domain"
+            className="stroke-(--chart-ink)"
             style={{
               strokeDasharray: 1,
               strokeDashoffset: phase === "armed" ? 1 : 0,

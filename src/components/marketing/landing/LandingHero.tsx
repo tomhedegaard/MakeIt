@@ -2,15 +2,12 @@ import type { CSSProperties, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { PUBLIC_WAITLIST_HREF } from "@/lib/marketing/public-cta";
-import { HERO_SEQUENCE } from "@/lib/marketing/landing/hero";
 import SessionScreen from "@/components/marketing/phone/screens/SessionScreen";
 import FoodScreen from "@/components/marketing/phone/screens/FoodScreen";
 import HrvScreen from "@/components/marketing/phone/screens/HrvScreen";
 import MindScreen from "@/components/marketing/phone/screens/MindScreen";
-import { cn } from "@/lib/utils";
 import TiltDoor from "./TiltDoor";
 import Magnetic from "./Magnetic";
-import ScrollSequence from "./ScrollSequence";
 import HeroPointer from "./HeroPointer";
 
 const DOOR_PHONE = 200;
@@ -23,19 +20,20 @@ const rise = (i: number) => ({ "--rise": i }) as CSSProperties;
  * real app screen rising out of it. Written out so Tailwind sees every
  * class. Each door links to its chapter further down.
  */
-const DOORS: { key: "train" | "food" | "heart" | "mind"; href: string; field: string; ink: string; screen: ReactNode }[] = [
-  { key: "train", href: "#train", field: "bg-bg-3", ink: "text-fg", screen: <SessionScreen width={DOOR_PHONE} /> },
-  { key: "food", href: "#food", field: "bg-food-tint", ink: "text-food", screen: <FoodScreen width={DOOR_PHONE} /> },
-  { key: "heart", href: "#hrv", field: "bg-heart-tint", ink: "text-heart", screen: <HrvScreen width={DOOR_PHONE} /> },
-  { key: "mind", href: "#mind", field: "bg-mind-tint", ink: "text-mind", screen: <MindScreen width={DOOR_PHONE} /> },
+// Træning is neutral, not orange (owner decision 2026-10-05): no tint and no dot.
+const DOORS: { key: "train" | "food" | "heart" | "mind"; href: string; domain?: "food" | "heart" | "mind"; screen: ReactNode }[] = [
+  { key: "train", href: "#train", screen: <SessionScreen width={DOOR_PHONE} /> },
+  { key: "food", href: "#food", domain: "food", screen: <FoodScreen width={DOOR_PHONE} /> },
+  { key: "heart", href: "#hrv", domain: "heart", screen: <HrvScreen width={DOOR_PHONE} /> },
+  { key: "mind", href: "#mind", domain: "mind", screen: <MindScreen width={DOOR_PHONE} /> },
 ];
 
 /**
  * Hero: under the bar. Three planes (docs/LANDING_BRIEF.md): the copy
- * at the back, the lifter in the middle (one back-squat rep from the
- * MoveKit library, scrubbed by the visitor's scroll), and the four
- * doors in front, which rise out of the foreground and land over the
- * lifter's feet when the rep is done.
+ * at the back, the two figures in the middle (DESIGN.md, Figuren: two
+ * stills, a woman in front and the app's figure behind her), and the
+ * four doors in front, which rise out of the foreground and land over
+ * the figures' legs.
  *
  * On wide, tall screens the section is pinned (`[data-pin]`, globals.css
  * `[data-hero]`): the stage (copy and lifter) holds for 78 svh while the
@@ -47,8 +45,8 @@ const DOORS: { key: "train" | "food" | "heart" | "mind"; href: string; field: st
  * the resting state, so there is nothing to wait for without JS and
  * nothing moves with reduced motion.
  *
- * The landing may put the domain colours on whole surfaces as tints,
- * with the full colour in type (owner decision 2026-10-05).
+ * The doors are cards with the domain as a tint and a dot. The name is
+ * ink: a domain colour is never text (DESIGN.md, The Dot Rule).
  */
 export default function LandingHero() {
   const t = useTranslations("Marketing.landing.hero");
@@ -93,15 +91,16 @@ export default function LandingHero() {
           style={rise(4)}
           className="pointer-events-none relative -mb-10 mt-4 flex justify-end lg:absolute lg:bottom-10 lg:right-[clamp(16px,5vw,96px)] lg:m-0"
         >
-          <ScrollSequence
-            pinned
-            fit="contain"
-            base={HERO_SEQUENCE.base}
-            frameCount={HERO_SEQUENCE.frameCount}
-            poster={{ ...HERO_SEQUENCE.poster, alt: t("lifterAlt") }}
-            range={{ start: 0.08, end: 0.82 }}
-            className="h-[clamp(240px,62vw,440px)] w-auto aspect-[406/720] lg:h-[clamp(420px,72svh,700px)]"
-          />
+          <div
+            role="img"
+            aria-label={t("figuresAlt")}
+            className="relative aspect-[3/4] h-[clamp(320px,96vw,520px)] lg:h-[clamp(520px,88svh,900px)]"
+          >
+            {/* His bar runs to the frame's left edge; it fades out there so it
+                does not run on into hers. */}
+            <div className="hero-figure absolute inset-0 [mask-image:linear-gradient(to_right,transparent_14%,black_27%)]" />
+            <div className="hero-figure hero-figure-kvinde absolute bottom-0 right-[46%] aspect-[3/4] h-[88%] lg:right-[62%]" />
+          </div>
         </div>
         <HeroPointer />
         </div>
@@ -119,15 +118,20 @@ export default function LandingHero() {
               className="w-[74vw] max-w-[320px] shrink-0 snap-start lg:w-auto lg:max-w-none"
             >
               <TiltDoor
+                domain={door.domain}
                 href={door.href}
-                className={cn("group relative block h-[300px] text-fg no-underline lg:h-[330px]", door.field)}
+                className="pane group relative block h-[300px] text-fg no-underline lg:h-[330px]"
               >
+                {door.domain ? <i aria-hidden="true" className="absolute inset-0 rounded-[inherit] bg-domain-tint" /> : null}
                 <div className="absolute bottom-[86px] left-1/2 -translate-x-1/2 [perspective:900px]">
                   <div data-hero-rise="phone" style={rise(7 + i)} className="door-phone">{door.screen}</div>
                 </div>
                 <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
                   <span>
-                    <span className={cn("font-display block text-[28px] leading-none", door.ink)}>{d(`${door.key}.name`)}</span>
+                    <span className="font-display flex items-center gap-2.5 text-[28px] leading-none">
+                      {door.domain ? <i aria-hidden="true" className="size-2 flex-none rounded-full bg-domain" /> : null}
+                      {d(`${door.key}.name`)}
+                    </span>
                     <span className="mt-1.5 block text-[13px] text-fg-dim">{d(`${door.key}.line`)}</span>
                   </span>
                 </div>

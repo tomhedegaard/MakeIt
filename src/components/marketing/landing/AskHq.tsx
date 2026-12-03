@@ -133,9 +133,9 @@ export default function AskHq() {
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         onClick={() => (open ? close() : setOpen(true))}
-        className="btn btn-primary fixed bottom-4 right-4 z-40 h-12! gap-2.5 px-5! md:bottom-6 md:right-6"
+        className="btn btn-primary fixed bottom-4 right-4 z-40 h-12! gap-2.5 px-5! ring-1 ring-(--card-edge) md:bottom-6 md:right-6"
       >
-        <i aria-hidden="true" className="inline-block size-2 flex-none rounded-full bg-signal" />
+        <i aria-hidden="true" className="inline-block size-2 flex-none rounded-full bg-current" />
         {t("open")}
       </button>
 
@@ -149,7 +149,7 @@ export default function AskHq() {
           if (e.key === "Escape") close();
         }}
         className={cn(
-          "fixed inset-x-2 bottom-20 top-[10dvh] z-40 flex flex-col overflow-hidden border border-line bg-bg-2 text-fg",
+          "fixed inset-x-2 bottom-20 top-[10dvh] z-40 flex flex-col overflow-hidden rounded-card border border-line bg-bg-2 text-fg",
           "md:inset-x-auto md:bottom-24 md:right-6 md:top-auto md:h-[min(600px,calc(100dvh-8rem))] md:w-[400px]",
         )}
       >
@@ -164,7 +164,7 @@ export default function AskHq() {
             type="button"
             aria-label={t("close")}
             onClick={close}
-            className="grid size-9 flex-none cursor-pointer place-items-center border border-line-bright hover:bg-fg hover:text-bg"
+            className="grid size-11 flex-none cursor-pointer place-items-center rounded-control border border-line-bright hover:bg-fg hover:text-bg"
           >
             <X {...ICON} className="size-3" />
           </button>
@@ -187,7 +187,7 @@ export default function AskHq() {
                     key={key}
                     type="button"
                     onClick={() => void ask(t(`suggestions.${key}`))}
-                    className="cursor-pointer border border-line-bright px-3 py-1.5 text-left text-[13px] hover:bg-fg hover:text-bg"
+                    className="min-h-11 cursor-pointer rounded-tile border border-line-bright px-3.5 py-1.5 text-left text-[13px] hover:bg-fg hover:text-bg"
                   >
                     {t(`suggestions.${key}`)}
                   </button>
@@ -205,7 +205,7 @@ export default function AskHq() {
                   </span>
                   <p
                     className={cn(
-                      "whitespace-pre-wrap px-3.5 py-2.5 text-[14px] leading-[1.45]",
+                      "whitespace-pre-wrap rounded-tile px-3.5 py-2.5 text-[14px] leading-[1.45]",
                       me ? "bg-fg text-bg" : "border border-line bg-bg",
                     )}
                   >
@@ -241,7 +241,7 @@ export default function AskHq() {
               placeholder={t("placeholder")}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={onInputKey}
-              className="max-h-28 min-h-11 flex-1 resize-none border border-line-bright bg-bg px-3.5 py-2.5 text-[15px] leading-[1.35] placeholder:text-fg-dim focus-visible:outline-2 focus-visible:outline-fg"
+              className="max-h-28 min-h-11 flex-1 resize-none rounded-tile border border-line-bright bg-bg-3 px-3.5 py-2.5 text-[15px] leading-[1.35] placeholder:text-fg-dim focus-visible:outline-2 focus-visible:outline-fg"
             />
             <button
               type="submit"

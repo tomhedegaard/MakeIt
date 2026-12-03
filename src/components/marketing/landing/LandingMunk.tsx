@@ -95,7 +95,7 @@ function FormCheckCard() {
   return (
     <article
       aria-labelledby="munk-card-title"
-      className="grid overflow-hidden border border-line bg-bg-2 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+      className="grid overflow-hidden rounded-card border border-line bg-bg-2 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
     >
       <DemoLoop
         src={MUNK_DEMO_SRC}

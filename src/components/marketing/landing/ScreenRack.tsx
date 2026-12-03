@@ -106,7 +106,7 @@ export default function ScreenRack({
             {pad(seenTo + 1)} / {pad(total)}
           </span>
           {tag ? (
-            <span className="border border-line-bright px-2.5 py-1 text-micro text-fg-dim">
+            <span className="rounded-control border border-line-bright px-2.5 py-1 text-micro text-fg-dim">
               {tag}
             </span>
           ) : null}
@@ -159,7 +159,7 @@ function RackButton({
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
       className={cn(
-        "grid size-[52px] place-items-center border border-line-bright bg-bg-2 text-fg",
+        "grid size-[52px] place-items-center rounded-control border border-line-bright bg-bg-2 text-fg",
         "transition-[background-color,color,opacity] duration-200 motion-reduce:transition-none",
         "aria-disabled:cursor-default aria-disabled:opacity-35",
         "cursor-pointer aria-[disabled=false]:hover:bg-fg aria-[disabled=false]:hover:text-bg",

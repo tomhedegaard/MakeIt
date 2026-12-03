@@ -10,7 +10,7 @@ Formålet er at omsætte inspiration til effekter på `components/marketing/land
 Læs altid først:
 
 1. `docs/LANDING_MOTION.md`: byggeklodserne der findes, og hvordan de virker.
-2. `DESIGN.md`: især Temaer (den tilladte undtagelse for mørke blokke på landingen), Bevægelse og Gates.
+2. `DESIGN.md`: især afsnittet Landing (altid lys, Grafit-blokke hvor indholdet er nat, figuren, The Dot Rule). Reglerne for bevægelse og mørke blokke står i `docs/design/NORD.md` under Temaer, Bevægelse og Gates og gælder stadig.
 3. `AGENTS.md`: Next.js-versionen afviger fra træningsdata. Læs `node_modules/next/dist/docs/` før du skriver kode, der rører Next-API'er.
 
 Svar Tom på dansk. Ingen semikoloner og ingen tankestreger i prosa. Kode og kodekommentarer på engelsk.
@@ -30,10 +30,10 @@ Svar Tom på dansk. Ingen semikoloner og ingen tankestreger i prosa. Kode og kod
 - **Foretræk CSS scroll-driven animation** (`animation-timeline: view()` og navngivne view-timelines) bag `@supports` og `prefers-reduced-motion: no-preference`.
 - **Når JS er nødvendigt:** en lille `"use client"`-ø med samme form som `NightCurveReveal` og `GalleryRig`. Den observerer og skriver en `data-*`-attribut eller en CSS-variabel, og CSS gør resten. Ingen scroll-listeners, hvis en view-timeline kan klare det.
 - **Animer kun** `transform`, `opacity` og farvetokens. Aldrig layout-egenskaber.
-- **Landing-CSS** ligger i `src/app/globals.css` i afsnittet "Landing helpers", scoped til `[data-theme="nord"]` og uden for `@layer`, så den slår Tailwind-klasser.
-- **Farver kun som tokens.** Ingen hex, `rgba()` eller palette-klasser i `.tsx` under landing. Literal-værdier må kun stå i `globals.css` som spejl af Nord- og nat-tokens.
+- **Landing-CSS** ligger i `src/app/globals.css` i afsnittet "Landing helpers", scoped til `[data-theme="glas"]` (landingen er Glas med `data-lys`, DESIGN.md) og uden for `@layer`, så den slår Tailwind-klasser.
+- **Farver kun som tokens.** Ingen hex, `rgba()` eller palette-klasser i `.tsx` under landing. Literal-værdier må kun stå i `globals.css` som spejl af Glas- og Grafit-tokens.
 - **Rene beregninger** hører hjemme i `src/lib/marketing/landing/*.ts` med en `*.test.ts` ved siden af. Se `scroll-sequence.ts`, `gallery.ts` og `magnet.ts`.
-- **Mørke blokke** på landingen kræver en begrundelse i indholdet og en linje under Temaer i `DESIGN.md`. Brug aldrig `ThemeScope` midt på siden.
+- **Mørke blokke** på landingen er lokale `data-theme="grafit"`-blokke. De kræver en begrundelse i indholdet og en linje under Landing i `DESIGN.md`. Brug aldrig `ThemeScope` midt på siden.
 - **Reduced motion:** hver ny animation skal have en reduceret variant. Effekten skal være slået fra, og siden skal stå som den statiske version.
 - **Mobil:** ingen pin under 1024 px. Brug native swipe med `snap-x` i stedet. Ingen sideværts scroll ved 390 px.
 - **Rediger med `Edit`** eller små målrettede ændringer. Kør aldrig prettier på filerne. Repoet har ingen prettier-konfiguration, og den omformaterer hele filer.

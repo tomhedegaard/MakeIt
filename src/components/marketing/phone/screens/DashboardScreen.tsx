@@ -27,7 +27,7 @@ export default function DashboardScreen({ width = 300, scroll = false }: { width
   const h = useTranslations("Hrv.band");
 
   return (
-    <PhoneFrame label={s("dashboard.aria")} tab="today" width={width} scroll={scroll}>
+    <PhoneFrame label={s("dashboard.aria")} tab="today" width={width} scroll={scroll} figure>
       <div className="flex items-end justify-between gap-2 pt-0.5">
         <div>
           <Kicker>{s("dashboard.greeting")}</Kicker>
@@ -46,7 +46,7 @@ export default function DashboardScreen({ width = 300, scroll = false }: { width
         />
       </EngineNote>
 
-      <Card>
+      <Card glass>
         <Label className="justify-between">
           <span>{d("ariaLabel")}</span>
           <span>{s("program")}</span>
@@ -78,11 +78,11 @@ export default function DashboardScreen({ width = 300, scroll = false }: { width
             ["repsLabel", "repsValue"],
           ] as const
         ).map(([label, value]) => (
-          <div key={label} className="border border-line bg-bg-2 px-2 py-[7px]">
+          <div key={label} className="pane rounded-tile px-2 py-[7px]">
             <span className="whitespace-nowrap text-[7.5px] text-fg-dim">
               {s(`dashboard.${label}`)}
             </span>
-            <b className="block font-display text-[19px]">{s(`dashboard.${value}`)}</b>
+            <b className="lit block whitespace-nowrap font-display text-[17px]">{s(`dashboard.${value}`)}</b>
           </div>
         ))}
       </div>
@@ -100,7 +100,7 @@ export default function DashboardScreen({ width = 300, scroll = false }: { width
                   <span
                     key={i}
                     className={cn(
-                      "grid h-[30px] place-items-center border text-[9px]",
+                      "grid h-[30px] place-items-center rounded-tile border text-[9px]",
                       i === TODAY ? "border-fg bg-fg text-bg" : PLANNED.includes(i) ? "border-line-strong" : "border-line text-fg-dim",
                     )}
                   >

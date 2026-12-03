@@ -22,7 +22,7 @@ export default function DeviceStage({
   return (
     <div aria-hidden="true" className="device-stage relative grid w-[clamp(180px,15vw,210px)] flex-none">
       {devices.map((name, i) => (
-        <div key={name} data-device-i={i} className="device-slot device-only [grid-area:1/1] border border-line bg-bg-2 p-4">
+        <div key={name} data-device-i={i} className="device-slot device-only [grid-area:1/1] rounded-card border border-line bg-bg-2 p-4">
           <p className="font-display text-[clamp(24px,2.2vw,30px)] leading-none">{name}</p>
           {DEVICE_SOON[i] ? (
             <p className="mt-4 text-[13px] text-fg-dim">{soon}</p>

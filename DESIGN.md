@@ -335,6 +335,7 @@ Linjen er blæk (1,75 px, runde samlinger). Båndet er en flad domænetint med 4
 ### Figuren
 - **Én figur, to slags lys.** Kilden er ét mørkt billede på sort. Den er bagt til to filer med rigtig gennemsigtighed (`public/figur/figur-glas.webp` og `figur-grafit.webp`, lavet af `.reviews/2026-11-30-visuelt-loeft/figur.py`), og tokenet `--fig-img` vælger filen efter tilstanden. Resultatet er det samme som at lægge billedet på fladen med `mix-blend-mode: screen` (i Glas med `brightness(2.5) contrast(.92)`), men uden blanding på tværs af lag, som er usikker i iOS-appen. I koden er det klassen `.figure` på et tomt, skjult element.
 - **Kun i de store øjeblikke:** landing-hero, onboarding, I dag, HRV og start på pas. Aldrig som fast baggrund på hver skærm.
+- **En kvindelig figur i landingens hero** (02.12.2026, Toms ønske). Hun er lavet på samme måde som den første: ét mørkt billede på sort (`img/figur-kvinde-grafit.png`), bagt af samme script til `figur-kvinde-glas.webp` og `figur-kvinde-grafit.webp`, med tokenet `--fig-kvinde-img`. Kilden er mørkere i kroppen, så scriptet løfter dens lys (gamma 0,75). Hun bruges kun i hero; appen har stadig den første figur alene.
 - Figuren er pynt (`alt=""`). Fri tekst står aldrig oven på dens lyse dele; den ligger bag glas eller fri af teksten.
 - På I dag står figuren bag titlen og fortsætter ned bag sessionskortet. På HRV er den et nærbillede, og måleren ligger over brystet.
 - **Øvelsesklippene (577 MoveKit) er uændrede.** De flyttes først, når prøven på tre klip er lavet. Muskelfiguren i Krop-farven fortsætter som datagrafik indtil da.
@@ -349,7 +350,17 @@ Linjen er blæk (1,75 px, runde samlinger). Båndet er en flad domænetint med 4
 
 ## Landing
 
-Landingen flyttes efter appen. Indtil da gælder Nords regler for den, også undtagelsen for mørke blokke, bevægelsesreglerne og `docs/LANDING_MOTION.md`. De står i `docs/design/NORD.md` under Temaer, Bevægelse og Gates.
+**Status 02.12.2026: landingen er flyttet på grenen `feat/landing-glas` og venter på Toms gennemsyn.** Fortællingen, teksterne og bevægelsen er uændrede (`docs/LANDING_BRIEF.md`, `docs/LANDING_MOTION.md`).
+
+- **Altid lys.** Landingen er Glas med `data-lys` (`<ThemeScope theme="glas" lys>`) og følger ikke telefonens mørke tilstand. Mørket er en del af fortællingen: HRV-kapitlet, natten og adgangspanelet er lokale `data-theme="grafit"`-blokke, og nat til morgen (`data-dawn`) blander fra Grafit til Glas. En ny mørk blok skal stadig begrundes i indholdet og have en linje her. Brug aldrig `ThemeScope` midt på siden.
+- **Telefonerne er appen.** `PhoneFrame` giver hver skærm sit eget scope (`glas` med `data-lys`, eller `grafit` for passet), så skærmen ligner appen, uanset siden omkring den. Glaskort i en tegnet skærm er `.pane`: glaskortets farve, kant og skygge uden slør.
+- **Figurerne i hero** er to stillbilleder: appens figur (`.hero-figure`) og en kvindelig figur foran ham til venstre (`.hero-figure-kvinde`), hver under sin stang. Hun står lidt lavere, så de to stænger ikke flyder sammen, og hans stang toner ud mod venstre. For skærmlæsere er de ét billede. Lerfigurens squat under scroll står under øvelsesvæggen i Træning, hvor de 577 klip med samme krop bor.
+- **Domænet er tone og prik.** Dørene i hero er kort (`.pane`) med domænet som svag tone og prik; kapitlernes overskrifter og tal er blæk (The Dot Rule). Træning er neutral. Mad og Sind beholder deres tonede flader.
+- **Glas:** kun menuen er sløret (`glass glass-bar`). Alt andet er faste kort, så siden kan scrolle let.
+- **Former:** kort har kortets hjørner, felter og fliser flisens, og alt trykbart er pilleformet, som i appen.
+- **Bevægelse:** reglerne i `docs/design/NORD.md` (Bevægelse) og byggeklodserne i `docs/LANDING_MOTION.md` gælder uændret. Landingens CSS er scopet til `[data-theme="glas"]`.
+
+Ikke afgjort på landingen: figuren er bleg i lys tilstand og er ikke tegnet til hero; kapitlernes toner er ført videre fra Nord og ikke tegnet om; "Spørg HQ"-panelet og FAQ'en har kun fået nye former. Reduceret bevægelse og en rigtig telefon er ikke prøvet efter flytningen.
 
 ## Do's and Don'ts
 

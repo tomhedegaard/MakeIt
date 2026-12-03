@@ -1,9 +1,9 @@
 import type { Viewport } from "next";
 import LandingPage from "@/components/marketing/landing/LandingPage";
 
-// Kalk is a light page scope on a dark-default root layout.
+// The landing is always light (Glas with data-lys), whatever the phone says.
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#CDCED3",
   colorScheme: "light",
 };
 

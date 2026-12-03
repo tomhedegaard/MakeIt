@@ -37,7 +37,7 @@ export default function ChapterFood() {
     <section id="food" aria-labelledby="food-heading" data-domain="food" className="scroll-mt-[68px] overflow-x-clip">
       <div className="mx-auto max-w-[1360px] px-4 py-[clamp(72px,9vw,140px)] md:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <h2 id="food-heading" className="font-display max-w-[9em] text-[clamp(48px,7vw,112px)] leading-[0.9]! text-food">
+          <h2 id="food-heading" className="font-display max-w-[9em] text-[clamp(48px,7vw,112px)] leading-[0.9]!">
             {t("heading")}
           </h2>
           <p className="max-w-[44ch] text-[clamp(17px,1.35vw,20px)] text-fg-dim">{t("sub")}</p>
@@ -48,7 +48,7 @@ export default function ChapterFood() {
         <ol className="-mx-4 mt-12 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:mt-16 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
           {MEAL_WEEK.map((meal, i) => (
             <li key={days[i]} style={{ "--i": i } as CSSProperties} className="group w-[62vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none">
-              <div className="relative aspect-[4/5] overflow-hidden bg-food-tint">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-tile bg-food-tint">
                 {meal.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element -- Unsplash CDN sizes the image itself
                   <img
@@ -72,7 +72,7 @@ export default function ChapterFood() {
                   grams={(g) => t("grams", { g })}
                 />
               </div>
-              <p className="mt-3 text-[13px] font-medium text-food">{days[i]}</p>
+              <p className="mt-3 text-[13px] font-medium">{days[i]}</p>
               <p className="mt-1 text-[15px] leading-snug">{meals[i]}</p>
               <p className="numeric mt-1.5 text-[13px] text-fg-dim">
                 {t("macro", { kcal: formatNumber(meal.kcal, numberLocale), protein: meal.protein })}
@@ -86,7 +86,7 @@ export default function ChapterFood() {
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             {totals.map((row) => (
               <li key={row.label}>
-                <p className="font-display text-[clamp(32px,3.6vw,56px)] leading-none text-food">
+                <p className="lit font-display text-[clamp(32px,3.6vw,56px)] leading-none">
                   <CountUp to={row.value} locale={numberLocale} delay={700} />
                   {row.unit ? <span className="ml-1.5 text-[0.45em]">{row.unit}</span> : null}
                 </p>

@@ -53,9 +53,10 @@ with `@property` (initial 1, light) and animates it 0 to 1 on the night
 stage's view timeline (`--night`, shared up through `timeline-scope`)
 over `exit 30%` to `exit 80%`: as the stage scrolls away, the heading
 that follows brightens from the night it was read in to daylight. The
-stage itself is a local nat block and stays dark. The section's tokens
-(`--bg`, `--fg`, lines, signal, domain colours) are mixed between the
-Nord nat and Nord values, so phones, rules and copy follow without classes.
+stage itself is a local Grafit block and stays dark. The section's tokens
+(`--bg`, `--fg`, lines, signal, domain colours, card and chip) are mixed
+between the Grafit and Glas values, so rules, cards and copy follow without
+classes. The phones carry their own scope (`PhoneFrame`) and do not change.
 
 Tuning: move the range to shift where the morning breaks. The heading
 should enter in the dark and be read in daylight.
@@ -107,3 +108,14 @@ and let the sticky rig carry the story there.
 5. Run `npm test`. The landing gates reject hex colours, palette classes,
    `data-reveal`, Framer-style `initial={{ opacity: 0` and inline SVG
    outside the allowlist.
+
+## Glas og Grafit (02.12.2026)
+
+The landing is Glas with `data-lys` (always light, DESIGN.md, Landing). The
+helpers in `globals.css` are scoped to `[data-theme="glas"]`, and the dark
+blocks are local `data-theme="grafit"` blocks. Nothing in the motion changed
+with the move, with one exception: the hero's lifter is now the figure as
+one still (`.hero-figure`), and the scrubbed back-squat sequence
+(`ScrollSequence`, `HERO_SEQUENCE`) stands under the exercise wall in
+Træning, unpinned, following its own trip through the viewport.
+

@@ -23,7 +23,7 @@ export default function ProgressScreen({ width, scroll }: { width?: number; scro
       </div>
 
       <Card>
-        <p className="font-display text-[52px]">
+        <p className="lit font-display text-[52px]">
           {s("progress.value")}
           <small className="ml-1 text-[12px] font-medium">{unit}</small>
         </p>
@@ -32,7 +32,7 @@ export default function ProgressScreen({ width, scroll }: { width?: number; scro
           {[8, 39, 70].map((y) => (
             <line key={y} x1="0" x2="240" y1={y} y2={y} className="stroke-line" vectorEffect="non-scaling-stroke" />
           ))}
-          <path d={E1RM} fill="none" strokeWidth="2" strokeLinejoin="round" className="stroke-domain" vectorEffect="non-scaling-stroke" />
+          <path d={E1RM} fill="none" strokeWidth="2" strokeLinejoin="round" className="stroke-(--chart-ink)" vectorEffect="non-scaling-stroke" />
         </svg>
         <div className="mt-1 flex justify-between text-[8px] text-fg-dim">
           <span>{s("progress.weeks")}</span>

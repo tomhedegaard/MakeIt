@@ -27,7 +27,7 @@ export default function SessionScreen({ width, scroll = false }: { width?: numbe
           <Label>{se("exercise.position", { current: 1, total: 5 })}</Label>
           <Label className="text-fg">{se("topBar.setsCount", { completed: 7, total: 16 })}</Label>
         </div>
-        <div className="mt-1.5 h-1 overflow-hidden rounded bg-line-strong">
+        <div className="mt-1.5 h-1 overflow-hidden rounded-control bg-line-strong">
           <i className="block h-full w-[44%] bg-signal" />
         </div>
       </div>
@@ -43,8 +43,8 @@ export default function SessionScreen({ width, scroll = false }: { width?: numbe
               key={target}
               className={
                 i === 0
-                  ? "bg-fg px-2 py-[5px] text-[10px] text-bg"
-                  : "border border-line-strong px-2 py-[5px] text-[10px]"
+                  ? "rounded-control bg-fg px-2 py-[5px] text-[10px] text-bg"
+                  : "rounded-control border border-line-strong px-2 py-[5px] text-[10px]"
               }
             >
               {target}
@@ -85,11 +85,11 @@ export default function SessionScreen({ width, scroll = false }: { width?: numbe
           { label: se("steppers.weight"), value: weight },
           { label: se("steppers.reps"), value: "3" },
         ].map((st) => (
-          <div key={st.label} className="border border-line-strong bg-bg-3 px-2 py-1.5">
+          <div key={st.label} className="rounded-tile border border-line bg-bg-2 px-2 py-1.5">
             <Label>{st.label}</Label>
             <div className="mt-0.5 flex items-center justify-between">
               <StepButton sign="minus" />
-              <b className="font-display text-[26px]">{st.value}</b>
+              <b className="lit font-display text-[26px]">{st.value}</b>
               <StepButton sign="plus" />
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function SessionScreen({ width, scroll = false }: { width?: numbe
       <Pill>{se("cta.logSet")}</Pill>
 
       <div className="flex items-center justify-between gap-2">
-        <div className="flex flex-1 items-center gap-2 border border-dashed border-line-strong px-2.5 py-2 text-[10px]">
+        <div className="flex flex-1 items-center gap-2 rounded-tile border border-dashed border-line-strong px-2.5 py-2 text-[10px]">
           <span className="size-2.5 flex-none rounded-full bg-danger" />
           <span>
             {se("exercise.formCheck", { set: 3 })} · {s("session.sendTo")}
@@ -116,7 +116,7 @@ export default function SessionScreen({ width, scroll = false }: { width?: numbe
             strokeWidth="3"
             strokeDasharray="88"
             strokeDashoffset="30"
-            strokeLinecap="square"
+            strokeLinecap="round"
             transform="rotate(-90 17 17)"
           />
           <text x="17" y="19.5" textAnchor="middle" fontSize="7.5" className="fill-fg">
@@ -135,7 +135,7 @@ export default function SessionScreen({ width, scroll = false }: { width?: numbe
               <Row key={n} k={s(`session.next${n}`)} v={s(`session.next${n}v`)} last={n === 4} className="border-line-strong" />
             ))}
           </div>
-          <div className="border border-dashed border-line-strong px-2.5 py-2">
+          <div className="rounded-tile border border-dashed border-line-strong px-2.5 py-2">
             <Label>{s("session.noteLabel")}</Label>
             <p className="mt-1 text-[10.5px]">{s("session.note")}</p>
           </div>

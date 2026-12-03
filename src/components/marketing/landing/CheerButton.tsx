@@ -28,7 +28,7 @@ export default function CheerButton({
       aria-label={label}
       onClick={() => setOn((v) => !v)}
       className={cn(
-        "group/cheer inline-flex shrink-0 cursor-pointer items-center gap-2 border px-3 py-1.5 text-[13px] transition-colors duration-200 motion-reduce:transition-none",
+        "group/cheer inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-control border px-3 py-1.5 text-[13px] transition-colors duration-200 motion-reduce:transition-none",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg",
         on ? "border-fg bg-fg text-bg" : "border-line-strong bg-bg hover:border-fg",
       )}

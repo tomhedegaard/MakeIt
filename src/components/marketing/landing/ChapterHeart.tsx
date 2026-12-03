@@ -5,7 +5,7 @@ import DeviceStage from "./DeviceStage";
 import { DEVICE_SOON } from "@/lib/marketing/landing/devices";
 
 /**
- * Hjerte: from the watch to the session. A plain `data-theme="nat"`
+ * Hjerte: from the watch to the session. A plain `data-theme="grafit"`
  * block (dark on the light page, like the access band), the four
  * devices and fourteen nights as one interactive island (`HeartLive`),
  * and the app's HRV screen beside the chosen watch's sync card (`DeviceStage`). The
@@ -19,7 +19,7 @@ export default function ChapterHeart() {
   const devices = t.raw("devices") as string[];
 
   return (
-    <section id="hrv" aria-labelledby="hrv-heading" data-theme="nat" data-domain="heart" data-device="0" className="scroll-mt-[68px] bg-bg text-fg">
+    <section id="hrv" aria-labelledby="hrv-heading" data-theme="grafit" data-domain="heart" data-device="0" className="scroll-mt-[68px] bg-bg text-fg">
       <div className="mx-auto grid max-w-[1360px] gap-14 px-4 py-[clamp(72px,9vw,140px)] md:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-24">
         <div>
           <h2 id="hrv-heading" className="font-display max-w-[9em] text-[clamp(48px,7vw,112px)] leading-[0.9]!">

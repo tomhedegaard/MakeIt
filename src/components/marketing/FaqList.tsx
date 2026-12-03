@@ -46,7 +46,7 @@ export default function FaqList({
                 </span>
                 <span
                   aria-hidden
-                  className="size-7 border border-line flex items-center justify-center text-fg-dim group-open:rotate-45 transition-transform shrink-0"
+                  className="size-7 rounded-control border border-line flex items-center justify-center text-fg-dim group-open:rotate-45 transition-transform shrink-0"
                 >
                   +
                 </span>

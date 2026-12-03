@@ -17,7 +17,8 @@ import LandingFooter from "./LandingFooter";
 import AskHq from "./AskHq";
 
 /**
- * Nord landing. The hero opens four doors; each system then gets its own
+ * The landing in Glas og Grafit (DESIGN.md): always light, with Grafit
+ * blocks where the content is night. The hero opens four doors; each system then gets its own
  * chapter in its domain colour (owner decision 2026-10-05), the motor
  * explains the morning, and the crew closes: not alone, then the road
  * from first session to coach. The FAQ answers the last doubts before the
@@ -25,7 +26,7 @@ import AskHq from "./AskHq";
  */
 export default function LandingPage() {
   return (
-    <ThemeScope theme="nord" className="flex-1 flex flex-col">
+    <ThemeScope theme="glas" lys className="flex-1 flex flex-col">
       <LandingNav />
       <main className="relative z-10 flex-1">
         <LandingHero />
