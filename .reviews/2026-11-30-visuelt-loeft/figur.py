@@ -16,9 +16,11 @@ mørkere i kroppen, så dens lys løftes med en gamma, før den bages.
 
 Hendes stang er tyndere end hans i kilden og har en mørk underside, som
 forsvinder i Glas. I hero vises hun i 88 % af hans højde, så stangen så
-ud til at være halvt så tyk som hans. Derfor tegnes hendes stang om med
-hans stangs tværsnit og en tykkelse, der i hero er den samme som hans
-(BAR nedenfor). Kroppen, der står foran stangen (hals, hænder), bliver.
+ud til at være halvt så tyk som hans. Derfor tegnes hendes stang om med en
+tykkelse, der i hero er den samme som hans (BAR nedenfor): hendes egen
+stang strakt på højden, så lyset stadig gør den rund, og med hans stangs
+lys som bund, så undersiden ikke forsvinder. Kroppen, der står foran
+stangen (hals, hænder), bliver.
 
 Kør: python3 figur.py   (fra denne mappe; kræver Pillow og numpy)
 """
@@ -124,10 +126,18 @@ def redraw_bar(src, cy, old, new, x0, x1, behind):
     front_a = np.asarray(Image.fromarray((front * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32) / 255
 
     # Den nye stang med blød kant og runde ender, som hans.
+    # Hendes egen stang strakt fra r_old til r_new (søjlen fra nærmeste rene
+    # søjle, der hvor noget står foran), med hans stangs lys som bund.
+    rows = np.arange(H, dtype=np.float32)
+    sample = np.clip(cy + (rows + 0.5 - cy_new) * (r_old / r_new) - 0.5, 0, H - 1)
+    lo = np.floor(sample).astype(int)
+    hi = np.minimum(lo + 1, H - 1)
+    f = (sample - lo)[:, None, None]
+    own = src[lo][:, pick] * (1 - f) + src[hi][:, pick] * f
     profile = bar_profile()
     v = np.clip((ys - (cy_new - r_new)) / new, 0, 1)
-    color = np.stack([np.interp(v[:, 0], np.linspace(0, 1, len(profile)), profile[:, c]) for c in range(3)], -1)
-    color = np.broadcast_to(color[:, None, :], (H, W, 3))
+    floor = np.stack([np.interp(v[:, 0], np.linspace(0, 1, len(profile)), profile[:, c]) for c in range(3)], -1)
+    color = np.maximum(own, floor[:, None, :])
     end = r_new * 0.35
     ex = np.maximum(np.maximum(x0 + end - xs, xs - (x1 - end)), 0) / end
     dist = np.sqrt(ex**2 + ((ys - cy_new) / r_new) ** 2)
