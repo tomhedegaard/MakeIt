@@ -18,8 +18,8 @@ export default async function MindDisclaimer() {
         title={t("title")}
         subtitle={t("intro")}
       />
-      <Container className="py-12 md:py-16">
-        <div className="max-w-3xl space-y-12">
+      <Container className="py-8 md:py-16">
+        <div className="max-w-3xl space-y-10">
           <section>
             <h2 className="font-display text-section mb-3">
               {t("important_title")}
@@ -31,9 +31,10 @@ export default async function MindDisclaimer() {
             </p>
           </section>
 
-          <section className="border-l hairline-strong pl-5">
-            <p className="eyebrow mb-3">{t("resources_title")}</p>
-            <ul className="space-y-1.5 text-fg text-copy">
+          {/* The crisis lines, one tappable row each. */}
+          <section className="surface-2 card-bleed">
+            <p className="eyebrow px-5 pt-5 pb-3">{t("resources_title")}</p>
+            <ul className="text-fg text-copy [&>li]:border-t [&>li]:hairline [&>li]:px-5 [&>li]:py-3.5 [&_a]:block">
               {youth ? (
                 <li>
                   <a href="tel:116111" className="underline underline-offset-2">
@@ -66,17 +67,19 @@ export default async function MindDisclaimer() {
             <h2 className="font-display text-section mb-4">
               {t("privacy_title")}
             </h2>
-            <ul className="space-y-3 text-fg-dim text-copy">
+            {/* Three rows, the name over its text, so it reads as a list
+                and not as a wall. The words are unchanged. */}
+            <ul className="surface-2 card-bleed text-fg-dim text-copy [&>li]:px-5 [&>li]:py-4 [&>li+li]:border-t [&>li+li]:hairline">
               <li>
-                <span className="text-fg font-medium">{t("privacy_journal_label")}: </span>
+                <span className="block text-fg font-medium mb-1">{t("privacy_journal_label")}</span>
                 {t("privacy_journal")}
               </li>
               <li>
-                <span className="text-fg font-medium">{t("privacy_mind_check_label")}: </span>
+                <span className="block text-fg font-medium mb-1">{t("privacy_mind_check_label")}</span>
                 {t("privacy_mind_check")}
               </li>
               <li>
-                <span className="text-fg font-medium">{t("privacy_ai_label")}: </span>
+                <span className="block text-fg font-medium mb-1">{t("privacy_ai_label")}</span>
                 {t("privacy_ai")}
               </li>
             </ul>
