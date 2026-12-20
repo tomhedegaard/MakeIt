@@ -28,6 +28,7 @@ const GRAPHICS: Record<string, string> = {
   "components/anatomy/AnatomyFigure.tsx": "the muscle figure",
   "components/anatomy/AnatomySprite.tsx": "the muscle figure, defined once for a list",
   "components/anatomy/AnatomyThumb.tsx": "the muscle figure in a list",
+  "components/coaching/BlockArc.tsx": "progress arc (data): the block's weeks",
   "components/hrv/HrvGauge.tsx": "chart",
   "components/hrv/TrendChart.tsx": "chart",
   "components/mind/MentalGraph.tsx": "chart",

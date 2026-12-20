@@ -1,3 +1,4 @@
+import BlockArc from "@/components/coaching/BlockArc";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocaleTag } from "@/i18n/config";
@@ -111,26 +112,19 @@ export default async function TrainPage() {
         // The page's one glass card (DESIGN.md). In Nord, which MakeIt Ung
         // still sees here, .glass is the same flat card as .surface-2.
         <section className="glass card-bleed p-5 lg:p-6">
-          <div className="flex items-end justify-between mb-3">
-            <div>
-              <div className="eyebrow mb-1">{t("active.eyebrow")}</div>
-              <div className="font-display text-section">{active.name}</div>
-            </div>
-            <div className="text-right">
-              <div className="numeric text-title lit">
-                {String(active.currentWeek).padStart(2, "0")}{" "}
-                <span className="text-fg-dim text-copy">/ {active.weeks}</span>
+          <div className="eyebrow mb-1">{t("active.eyebrow")}</div>
+          <div className="font-display text-section">{active.name}</div>
+          {/* The block as an arc, one segment per week (BlockArc); the week
+              stands inside it as the page's one hero number. */}
+          <div className="relative mx-auto mt-4 w-60">
+            <BlockArc weeks={active.weeks} current={active.currentWeek} className="block w-full" />
+            <div className="absolute inset-x-0 bottom-0 text-center">
+              <div className="numeric text-hero lit">
+                {String(active.currentWeek).padStart(2, "0")}
+                <span className="ml-1.5 text-fg-dim text-card">/ {active.weeks}</span>
               </div>
               <div className="eyebrow">{t("active.weeks")}</div>
             </div>
-          </div>
-          <div className="h-1.5 rounded-control bg-bg-3 overflow-hidden">
-            <div
-              className="h-full rounded-control bg-fg"
-              style={{
-                width: `${Math.min(100, (active.currentWeek / active.weeks) * 100)}%`,
-              }}
-            />
           </div>
           <div className="mt-4 grid grid-cols-3 divide-x border hairline rounded-tile overflow-hidden">
             <MiniWithTrend
