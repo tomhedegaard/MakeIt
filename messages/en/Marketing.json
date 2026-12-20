@@ -267,6 +267,20 @@
         "reference": "Reference",
         "yours": "Your recording",
         "signatureLabel": "Signature, Mikael Munk"
+      },
+      "thread": {
+        "aria": "Example of a thread with Munk in the app",
+        "heading": "Write straight to Munk.",
+        "sub": "You have one thread with your coach in the app. Write, send a picture or record a voice note.",
+        "facts": [
+          "Text, pictures and audio from you",
+          "Video from Munk when it has to be shown",
+          "A badge in the menu when he has answered"
+        ],
+        "me1": "I lose tension at the bottom of the bench. What do I do?",
+        "voice": "Voice note · 0:34",
+        "video": "Video from Munk · 1:12",
+        "m1": "Watch the video. Do three sets with a pause at the bottom on Thursday."
       }
     },
     "crew": {

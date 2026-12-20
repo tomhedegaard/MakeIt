@@ -267,6 +267,20 @@
         "reference": "Reference",
         "yours": "Din optagelse",
         "signatureLabel": "Underskrift, Mikael Munk"
+      },
+      "thread": {
+        "aria": "Eksempel på en tråd med Munk i appen",
+        "heading": "Skriv direkte til Munk.",
+        "sub": "Du har én tråd med din coach i appen. Skriv, send et billede eller indtal en besked.",
+        "facts": [
+          "Tekst, billede og lyd fra dig",
+          "Video fra Munk, når det skal vises",
+          "Et mærke i menuen, når han har svaret"
+        ],
+        "me1": "Jeg mister spændet i bunden af bænk. Hvad gør jeg?",
+        "voice": "Lydbesked · 0:34",
+        "video": "Video fra Munk · 1:12",
+        "m1": "Se videoen. Tag tre sæt med pause i bunden på torsdag."
       }
     },
     "crew": {

@@ -4,6 +4,7 @@ import DemoLoop from "@/components/marketing/DemoLoop";
 import { MUNK_HANDLE, MUNK_PORTRAIT_SRC } from "@/lib/marketing/munk";
 import type { CSSProperties } from "react";
 import InViewOnce from "./InViewOnce";
+import MunkThread from "./MunkThread";
 
 /** Munk's card plays the back squat; the rack's form-check screen plays the bench. */
 const MUNK_DEMO_SRC = "/exercise-demos/back-squat.webm";
@@ -83,6 +84,8 @@ export default function LandingMunk() {
           <FormCheckCard />
           <InViewOnce threshold={0.3} />
         </div>
+
+        <MunkThread />
       </div>
     </section>
   );
