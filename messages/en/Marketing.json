@@ -757,7 +757,14 @@
           "plank": "Plank"
         },
         "hint": "Hover an exercise, or tap it, to see it move.",
-        "hintTouch": "Swipe, and the exercise in the middle starts to move."
+        "hintTouch": "Swipe, and the exercise in the middle starts to move.",
+        "photos": {
+          "doedloeft": "Man in a black T-shirt setting up for a deadlift in a rack",
+          "roning": "One-arm dumbbell row on a bench",
+          "haenger": "Hands in straps around a bar",
+          "groen-strap": "A 36 kg dumbbell held with a green strap",
+          "blaa-strap": "Hand with a blue strap around a dumbbell"
+        }
       },
       "food": {
         "heading": "A week on the plate.",

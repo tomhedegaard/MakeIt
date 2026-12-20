@@ -757,7 +757,14 @@
           "plank": "Planke"
         },
         "hint": "Hold musen over en øvelse, eller tryk, og se den i bevægelse.",
-        "hintTouch": "Swipe, og se øvelsen i midten i bevægelse."
+        "hintTouch": "Swipe, og se øvelsen i midten i bevægelse.",
+        "photos": {
+          "doedloeft": "Mand i sort T-shirt gør klar til dødløft i et rack",
+          "roning": "Etarms roning med håndvægt på en bænk",
+          "haenger": "Hænder med straps om en stang",
+          "groen-strap": "Håndvægt på 36 kg holdt med en grøn strap",
+          "blaa-strap": "Hånd med blå strap om en håndvægt"
+        }
       },
       "food": {
         "heading": "En uge på tallerkenen.",
