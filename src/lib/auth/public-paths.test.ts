@@ -61,6 +61,8 @@ describe("isPublicPath", () => {
     "/signup",
     "/legal",
     "/waitlist/",
+    "/wearit",
+    "/wearit/style.css",
   ])("admits %s", (path) => {
     expect(isPublicPath(path)).toBe(true);
     expect(needsAuth(path)).toBe(false);
