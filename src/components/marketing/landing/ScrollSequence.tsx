@@ -22,6 +22,7 @@ type Props = {
   /** `cover` fills the box (A1); `contain` keeps the whole figure visible (the hero's lifter). */
   fit?: "cover" | "contain";
   className?: string;
+  style?: React.CSSProperties;
 };
 
 /**
@@ -34,7 +35,7 @@ type Props = {
  * one per animation frame at most, and nothing while the block is off
  * screen (an IntersectionObserver arms and disarms the scroll listener).
  */
-export default function ScrollSequence({ base, frameCount, poster, range, pinned, fit = "cover", className }: Props) {
+export default function ScrollSequence({ base, frameCount, poster, range, pinned, fit = "cover", className, style }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -42,6 +43,9 @@ export default function ScrollSequence({ base, frameCount, poster, range, pinned
     const root = wrap.current;
     const cv = canvas.current;
     if (!root || !cv || typeof IntersectionObserver === "undefined") return;
+    // Hidden at this width (the side lifters below 1024 px): keep the poster, load no frames.
+    // ponytail: checked once on mount, a window widened later keeps the poster until reload.
+    if (!root.offsetParent) return;
     if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = cv.getContext("2d");
@@ -141,7 +145,7 @@ export default function ScrollSequence({ base, frameCount, poster, range, pinned
   }, [base, frameCount, range, pinned, fit]);
 
   return (
-    <div ref={wrap} data-scroll-sequence className={cn("group/seq relative", className)}>
+    <div ref={wrap} data-scroll-sequence style={style} className={cn("group/seq relative", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- poster is sized by the caller and swapped for canvas frames */}
       <img
         src={poster.src}
