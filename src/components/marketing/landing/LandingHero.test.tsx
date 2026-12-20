@@ -23,12 +23,10 @@ describe("LandingHero", () => {
     expect((html.match(/<h1/g) ?? []).length).toBe(1);
   });
 
-  it("stands the two figures on the page as stills, one image for assistive tech, pinned only by CSS", () => {
-    expect(html).toMatch(/<section[^>]*data-hero[^>]*data-pin/);
-    expect(html).toMatch(/<div role="img" aria-label="To løftere i 3D under hver sin stang, en kvinde og en mand"/);
-    expect(html.match(/class="hero-figure /g)).toHaveLength(2);
-    expect(html).toMatch(/class="hero-figure hero-figure-kvinde /);
-    expect(html).toMatch(/data-hero-plane="copy"[\s\S]*data-hero-plane="lifter"[\s\S]*data-hero-plane="doors"/);
+  it("shows the app, not figures: copy then doors, nothing pinned", () => {
+    expect(html).not.toContain("hero-figure");
+    expect(html).not.toContain("data-pin");
+    expect(html).toMatch(/data-hero-plane="copy"[\s\S]*data-hero-plane="doors"/);
   });
 
   it("opens four doors to the chapters: cards with the domain as tint and dot, Træning neutral", () => {

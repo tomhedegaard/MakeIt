@@ -8,7 +8,6 @@ import HrvScreen from "@/components/marketing/phone/screens/HrvScreen";
 import MindScreen from "@/components/marketing/phone/screens/MindScreen";
 import TiltDoor from "./TiltDoor";
 import Magnetic from "./Magnetic";
-import HeroPointer from "./HeroPointer";
 
 const DOOR_PHONE = 200;
 
@@ -29,21 +28,12 @@ const DOORS: { key: "train" | "food" | "heart" | "mind"; href: string; domain?: 
 ];
 
 /**
- * Hero: under the bar. Three planes (docs/LANDING_BRIEF.md): the copy
- * at the back, the two figures in the middle (DESIGN.md, Figuren: two
- * stills, a woman in front and the app's figure behind her), and the
- * four doors in front, which rise out of the foreground and land over
- * the figures' legs.
- *
- * On wide, tall screens the section is pinned (`[data-pin]`, globals.css
- * `[data-hero]`): the stage (copy and lifter) holds for 78 svh while the
- * copy drifts up, the lifter squats, and the doors, in flow after the
- * stage, scroll in over the lifter's feet at the page's own pace. Three
- * rates, one occlusion, no transform on the doors. Below 1024 px nothing pins:
- * the lifter follows its own trip through the viewport and the doors
- * are a row to swipe. The poster (standing) and the plain layout are
- * the resting state, so there is nothing to wait for without JS and
- * nothing moves with reduced motion.
+ * Hero: under the bar. The app is the picture: the copy, then the four
+ * doors with the real screens rising out of them, in the first view.
+ * No figures here (owner decision 2026-12-20); the figure lives in the
+ * app. Nothing pins. Below 1024 px the doors are a row to swipe. The
+ * plain layout is the resting state, so there is nothing to wait for
+ * without JS and nothing moves with reduced motion beyond the load rise.
  *
  * The doors are cards with the domain as a tint and a dot. The name is
  * ink: a domain colour is never text (DESIGN.md, The Dot Rule).
@@ -53,9 +43,8 @@ export default function LandingHero() {
   const d = useTranslations("Marketing.landing.chapters.doors");
 
   return (
-    <section aria-labelledby="hero-heading" data-hero data-pin className="relative overflow-x-clip">
+    <section aria-labelledby="hero-heading" data-hero className="relative overflow-x-clip">
       <div className="mx-auto max-w-[1360px] px-4 md:px-8">
-        <div data-hero-stage className="relative">
         <div data-hero-plane="copy" className="relative z-10 grid gap-6 pt-10 lg:max-w-[62%] lg:pt-14">
           <h1
             id="hero-heading"
@@ -83,26 +72,6 @@ export default function LandingHero() {
               </a>
             </div>
           </div>
-        </div>
-
-        <div
-          data-hero-plane="lifter"
-          data-hero-rise
-          style={rise(4)}
-          className="pointer-events-none relative -mb-10 mt-4 flex justify-end lg:absolute lg:bottom-10 lg:right-[clamp(16px,5vw,96px)] lg:m-0"
-        >
-          <div
-            role="img"
-            aria-label={t("figuresAlt")}
-            className="relative aspect-[3/4] h-[clamp(320px,96vw,520px)] lg:h-[clamp(520px,88svh,900px)]"
-          >
-            {/* His bar runs to the frame's left edge; it fades out there so it
-                does not run on into hers. */}
-            <div className="hero-figure absolute inset-0 [mask-image:linear-gradient(to_right,transparent_14%,black_27%)]" />
-            <div className="hero-figure hero-figure-kvinde absolute bottom-0 right-[46%] aspect-[3/4] h-[88%] lg:right-[62%]" />
-          </div>
-        </div>
-        <HeroPointer />
         </div>
 
         <ul

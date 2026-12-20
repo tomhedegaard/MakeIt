@@ -2,9 +2,18 @@ import { useTranslations } from "next-intl";
 import PhoneFrame from "../PhoneFrame";
 import { Card, Headline, Kicker, Label, Row } from "./parts";
 
-/** Hypnogram from bedtime to wake-up; y 10 awake, 32 REM, 54 light, 76 deep. */
-const HYPNOGRAM =
-  "M34 10H42V54H58V76H72V54H88V32H98V54H112V76H122V54H142V10H148V54H166V32H180V54H196V10H202V54H222V32H240";
+/**
+ * Hypnogram from bedtime to wake-up as [x1, x2, y] stretches;
+ * y 10 awake, 32 REM, 54 light, 76 deep. Drawn as soft pills joined by
+ * hairlines, so the night reads as a ribbon and not a stepped line.
+ */
+const STRETCHES: [number, number, number][] = [
+  [34, 42, 10], [42, 58, 54], [58, 72, 76], [72, 88, 54], [88, 98, 32],
+  [98, 112, 54], [112, 122, 76], [122, 142, 54], [142, 148, 10], [148, 166, 54],
+  [166, 180, 32], [180, 196, 54], [196, 202, 10], [202, 222, 54], [222, 240, 32],
+];
+/** Deeper sleep is denser colour; awake is the faintest. */
+const DEPTH: Record<number, number> = { 10: 0.28, 32: 0.72, 54: 0.5, 76: 1 };
 const STAGE_Y = [
   ["awake", 10],
   ["rem", 32],
@@ -40,7 +49,12 @@ export default function SleepScreen({ width, scroll = false }: { width?: number;
               </text>
             </g>
           ))}
-          <path d={HYPNOGRAM} fill="none" strokeWidth="2" strokeLinejoin="round" className="stroke-(--chart-ink)" />
+          {STRETCHES.slice(1).map(([x, , y], i) => (
+            <line key={`j${x}`} x1={x} y1={STRETCHES[i][2]} x2={x} y2={y} strokeWidth="0.75" className="stroke-domain-line" />
+          ))}
+          {STRETCHES.map(([x1, x2, y]) => (
+            <rect key={x1} x={x1} y={y - 4.5} width={x2 - x1} height="9" rx="4.5" fillOpacity={DEPTH[y]} className="fill-domain" />
+          ))}
           <text x="34" y="91" fontSize="6.5" className="fill-fg-dim">
             {s("sleep.start")}
           </text>
@@ -64,9 +78,10 @@ export default function SleepScreen({ width, scroll = false }: { width?: number;
           {NIGHTS.map((top, i) => (
             <rect
               key={i}
-              x={4 + i * 34}
+              x={9 + i * 34}
               y={top}
-              width="22"
+              width="12"
+              rx="6"
               height={58 - top}
               className={i === NIGHTS.length - 1 ? "fill-domain" : "fill-domain-line"}
             />

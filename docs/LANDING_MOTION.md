@@ -28,7 +28,6 @@ next one without pulling in an animation library. Companion to
 | Nat til morgen | `MotorStory` (`data-dawn`) | The decision line's view timeline animates the registered number `--dawn`, every token in the section is `color-mix`ed from it |
 | Scroll-scrubbed image sequence | `ScrollSequence` | Poster `<img>` at rest, canvas draws the frame that matches scroll progress once frames load |
 | Hero load sequence | `LandingHero` (`data-hero-rise`) | CSS keyframes with a `--rise` delay per element; the H1 is unmasked as one line because its test requires a single text node. Each door is two planes: the field rises first, the phone (`data-hero-rise="phone"`) rises further and lands after it |
-| Hero pin, three planes | `LandingHero` (`[data-hero][data-pin]`, `data-hero-plane`) | On wide, tall screens with motion the section grows by 78 svh and the stage (copy and lifter) sticks under the nav. The block's view timeline drifts the copy up and fades it (`hero-copy`), the lifter squats one rep over the pin, and the doors, in flow after the stage, scroll in over its feet at the page's pace. `HeroPointer` writes `--px`/`--py` for a fine pointer; CSS leans the lifter toward it and the copy away via `translate`, so the scroll keyframes on `transform` still run |
 | Pinned horizontal gallery | `ChapterTrain` + `GalleryRig` | The island sets `data-gallery="on"` and `--gallery-len`; a named view timeline on the block slides the track while its stage is sticky. Swipe row below 1024 px |
 | Stacked cards | `CrewPlates` via `TierLadder`'s `after` slot | Sticky cards with a 16 px step; the card behind scales to 0.96 on its sibling's view timeline (`timeline-scope`) |
 | Magnetic buttons | `Magnetic` around the hero, tier and waitlist CTAs | `pointermove` writes `--mx` and `--my`, CSS moves the span only for a fine pointer with motion allowed |
@@ -114,8 +113,12 @@ and let the sticky rig carry the story there.
 The landing is Glas with `data-lys` (always light, DESIGN.md, Landing). The
 helpers in `globals.css` are scoped to `[data-theme="glas"]`, and the dark
 blocks are local `data-theme="grafit"` blocks. Nothing in the motion changed
-with the move, with one exception: the hero's lifter is now the figure as
-one still (`.hero-figure`), and the scrubbed back-squat sequence
+with the move, with one exception: the scrubbed back-squat sequence
 (`ScrollSequence`, `HERO_SEQUENCE`) stands under the exercise wall in
 Træning, unpinned, following its own trip through the viewport.
+
+Since 20.12.2026 the hero has no figures and no pin: the copy, then the
+four doors in the first view. `HeroPointer` and the `hero-copy` view
+timeline are gone. The breath in Sind is `.breath-orb` inside three
+`.breath-ring` ripples (CSS only, still with reduced motion).
 

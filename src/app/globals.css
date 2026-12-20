@@ -960,10 +960,6 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   pointer-events: none;
 }
 
-/* Figuren som motiv i landingens hero: i flowet, ikke bag indholdet. */
-.hero-figure { background: var(--fig-img) center bottom / contain no-repeat; }
-/* Den kvindelige figur står foran den første i hero (DESIGN.md, Figuren). */
-.hero-figure-kvinde { background-image: var(--fig-kvinde-img); }
 
 /* Figuren som nærbillede (HRV): et udsnit, tonet ud i top og bund. */
 .figure-crop {
@@ -1869,54 +1865,38 @@ nav.tabbar.tabbar-float {
   100% { opacity: 0; transform: var(--sync-to); }
 }
 
-/* Hero, under the bar (LandingHero, docs/LANDING_BRIEF.md). Three planes:
- * copy at the back, the lifter in the middle (ScrollSequence scrubs one
- * back-squat rep over the pin), the doors in front. On wide, tall
- * screens with motion and view timelines the section grows by 78 svh,
- * the stage (copy and lifter) sticks under the nav, the block's own view
- * timeline drifts the copy up, and the doors, in flow after the stage,
- * scroll in over the lifter's feet. Everywhere else the plain layout stands. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-    [data-theme="glas"] [data-hero] {
-      height: calc(100svh + 78svh);
-      view-timeline-name: --hero;
-    }
-    [data-theme="glas"] [data-hero] [data-hero-stage] {
-      position: sticky;
-      top: 68px; /* the sticky nav */
-      height: calc(100svh - 68px);
-    }
-    [data-theme="glas"] [data-hero-plane="copy"] {
-      animation: hero-copy linear both;
-      animation-timeline: --hero;
-      animation-range: contain 0% contain 100%;
-    }
-    /* The doors sit after the stage in the same block: a beat of only
-     * the lifter, then they scroll in over its feet at the page's pace. */
-    [data-theme="glas"] [data-hero-plane="doors"] {
-      margin-top: 14svh;
-    }
+/* Sind (ChapterMind). The field is a soft light behind the screens, not
+ * a slab, and the breath is a glass orb inside thin rings that widen
+ * like ripples. Tokens only; the rings rest still with reduced motion. */
+[data-theme="glas"] .mind-field {
+  background:
+    radial-gradient(62% 78% at 78% 46%, color-mix(in oklab, var(--mind) 26%, transparent), transparent 72%),
+    radial-gradient(40% 50% at 8% 0%, color-mix(in oklab, var(--mind) 10%, transparent), transparent 70%),
+    color-mix(in oklab, var(--mind) 6%, transparent);
+}
+[data-theme="glas"] .breath-orb {
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--mind) 35%, white) 0%, transparent 46%),
+    radial-gradient(circle at 50% 55%, var(--mind) 0%, color-mix(in oklab, var(--mind) 78%, black) 100%);
+  box-shadow:
+    0 18px 44px -12px color-mix(in oklab, var(--mind) 60%, transparent),
+    inset 0 -10px 22px color-mix(in oklab, var(--mind) 55%, black),
+    inset 0 2px 3px color-mix(in oklab, white 55%, transparent);
+}
+[data-theme="glas"] .breath-ring {
+  border: 1px solid var(--mind-line);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="glas"] .breath-ring {
+    animation: breath-ripple 6s ease-out infinite;
+    animation-delay: calc(var(--ring, 0) * -2s);
   }
 }
-@keyframes hero-copy {
-  from { transform: none; opacity: 1; }
-  40%  { opacity: 1; }
-  to   { transform: translateY(-9vh); opacity: 0.22; }
-}
-/* The hero's one embodiment: HeroPointer writes --px/--py on the section
- * for a fine pointer; the lifter leans a few pixels toward the mouse and
- * the copy the other way. `translate`, so the scroll keyframes above
- * (on transform) still run underneath. */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-theme="glas"] [data-hero-plane="lifter"] {
-    translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
-    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  [data-theme="glas"] [data-hero-plane="copy"] {
-    translate: calc(var(--px, 0) * -4px) calc(var(--py, 0) * -2px);
-    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
+@keyframes breath-ripple {
+  from { transform: scale(0.62); opacity: 0; }
+  25%  { opacity: 1; }
+  to   { transform: scale(1.12); opacity: 0; }
 }
 
 /* The night as an instrument (NightStage, the page's peak). The block's
