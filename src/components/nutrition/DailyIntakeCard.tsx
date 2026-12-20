@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocaleTag } from "@/i18n/config";
 import { formatNumber } from "@/lib/utils";
 import Progress from "@/components/ui/Progress";
+import ProgressArc from "@/components/ui/ProgressArc";
 import type { DailyIntake } from "@/lib/data/nutrition-intake";
 
 type T = Awaited<ReturnType<typeof getTranslations<"Nutrition.intake">>>;
@@ -38,12 +39,23 @@ export default async function DailyIntakeCard({
     <article className="p-5 lg:p-6">
       <div className="eyebrow mb-4">{t("eyebrow")}</div>
 
-      <div className={hideNumbers ? "grid gap-5" : "grid grid-cols-2 gap-5"}>
-        {hideNumbers ? null : (
-          <Metric t={t} fmt={fmt} label={t("kcal")} unit="kcal" consumed={consumedKcal} target={targetKcal} />
-        )}
-        <Metric t={t} fmt={fmt} label={t("protein")} unit="g" consumed={consumedProtein} target={targetProtein} />
-      </div>
+      {/* The day's one hero number, framed by its arc. Without a target the
+          arc is an empty track, as the bar was. */}
+      {hideNumbers ? null : (
+        <ProgressArc
+          className="mb-6"
+          value={targetKcal ? Math.min(consumedKcal, targetKcal) : 0}
+          max={targetKcal ?? 0}
+          label={t("kcal")}
+          valueText={targetKcal ? t("progress", { consumed: fmt(consumedKcal), target: fmt(targetKcal), unit: "kcal" }) : undefined}
+        >
+          <div className="numeric text-hero lit">{fmt(consumedKcal)}</div>
+          <div className="text-micro text-fg-dim">
+            {targetKcal ? `/ ${fmt(targetKcal)} ` : null}kcal
+          </div>
+        </ProgressArc>
+      )}
+      <Metric t={t} fmt={fmt} label={t("protein")} unit="g" consumed={consumedProtein} target={targetProtein} />
 
       {offPlanKcal > 0 && !hideNumbers ? (
         <p className="text-meta text-fg-dim mt-4">
