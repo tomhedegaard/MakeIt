@@ -1869,56 +1869,6 @@ nav.tabbar.tabbar-float {
   100% { opacity: 0; transform: var(--sync-to); }
 }
 
-/* Hero, under the bar (LandingHero, docs/LANDING_BRIEF.md). Three planes:
- * copy at the back, the lifter in the middle (ScrollSequence scrubs one
- * back-squat rep over the pin), the doors in front. On wide, tall
- * screens with motion and view timelines the section grows by 78 svh,
- * the stage (copy and lifter) sticks under the nav, the block's own view
- * timeline drifts the copy up, and the doors, in flow after the stage,
- * scroll in over the lifter's feet. Everywhere else the plain layout stands. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-    [data-theme="glas"] [data-hero] {
-      height: calc(100svh + 78svh);
-      view-timeline-name: --hero;
-    }
-    [data-theme="glas"] [data-hero] [data-hero-stage] {
-      position: sticky;
-      top: 68px; /* the sticky nav */
-      height: calc(100svh - 68px);
-    }
-    [data-theme="glas"] [data-hero-plane="copy"] {
-      animation: hero-copy linear both;
-      animation-timeline: --hero;
-      animation-range: contain 0% contain 100%;
-    }
-    /* The doors sit after the stage in the same block: a beat of only
-     * the lifter, then they scroll in over its feet at the page's pace. */
-    [data-theme="glas"] [data-hero-plane="doors"] {
-      margin-top: 14svh;
-    }
-  }
-}
-@keyframes hero-copy {
-  from { transform: none; opacity: 1; }
-  40%  { opacity: 1; }
-  to   { transform: translateY(-9vh); opacity: 0.22; }
-}
-/* The hero's one embodiment: HeroPointer writes --px/--py on the section
- * for a fine pointer; the lifter leans a few pixels toward the mouse and
- * the copy the other way. `translate`, so the scroll keyframes above
- * (on transform) still run underneath. */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-theme="glas"] [data-hero-plane="lifter"] {
-    translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
-    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  [data-theme="glas"] [data-hero-plane="copy"] {
-    translate: calc(var(--px, 0) * -4px) calc(var(--py, 0) * -2px);
-    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-}
-
 /* The night as an instrument (NightStage, the page's peak). The block's
  * own view timeline (--night) drives everything: a registered integer
  * is the minutes since 23:40 and two CSS counters print it as a clock;
