@@ -275,10 +275,6 @@ export default async function TodayPage() {
 
   return (
     <Container className="relative isolate py-6 lg:py-12 space-y-8">
-      {/* Figuren (DESIGN.md): bag titlen og videre ned bag sessionskortet.
-          Pynt; teksten står fri af dens lyse dele eller på glas. Desktop er
-          ikke tegnet endnu, så dér vises den ikke. */}
-      <div aria-hidden className="figure left-1/2 -top-24 w-125 -translate-x-1/2 lg:hidden" />
       <FirstTimeTour />
 
       {/* 1. header: the date and "I dag." The week, the program and the
@@ -312,8 +308,7 @@ export default async function TodayPage() {
         order. The rail spans the flexible middle row, so it starts right
         under the morning signal instead of waiting for the session card.
       */}
-      {/* På telefon står figuren fri mellem titlen og sessionskortet. */}
-      <div className="max-lg:mt-40 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr_auto_auto] lg:gap-x-10 items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr_auto_auto] lg:gap-x-10 items-start">
       {/* 2. todaySession */}
       <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
       {today ? (

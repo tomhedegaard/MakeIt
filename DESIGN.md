@@ -337,7 +337,7 @@ Linjen er blæk (1,75 px, runde samlinger). Båndet er en flad domænetint med 4
 - **Kun i de store øjeblikke:** onboarding, I dag, HRV og start på pas. Ikke i landingens hero (20.12.2026). Aldrig som fast baggrund på hver skærm.
 - **En kvindelig figur i landingens hero** (02.12.2026, Toms ønske). Hun er lavet på samme måde som den første: ét mørkt billede på sort (`img/figur-kvinde-grafit.png`), bagt af samme script til `figur-kvinde-glas.webp` og `figur-kvinde-grafit.webp`, med tokenet `--fig-kvinde-img`. Kilden er mørkere i kroppen, så scriptet løfter dens lys (gamma 0,75). Hendes stang tegnes om af scriptet med hans stangs tværsnit og en tykkelse, så de to stænger er lige tykke i hero, hvor hun står i 88 % af hans højde (05.12.2026, Toms ønske). Hun bruges kun i hero; appen har stadig den første figur alene. **Udgået 20.12.2026:** hero har ingen figurer længere, så hun bruges ikke noget sted. Filerne og tokenet ligger der stadig.
 - Figuren er pynt (`alt=""`). Fri tekst står aldrig oven på dens lyse dele; den ligger bag glas eller fri af teksten.
-- På I dag står figuren bag titlen og fortsætter ned bag sessionskortet. På HRV er den et nærbillede, og måleren ligger over brystet.
+- **Figuren er taget ud af I dag og HRV (20.12.2026, Toms beslutning):** stillingen med stang og løftede skuldre ligner ikke en rigtig squat. På I dag står sessionskortet lige under titlen, og på HRV står måleren alene. Figuren vises nu kun på prøvesiden `/glas`.
 - **Øvelsesklippene (577 MoveKit) er uændrede.** De flyttes først, når prøven på tre klip er lavet. Muskelfiguren i Krop-farven fortsætter som datagrafik indtil da.
 
 ### Delte primitiver

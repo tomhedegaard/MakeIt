@@ -30,7 +30,7 @@ export type HrvBandCopy = {
 };
 
 /**
- * Daily Heart hero (DESIGN.md, Måleren): the gauge over the figure's chest,
+ * Daily Heart hero (DESIGN.md, Måleren): the gauge on its own (no figure),
  * this morning's HRV in a glass disc, and under it the reading in words:
  * Ro/Midt/Lav, the personal band and the average. The words carry the
  * content; the gauge is decoration for screen readers.
@@ -82,12 +82,6 @@ export default function HrvBandHero({
 
   return (
     <section data-hrv-band={view.state} data-domain="heart" className="relative isolate text-center">
-      {/* Figuren som nærbillede: måleren ligger over brystet. Pynt, tonet
-          ud i top og bund. Desktop er ikke tegnet, så dér vises den ikke. */}
-      <div aria-hidden className="figure-crop absolute -inset-x-5 -top-2 -z-10 h-69 lg:hidden">
-        <div className="figure -top-108 left-1/2 w-190 -translate-x-[47%]" />
-      </div>
-
       <div className="relative mx-auto size-66" role="img" aria-label={rangeAria}>
         <HrvGauge model={gauge} className="absolute inset-0 size-full overflow-visible" />
         <div className="glass absolute inset-12.5 grid place-content-center rounded-full">
