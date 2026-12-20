@@ -11,7 +11,7 @@ import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { getFeedPosts, type FeedPost } from "@/lib/data/community";
 import { communityChallengeProgress } from "@/lib/community/challenge-progress";
 import Avatar from "@/components/ui/Avatar";
-import Progress from "@/components/ui/Progress";
+import ProgressArc from "@/components/ui/ProgressArc";
 import { cn, formatNumber } from "@/lib/utils";
 import { glasViewport } from "@/lib/design/glas-viewport";
 
@@ -162,18 +162,17 @@ export default async function CrewPage() {
             {t("challengeDescription", { month })}
           </p>
         </div>
-        <div className="px-5 pb-3">
-          <div className="flex items-baseline justify-between mb-2">
-            <span className="numeric text-section">{challengeLabel}</span>
-            <span className="text-micro text-fg-dim">
+        <div className="px-5 pb-5">
+          {/* The month's one hero number, framed by its arc (ProgressArc). */}
+          <ProgressArc value={challenge.barPercent} label={t("challengeTitle")} valueText={challengeLabel}>
+            <div className="numeric text-hero lit">
+              {formatNumber(challenge.currentK, tag)}
+              <span className="ml-1.5 text-fg-dim text-card">/ 100K</span>
+            </div>
+            <div className="mt-1.5 text-micro text-fg-dim">
               {t("challengeProgress", { pct: challenge.youPercent })}
-            </span>
-          </div>
-          <Progress
-            value={challenge.barPercent}
-            label={t("challengeTitle")}
-            valueText={challengeLabel}
-          />
+            </div>
+          </ProgressArc>
         </div>
         {/* Facts, not controls: nothing to press until enrolment is real. */}
         <dl className="border-t hairline grid grid-cols-2">

@@ -33,6 +33,7 @@ const GRAPHICS: Record<string, string> = {
   "components/hrv/TrendChart.tsx": "chart",
   "components/mind/MentalGraph.tsx": "chart",
   "components/ui/ChartEmptyFrame.tsx": "chart",
+  "components/ui/ProgressArc.tsx": "progress arc (data)",
   "components/ui/Sparkline.tsx": "chart",
   "components/ui/RestTimer.tsx": "progress ring (data)",
   "components/marketing/landing/LandingMunk.tsx": "Munk's signature",
