@@ -960,10 +960,6 @@ textarea.input { min-height: 4.5rem; resize: vertical; }
   pointer-events: none;
 }
 
-/* Figuren som motiv i landingens hero: i flowet, ikke bag indholdet. */
-.hero-figure { background: var(--fig-img) center bottom / contain no-repeat; }
-/* Den kvindelige figur står foran den første i hero (DESIGN.md, Figuren). */
-.hero-figure-kvinde { background-image: var(--fig-kvinde-img); }
 
 /* Figuren som nærbillede (HRV): et udsnit, tonet ud i top og bund. */
 .figure-crop {
