@@ -4,7 +4,7 @@ import DemoLoop from "@/components/marketing/DemoLoop";
 import ExerciseTile from "./ExerciseTile";
 import GalleryRig from "./GalleryRig";
 import ScrollSequence from "./ScrollSequence";
-import { HERO_SEQUENCE } from "@/lib/marketing/landing/hero";
+import { HERO_SEQUENCE, SIDE_LIFTERS } from "@/lib/marketing/landing/hero";
 
 /**
  * The wall: one moving demo, then stills from the real library. The lead
@@ -104,21 +104,34 @@ export default function ChapterTrain() {
           ))}
         </ul>
 
-        <div className="mt-12 grid items-end gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
-          <ul className="grid gap-x-8 gap-y-5 md:grid-cols-3 lg:grid-cols-1 lg:gap-y-7">
-            {facts.map((fact) => (
-              <li key={fact} className="border-t border-line-strong pt-4 text-[clamp(16px,1.3vw,19px)]">
-                {fact}
-              </li>
-            ))}
-          </ul>
+        <ul className="mt-12 grid gap-x-8 gap-y-5 md:grid-cols-3 lg:mt-16">
+          {facts.map((fact) => (
+            <li key={fact} className="border-t border-line-strong pt-4 text-[clamp(16px,1.3vw,19px)]">
+              {fact}
+            </li>
+          ))}
+        </ul>
+        {/* One lifter on a phone, three side by side from 1024 px. They
+            share the row, so one scroll moves all three. */}
+        <div className="mt-10 flex items-end justify-center gap-[clamp(32px,6vw,96px)] [--lifter:clamp(260px,70vw,460px)] lg:[--lifter:clamp(340px,30vw,460px)]">
           <ScrollSequence
             fit="contain"
             base={HERO_SEQUENCE.base}
             frameCount={HERO_SEQUENCE.frameCount}
             poster={{ ...HERO_SEQUENCE.poster, alt: h("lifterAlt") }}
-            className="mx-auto aspect-[406/720] h-[clamp(260px,70vw,460px)] w-auto lg:mr-[clamp(0px,6vw,96px)]"
+            className="aspect-[406/720] h-(--lifter) w-auto"
           />
+          {SIDE_LIFTERS.map((seq) => (
+            <ScrollSequence
+              key={seq.key}
+              fit="contain"
+              base={seq.base}
+              frameCount={seq.frameCount}
+              poster={{ ...seq.poster, alt: t(`lifters.${seq.key}`) }}
+              className="hidden w-auto lg:block"
+              style={{ height: `calc(var(--lifter) * ${seq.k})`, aspectRatio: `${seq.poster.width} / ${seq.poster.height}` }}
+            />
+          ))}
         </div>
       </div>
     </section>

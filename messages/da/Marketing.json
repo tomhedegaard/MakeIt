@@ -763,6 +763,10 @@
           "haenger": "Hænder med straps om en stang",
           "groen-strap": "Håndvægt på 36 kg holdt med en grøn strap",
           "blaa-strap": "Hånd med blå strap om en håndvægt"
+        },
+        "lifters": {
+          "pushPress": "Figur der presser to kettlebells over hovedet",
+          "rdl": "Figur i rumænsk dødløft med vægtstang"
         }
       },
       "food": {

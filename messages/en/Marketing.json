@@ -763,6 +763,10 @@
           "haenger": "Hands in straps around a bar",
           "groen-strap": "A 36 kg dumbbell held with a green strap",
           "blaa-strap": "Hand with a blue strap around a dumbbell"
+        },
+        "lifters": {
+          "pushPress": "Figure pressing two kettlebells overhead",
+          "rdl": "Figure in a Romanian deadlift with a barbell"
         }
       },
       "food": {
