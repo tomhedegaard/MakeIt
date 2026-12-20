@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import DemoLoop from "@/components/marketing/DemoLoop";
 import ExerciseTile from "./ExerciseTile";
@@ -12,6 +13,8 @@ import { HERO_SEQUENCE } from "@/lib/marketing/landing/hero";
  * the one already playing (its dot is lit, like a tile under the mouse).
  */
 const LEAD = "deadlift";
+/** Real lifts from the MakeIt shoots (Drev, "DET HER ER MAKEIT"), 4:5. */
+const PHOTOS = ["doedloeft", "roning", "haenger", "groen-strap", "blaa-strap"] as const;
 const WALL = ["back-squat", "bench", "pull-up", "hip-thrust", "ohp", "row", "rdl", "front-squat"] as const;
 
 /**
@@ -83,6 +86,23 @@ export default function ChapterTrain() {
           </div>
           <GalleryRig />
         </div>
+
+        {/* The real thing next to the drawn demos: a row to swipe on a
+            phone, five across on wide screens. No motion. */}
+        <ul className="-mx-4 mt-12 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:mt-16 lg:grid lg:grid-cols-5 lg:gap-3 lg:overflow-visible lg:px-0">
+          {PHOTOS.map((slug) => (
+            <li key={slug} className="w-[64vw] max-w-[300px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+              <Image
+                src={`/landing/fotos/${slug}.jpg`}
+                alt={t(`photos.${slug}`)}
+                width={1120}
+                height={1400}
+                sizes="(min-width: 1024px) 20vw, 64vw"
+                className="aspect-[4/5] w-full rounded-tile object-cover"
+              />
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-12 grid items-end gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
           <ul className="grid gap-x-8 gap-y-5 md:grid-cols-3 lg:grid-cols-1 lg:gap-y-7">
