@@ -1,0 +1,82 @@
+/* Wear It: samme system som Drink It (Anton + JetBrains Mono + Inter, radius 0, farvede paneler). */
+:root{--bg:#F4F5F2;--ink:#0B0B0B;--muted:#3A3D38;--accent:#C8F03C;--mono:'JetBrains Mono',monospace;--display:Anton,Impact,sans-serif}
+.collab{--bg:#0B0B0B;--ink:#F1EDE4;--muted:#A9A69D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,p,dl,dd,dt{margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-left:32px;padding-right:32px}
+.mono{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.08em}
+.display{font-family:var(--display);font-weight:400;line-height:.9}
+.btn{display:inline-flex;align-items:center;min-height:58px;padding:0 32px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.06em;border:0;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+.btn:hover{opacity:.85}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:inline-flex;flex-direction:column;gap:7px}
+.brand svg{height:26px;width:auto;display:block}
+.brand span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.72em;line-height:1;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.06em}
+nav .btn{min-height:46px;padding:0 22px;font-size:14px}
+
+.hero{padding-top:32px;padding-bottom:72px}
+.hero h1{margin-top:30px;font-size:clamp(60px,14.5vw,215px);line-height:.92}
+.hero-row{margin-top:28px;display:flex;flex-wrap:wrap-reverse;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero-text{flex:1 1 380px;max-width:520px;display:flex;flex-direction:column;gap:22px;padding-bottom:24px}
+.hero-text p{font-size:20px;line-height:1.5}
+.hero-text small{font-family:var(--mono);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.rail{flex:1 1 520px;min-width:0;max-width:780px;width:100%;height:auto;margin-left:auto;mix-blend-mode:multiply}
+.collab .rail{mix-blend-mode:lighten}
+
+.ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:18px 0}
+.ticker div{display:inline-block;font-family:var(--display);font-size:30px;letter-spacing:.06em;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.panel{background:var(--p);color:var(--pi,#0B0B0B);display:flex;flex-wrap:wrap}
+.panel:nth-of-type(even){flex-direction:row-reverse}
+.panel .art{flex:1 1 420px;min-height:560px;position:relative;overflow:hidden;}
+.panel .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.panel:hover .art img{transform:scale(1.04)}
+.panel .info{flex:1 1 440px;min-width:0;padding:clamp(48px,7vw,104px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.panel h2{font-size:clamp(72px,11vw,168px);line-height:.88}
+.panel p{max-width:520px;font-size:19px;line-height:1.5}
+.panel dl{max-width:520px;font-family:var(--mono);font-size:15px;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.panel dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.panel dd{font-weight:700;text-align:right}
+.panel .btn{align-self:flex-start;min-height:56px;background:var(--pi,#0B0B0B);color:var(--p)}
+
+.why{background:#0B0B0B;color:#F4F5F2}
+.collab .why{background:var(--accent);color:#0B0B0B}
+.why .wrap{padding-top:120px;padding-bottom:120px;display:flex;flex-direction:column;gap:32px}
+.why .mono{color:var(--accent)}
+.collab .why .mono{color:inherit}
+.why h2{font-size:clamp(56px,11vw,170px)}
+.why p{max-width:620px;font-size:20px;line-height:1.55;opacity:.8}
+
+.pick{padding-top:104px;padding-bottom:104px;display:flex;flex-direction:column;gap:36px}
+.pick h2{font-size:clamp(48px,7vw,104px)}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 280px;min-height:260px;padding:28px;background:#0B0B0B;color:#F4F5F2;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-bottom:10px solid var(--c);transition:transform .25s}
+.collab .card{background:#1A1A18}
+.card:hover{transform:translateY(-6px)}
+.card .mono{font-size:13px;font-weight:400;color:var(--c)}
+.card strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.9;margin-bottom:10px}
+.card span span{font-size:16px;line-height:1.45;color:#C9CCC5}
+
+.signup{background:var(--accent);color:#0B0B0B}
+.collab .signup{background:#E4DDCF}
+.signup .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:48px}
+.signup .wrap>div{flex:1 1 420px;display:flex;flex-direction:column;gap:16px}
+.signup h2{font-size:clamp(64px,11vw,170px);line-height:.88}
+.signup p{max-width:480px;font-size:19px;line-height:1.5}
+.signup form{flex:1 1 380px;display:flex;flex-direction:column;gap:10px}
+.signup form div{display:flex;flex-wrap:wrap;gap:10px}
+.signup input{flex:1 1 220px;min-width:0;min-height:58px;padding:0 20px;border:2px solid #0B0B0B;border-radius:0;background:#F4F5F2;color:#0B0B0B;font-size:16px}
+.signup input::placeholder{color:#5C605A}
+.signup .btn{background:#0B0B0B;color:#F4F5F2}
+
+footer{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+footer a{text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}.panel .art img,.card{transition:none}}

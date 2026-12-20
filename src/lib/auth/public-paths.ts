@@ -44,6 +44,8 @@ const PUBLIC_PREFIXES = [
   // they have an account. The token itself is the key (spec afsnit 2).
   "/ung/invitation",
   "/.well-known",
+  // Wear It: statisk kampagneside i public/wearit (side, stilark, billeder).
+  "/wearit",
   "/_next",
 ] as const;
 
