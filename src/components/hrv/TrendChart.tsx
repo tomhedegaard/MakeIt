@@ -19,8 +19,8 @@ import {
  * resolved from the /hrv data-domain scope (falls back to currentColor
  * outside it). See docs/DOMAIN_COLOR_SYSTEM.md.
  *
- * Z-order, back to front: grid → baseline band → mean area → 7-day mean
- * line → daily points. Axis labels are HTML. Sick days render as hollow
+ * Z-order, back to front: grid → baseline band → mean area (fading) →
+ * 7-day mean line → daily points → ring on the latest night. No frame. Axis labels are HTML. Sick days render as hollow
  * (outline-only) ticks.
  *
  * Empty series: a quiet charcoal frame — no invented data, no copy wall.
@@ -64,6 +64,7 @@ export default function TrendChart({
   }
 
   const { plot } = model;
+  const last = model.points.at(-1);
 
   return (
     <div className="text-fg" data-trend-chart="ready">
@@ -100,17 +101,15 @@ export default function TrendChart({
           {t("desc", { count: readings.length })}
         </desc>
 
-        {/* Hairline plot frame + y-grid — monochrome, non-scaling. */}
-        <rect
-          x={plot.left}
-          y={plot.top}
-          width={plot.right - plot.left}
-          height={plot.bottom - plot.top}
-          fill="none"
-          stroke={CHART_CRAFT.frame}
-          strokeWidth={CHART_CRAFT.gridWidth}
-          vectorEffect="non-scaling-stroke"
-        />
+        <defs>
+          <linearGradient id="trendchart-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopOpacity={0.16} style={{ stopColor: "var(--chart-ink, var(--domain, currentColor))" }} />
+            <stop offset="1" stopOpacity={0} style={{ stopColor: "var(--chart-ink, var(--domain, currentColor))" }} />
+          </linearGradient>
+        </defs>
+
+        {/* Y-grid hairlines only: no frame, so the chart sits in the card
+            instead of in a box (same language as the sleep chart). */}
         {model.yTicks.map((tick, i) => (
           <line
             key={`g${i}`}
@@ -150,6 +149,9 @@ export default function TrendChart({
           />
         ) : null}
 
+        {/* The mean's area fades out toward the baseline. */}
+        {model.meanAreaPath ? <path d={model.meanAreaPath} fill="url(#trendchart-fade)" stroke="none" /> : null}
+
         {/* 7-day mean line — primary data ink. */}
         {model.meanLinePath ? (
           <path
@@ -180,6 +182,19 @@ export default function TrendChart({
           />
         ))}
 
+        {/* A soft ring marks the latest night. */}
+        {last ? (
+          <circle
+            cx={last.x}
+            cy={last.y}
+            r={11}
+            fill="none"
+            stroke="var(--domain, currentColor)"
+            strokeOpacity={0.45}
+            strokeWidth={1.5}
+            vectorEffect="non-scaling-stroke"
+          />
+        ) : null}
       </svg>
       <div aria-hidden />
       <div className="relative h-5 text-micro text-fg-dim tabular" aria-hidden>
@@ -213,7 +228,7 @@ export default function TrendChart({
           {t("legendNight")}
         </li>
         <li className="inline-flex items-center gap-2">
-          <span className="inline-block h-2.5 w-4 bg-domain/20" />
+          <span className="inline-block h-2.5 w-4 rounded-full bg-domain/20" />
           {t("legendBand")}
         </li>
       </ul>
