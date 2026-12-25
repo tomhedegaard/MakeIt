@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { isMovedRoute } from "@/lib/design/moved";
+import { isHrvTabActive, normalizeHrvPath } from "./hrv-nav";
 
 /**
  * `HrvSubNav` — compact sub-navigation shared across the four `/hrv` pages.
@@ -25,7 +26,7 @@ const LINKS = [
 ];
 
 export default function HrvSubNav() {
-  const pathname = usePathname();
+  const pathname = normalizeHrvPath(usePathname());
   const t = useTranslations("Hrv.subNav");
   const seg = isMovedRoute(pathname);
 
@@ -35,18 +36,17 @@ export default function HrvSubNav() {
       className={seg ? "seg glass glass-pill max-md:-mx-1.5 md:max-w-md" : "flex flex-wrap items-center gap-x-5 text-meta"}
     >
       {LINKS.map((link) => {
-        const active =
-          link.href === "/hrv"
-            ? pathname === "/hrv"
-            : pathname?.startsWith(link.href);
+        const active = isHrvTabActive(pathname, link.href);
         return (
           <Link
             key={link.href}
             href={link.href}
+            prefetch
             aria-current={active ? "page" : undefined}
+            data-hrv-tab={link.key}
             className={
               seg
-                ? "seg-tab"
+                ? "seg-tab h-full w-full min-w-0"
                 : cn(
                     "inline-flex min-h-11 items-center transition-colors duration-200 ease-out",
                     active

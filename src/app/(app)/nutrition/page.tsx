@@ -157,7 +157,14 @@ export default async function NutritionPage({
       {/* Today's intake and the weigh-in share one card, so the plan starts sooner. */}
       {/* The page's one glass card (DESIGN.md, The Glass Rule). */}
       <div className={hide ? "glass card-bleed overflow-hidden" : "glass card-bleed overflow-hidden grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] divide-y md:divide-y-0 md:divide-x divide-line"}>
-        <DailyIntakeCard intake={intake} hideNumbers={hide} />
+        <DailyIntakeCard
+          intake={{
+            ...intake,
+            targetKcal: intake.targetKcal ?? plan?.dailyKcal ?? null,
+            targetProtein: intake.targetProtein ?? plan?.dailyProteinG ?? null,
+          }}
+          hideNumbers={hide}
+        />
         {hide ? null : (
           <LogWeightCard
             latestKg={latestWeight?.kg ?? null}

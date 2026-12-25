@@ -92,6 +92,8 @@ export type Session = {
   title: string;
   estimatedMinutes: number;
   status: SessionStatus;
+  /** YYYY-MM-DD Copenhagen date the pas was planned for. */
+  scheduledFor?: string | null;
   exercises: Exercise[];
   // -------------- adaptive-engine markers --------------
   /**

@@ -112,6 +112,32 @@ export async function startSessionAction(
 }
 
 /**
+ * Leave a leftover pas from a previous day without treating it as
+ * today's workout. Logged sets stay on the skipped row.
+ */
+export async function skipSessionAction(
+  sessionId: string,
+): Promise<{ ok: boolean }> {
+  if (!SUPABASE_ENABLED) return { ok: true };
+
+  const supabase = await createClient();
+  if (!supabase) return { ok: false };
+
+  const { error } = await supabase
+    .from("sessions")
+    .update({ status: "skipped" })
+    .eq("id", sessionId)
+    .in("status", ["scheduled", "active"]);
+
+  if (error) return { ok: false };
+
+  revalidatePath(`/session/${sessionId}`);
+  revalidatePath("/dashboard");
+  revalidatePath("/coaching");
+  return { ok: true };
+}
+
+/**
  * Member's response to an active adaptive_v0 modifier: accept it (run
  * the adapted session) or keep the original. Updates
  * `hrv_session_modifiers.accepted_by_member` and revalidates the

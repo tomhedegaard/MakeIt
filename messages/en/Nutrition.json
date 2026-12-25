@@ -368,6 +368,8 @@
     "protein": "Protein",
     "offPlan": "Of which off-plan:",
     "offPlanProtein": "{protein} g protein",
-    "progress": "{consumed} of {target} {unit}"
+    "progress": "{consumed} of {target} {unit}",
+    "noTarget": "No daily calorie or protein target yet.",
+    "setTarget": "Set the frame →"
   }
 }

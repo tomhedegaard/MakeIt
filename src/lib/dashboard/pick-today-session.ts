@@ -2,13 +2,9 @@
  * Shared dashboard «today» session pick.
  *
  * Header / Today-prose, the session card, and the week-strip pulse must
- * describe the same pas. The previous split (calendar-today vs earliest
- * open) is what Testy saw: Dag B in the prose, Dag A on the CTA.
- *
- * Verified against @tomtesty2 (2026-09-08):
- *   Dag A — Squat  active    2026-09-07
- *   Dag B — Bench  scheduled 2026-09-08
- *   Dag C — Deadlift scheduled 2026-09-09
+ * describe the same pas. Calendar-today wins. An unfinished pas from a
+ * previous day is returned separately so I dag and Træn can surface it
+ * without treating it as today's new workout.
  */
 
 import type { TodayProseSession, TodaySessionState } from "@/lib/dashboard/today-prose";
@@ -60,8 +56,12 @@ export function preferSessionForDate<T extends { status: SessionStatus }>(
     : current;
 }
 
-function isDueOnOrBefore(scheduledFor: string | null, todayIso: string): boolean {
-  return scheduledFor != null && scheduledFor <= todayIso;
+/** True when the pas is dated before Copenhagen today. */
+export function isStaleSessionDate(
+  scheduledFor: string | null | undefined,
+  todayIso: string,
+): boolean {
+  return scheduledFor != null && scheduledFor < todayIso;
 }
 
 function pickFirst<T>(
@@ -75,26 +75,28 @@ function pickFirst<T>(
 /**
  * One session for Today surfaces.
  *
- * 1. An `active` pas (member is in it) — even if dated yesterday.
- * 2. Earliest still-open session dated today or earlier (catch-up).
+ * 1. An `active` pas dated Copenhagen today (member is in it).
+ * 2. Earliest still-open session dated today.
  * 3. The Copenhagen-today row (done / skipped) so prose can close the day.
  * 4. Earliest future open session (next upcoming).
  * 5. Nothing → rest / empty card.
+ *
+ * An unfinished pas from a previous day is never auto-picked as today.
+ * Call `pickStaleUnfinishedSession` and surface it with its date.
  */
 export function pickDashboardTodaySession<T extends TodaySessionCandidate>(
   rows: T[],
   todayIso: string,
 ): T | null {
-  const active = rows.filter((row) => row.status === "active");
-  const activePick = pickFirst(active, (a, b) =>
-    compareScheduledAsc(a.scheduledFor, b.scheduledFor),
+  const activeToday = rows.filter(
+    (row) => row.status === "active" && row.scheduledFor === todayIso,
   );
+  const activePick = pickFirst(activeToday, (a, b) => a.id.localeCompare(b.id));
   if (activePick) return activePick;
 
   const dueOpen = rows.filter(
     (row) =>
-      isOpenSessionStatus(row.status) &&
-      isDueOnOrBefore(row.scheduledFor, todayIso),
+      isOpenSessionStatus(row.status) && row.scheduledFor === todayIso,
   );
   const duePick = pickFirst(dueOpen, (a, b) =>
     compareScheduledAsc(a.scheduledFor, b.scheduledFor),
@@ -117,6 +119,28 @@ export function pickDashboardTodaySession<T extends TodaySessionCandidate>(
   return pickFirst(futureOpen, (a, b) =>
     compareScheduledAsc(a.scheduledFor, b.scheduledFor),
   );
+}
+
+/**
+ * Oldest still-open pas dated before Copenhagen today.
+ * Active leftovers win over merely scheduled ones on the same date.
+ */
+export function pickStaleUnfinishedSession<T extends TodaySessionCandidate>(
+  rows: T[],
+  todayIso: string,
+): T | null {
+  const stale = rows.filter(
+    (row) =>
+      isOpenSessionStatus(row.status) &&
+      isStaleSessionDate(row.scheduledFor, todayIso),
+  );
+  return pickFirst(stale, (a, b) => {
+    const byDate = compareScheduledAsc(a.scheduledFor, b.scheduledFor);
+    if (byDate !== 0) return byDate;
+    const rank = STATUS_RANK[a.status] - STATUS_RANK[b.status];
+    if (rank !== 0) return rank;
+    return a.id.localeCompare(b.id);
+  });
 }
 
 export function todayProseSessionFromPick(

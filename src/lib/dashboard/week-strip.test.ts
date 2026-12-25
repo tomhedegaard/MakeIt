@@ -48,29 +48,25 @@ function pulsed(days: ReturnType<typeof buildWeekStrip>) {
 }
 
 describe("buildWeekStrip — tomtesty2", () => {
-  it("pulses Dag A / Squat on Mon 07, not Bench, while A is still open", () => {
-    for (const today of ["2026-09-08", "2026-09-09"] as const) {
-      const pick = pickDashboardTodaySession(TOMTESTY2, today);
-      expect(pick?.dayLabel).toBe("Dag A — Squat");
+  it("keeps the current ISO week and pulses calendar today, not yesterday's open Dag A", () => {
+    const pick = pickDashboardTodaySession(TOMTESTY2, "2026-09-08");
+    expect(pick?.dayLabel).toBe("Dag B — Bench");
 
-      const week = buildWeekStrip({ sessions: TOMTESTY2, todayIso: today });
-      const pulse = pulsed(week);
-      expect(pulse).toHaveLength(1);
-      expect(pulse[0]?.iso).toBe("2026-09-07");
-      expect(pulse[0]?.dayKey).toBe("mon");
-      expect(pulse[0]?.date).toBe(7);
-      expect(pulse[0]?.sessionLabel).toBe("Squat");
-      expect(pulse[0]?.sessionId).toBe("a");
+    const week = buildWeekStrip({ sessions: TOMTESTY2, todayIso: "2026-09-08" });
+    expect(week[0]?.iso).toBe("2026-09-07");
+    expect(week[6]?.iso).toBe("2026-09-13");
 
-      const monday = week.find((d) => d.iso === "2026-09-07");
-      expect(monday?.sessionLabel).not.toBe("Bench");
-      const wednesday = week.find((d) => d.iso === "2026-09-09");
-      expect(wednesday?.today).toBe(false);
-      expect(wednesday?.sessionLabel).toBe("Deadlift");
-    }
+    const pulse = pulsed(week);
+    expect(pulse).toHaveLength(1);
+    expect(pulse[0]?.iso).toBe("2026-09-08");
+    expect(pulse[0]?.sessionLabel).toBe("Bench");
+
+    const monday = week.find((d) => d.iso === "2026-09-07");
+    expect(monday?.sessionLabel).toBe("Squat");
+    expect(monday?.today).toBe(false);
   });
 
-  it("moves the pulse to Dag B / Bench once A is completed", () => {
+  it("moves the pulse to Dag C / Deadlift on Wednesday once A is closed", () => {
     const afterA = TOMTESTY2.map((s) =>
       s.id === "a" ? { ...s, status: "completed" as const } : s,
     );
@@ -80,14 +76,35 @@ describe("buildWeekStrip — tomtesty2", () => {
     });
     const pulse = pulsed(week);
     expect(pulse).toHaveLength(1);
-    expect(pulse[0]?.iso).toBe("2026-09-08");
-    expect(pulse[0]?.sessionLabel).toBe("Bench");
+    expect(pulse[0]?.iso).toBe("2026-09-09");
+    expect(pulse[0]?.sessionLabel).toBe("Deadlift");
     expect(week.find((d) => d.iso === "2026-09-07")?.today).toBe(false);
   });
 });
 
-describe("buildWeekStrip — pick outside the calendar ISO week", () => {
-  it("does not pulse Bench when Dag A sits on the previous Sunday", () => {
+describe("buildWeekStrip — current calendar week, not a stale program week", () => {
+  it("shows 21–27 December when today is 25 Dec 2026, even if open sessions sit in September", () => {
+    const week = buildWeekStrip({
+      sessions: TOMTESTY2,
+      todayIso: "2026-12-25",
+    });
+    expect(week.map((d) => d.iso)).toEqual([
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+    ]);
+    expect(week.every((d) => d.date >= 21 && d.date <= 27)).toBe(true);
+    expect(week.some((d) => d.sessionId === "a")).toBe(false);
+    const pulse = pulsed(week);
+    expect(pulse).toHaveLength(1);
+    expect(pulse[0]?.iso).toBe("2026-12-25");
+  });
+
+  it("does not jump to the previous Sunday's week when Dag A is leftover", () => {
     const rows: WeekStripSession[] = [
       row({
         id: "a",
@@ -115,18 +132,13 @@ describe("buildWeekStrip — pick outside the calendar ISO week", () => {
       }),
     ];
 
-    const weekOnly = rows.filter((s) => (s.scheduledFor ?? "") >= "2026-09-07");
-    const wrong = pickDashboardTodaySession(weekOnly, "2026-09-09");
-    expect(wrong?.dayLabel).toBe("Dag B — Bench");
-
     const week = buildWeekStrip({ sessions: rows, todayIso: "2026-09-09" });
+    expect(week[0]?.iso).toBe("2026-09-07");
+    expect(week.some((d) => d.iso === "2026-09-06")).toBe(false);
     const pulse = pulsed(week);
     expect(pulse).toHaveLength(1);
-    expect(pulse[0]?.iso).toBe("2026-09-06");
-    expect(pulse[0]?.sessionLabel).toBe("Squat");
-    expect(pulse[0]?.dayKey).toBe("sun");
-    expect(week.some((d) => d.iso === "2026-09-07")).toBe(false);
-    expect(week[0]?.iso).toBe("2026-08-31");
+    expect(pulse[0]?.iso).toBe("2026-09-09");
+    expect(pulse[0]?.sessionLabel).toBe("Hyper");
   });
 });
 

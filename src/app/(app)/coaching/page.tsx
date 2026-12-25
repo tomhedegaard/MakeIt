@@ -10,9 +10,12 @@ import { getSession } from "@/lib/auth";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import {
   getTodayCard,
+  getStaleUnfinishedCard,
   getMemberStats,
   type TodayCard,
 } from "@/lib/data/dashboard";
+import { formatSessionDate, formatWeekRange } from "@/lib/dates/format-session-date";
+import { normalizeDayLabel } from "@/lib/dashboard/week-strip";
 import {
   emptyWeekStrip,
   getActiveProgram,
@@ -47,17 +50,18 @@ export default async function TrainPage() {
   const locale = await getLocale();
   const connected = Boolean(SUPABASE_ENABLED && memberId);
 
-  const [todayCardDb, weekDb, activeDb, libraryDb, statsDb, streakDb] =
+  const [todayCardDb, staleDb, weekDb, activeDb, libraryDb, statsDb, streakDb] =
     connected && memberId
       ? await Promise.all([
           getTodayCard(memberId),
+          getStaleUnfinishedCard(memberId),
           getWeekStrip(memberId),
           getActiveProgram(memberId),
           getProgramLibrary(memberId),
           getMemberStats(memberId),
           getSessionStreak(memberId),
         ])
-      : ([null, null, null, null, null, 0] as const);
+      : ([null, null, null, null, null, null, 0] as const);
 
   const todayRaw = todayCardForSurface({
     connected,
@@ -67,12 +71,19 @@ export default async function TrainPage() {
   const today = todayRaw
     ? { ...todayRaw, title: localizeGeneratedTitle(todayRaw.title, t) }
     : todayRaw;
+  const stale = staleDb
+    ? { ...staleDb, title: localizeGeneratedTitle(staleDb.title, t) }
+    : null;
   const week: WeekDay[] = weekStripForSurface({
     connected,
     fromDb: weekDb,
     demo: mockWeekStrip(),
     empty: emptyWeekStrip(),
   });
+  const weekRange =
+    week.length === 7
+      ? formatWeekRange(week[0]!.iso, week[6]!.iso, locale)
+      : null;
   const library: ProgramListing[] = libraryForSurface({
     connected,
     fromDb: libraryDb,
@@ -157,7 +168,7 @@ export default async function TrainPage() {
           <div className="min-w-0 flex-1">
             <div className="eyebrow mb-1">{t("next.eyebrow")}</div>
             <div className="text-copy truncate">
-              {today.dayLabel}
+              {normalizeDayLabel(today.dayLabel)}
               <span className="text-fg-dim"> · {t("next.meta", { sets, minutes: today.estimatedMinutes })}</span>
             </div>
           </div>
@@ -167,11 +178,42 @@ export default async function TrainPage() {
         </section>
       ) : null}
 
+      {stale ? (
+        <section
+          aria-label={t("next.unfinishedEyebrow")}
+          className="surface-2 card-bleed px-5 py-4 flex items-center gap-4"
+          data-coaching="unfinished"
+        >
+          <div className="min-w-0 flex-1">
+            <div className="eyebrow mb-1">{t("next.unfinishedEyebrow")}</div>
+            <div className="text-copy truncate">
+              {normalizeDayLabel(stale.dayLabel)}
+              <span className="text-fg-dim">
+                {" · "}
+                {t("next.unfinishedMeta", {
+                  date: stale.scheduledFor
+                    ? formatSessionDate(stale.scheduledFor, locale)
+                    : "",
+                  sets: stale.setCount,
+                  minutes: stale.estimatedMinutes,
+                })}
+              </span>
+            </div>
+          </div>
+          <Link href={`/session/${stale.id}`} className="btn btn-sm shrink-0">
+            {t("next.resume")}
+          </Link>
+        </section>
+      ) : null}
+
       {/* Week strip — horizontal scroll on mobile */}
       <section
         aria-label={t("week.ariaLabel")}
         className="-mx-5 md:mx-0 px-5 md:px-0 overflow-x-auto"
       >
+        {weekRange ? (
+          <p className="eyebrow mb-2">{t("week.range", { range: weekRange })}</p>
+        ) : null}
         <ol className="flex gap-2 md:grid md:grid-cols-7 min-w-max md:min-w-0">
           {week.map((day) => {
             const inner = (
@@ -469,6 +511,7 @@ function todayCardFromMock(t: CoachingT): TodayCard {
     estimatedMinutes: TODAY_SESSION.estimatedMinutes,
     exerciseCount: TODAY_SESSION.exercises.length,
     setCount: totalSets(TODAY_SESSION),
+    scheduledFor: null,
     exercises: TODAY_SESSION.exercises.map((ex) => ({
       name: ex.name,
       setCount: ex.sets.length,

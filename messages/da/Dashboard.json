@@ -16,7 +16,7 @@
   },
   "todaySession": {
     "ariaLabel": "Dagens session",
-    "eyebrow": "Dagens session · {programCode} · uge {week}",
+    "eyebrow": "Dagens session · {programName} · uge {week}",
     "deload": "Deload",
     "exercises": "Øvelser",
     "sets": "Sæt",
@@ -40,10 +40,18 @@
     "keptOriginal": "Du kører den oprindelige plan i dag.",
     "keepOriginalError": "Det gik ikke igennem. Prøv igen."
   },
+  "unfinished": {
+    "ariaLabel": "Uafsluttet pas",
+    "eyebrow": "Uafsluttet pas",
+    "body": "Påbegyndt {date}. Det tæller ikke som dagens nye pas.",
+    "resume": "Fortsæt passet →",
+    "unknownDate": "en tidligere dag"
+  },
   "upcoming": {
     "title": "Kommende sessioner",
     "seeWeek": "Se uge →",
     "empty": "Ingen sessioner planlagt. Din coach lægger nye sessioner snart.",
+    "emptyWithUnfinished": "Ingen flere sessioner efter i dag. Det uafsluttede pas står ovenfor.",
     "soon": "Snart",
     "today": "I dag",
     "tomorrow": "I morgen",

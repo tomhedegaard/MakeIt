@@ -1,16 +1,17 @@
 /**
- * Træn week strip — same Today pick as header / session card.
+ * Træn week strip — the Copenhagen ISO week that contains today.
  *
- * The visible week is the Copenhagen ISO week that contains the
- * picked pas (not the UTC calendar week, and not «sessions that
- * happen to fall in this Monday–Sunday»). Otherwise an overdue
- * Dag A drops out and the pulse lands on Bench.
+ * Dates stay on the current calendar week so an unfinished pas from
+ * September cannot present Man 07 – Søn 13 as «this week» in December.
+ * The pulse follows today's pick when that date sits in the week,
+ * otherwise Copenhagen today.
  */
 
 import { isoMondayOf, isoPlusDays } from "@/lib/dates/copenhagen";
 import {
   pickDashboardTodaySession,
   preferSessionForDate,
+  weekStripPulseIso,
   type TodaySessionCandidate,
 } from "@/lib/dashboard/pick-today-session";
 import type { SessionStatus } from "@/lib/workout";
@@ -112,16 +113,16 @@ export function compressSessionLabel(
 /**
  * Build Mon..Sun tiles from the member's dated sessions.
  *
- * Pick first (same rules as the dashboard), then show the ISO week
- * that contains that pas so the pulse and the label cannot drift.
+ * Always the Copenhagen ISO week of `todayIso`. Sessions outside that
+ * week stay off the strip; callers surface a stale unfinished pas
+ * separately with its date.
  */
 export function buildWeekStrip(input: {
   sessions: WeekStripSession[];
   todayIso: string;
 }): WeekDay[] {
   const picked = pickDashboardTodaySession(input.sessions, input.todayIso);
-  const anchor = picked?.scheduledFor ?? input.todayIso;
-  const monday = isoMondayOf(anchor);
+  const monday = isoMondayOf(input.todayIso);
   const weekIsos = Array.from({ length: 7 }, (_, i) => isoPlusDays(monday, i));
 
   const byDate = new Map<
@@ -148,12 +149,11 @@ export function buildWeekStrip(input: {
     );
   }
 
-  const pulseIso =
-    picked?.scheduledFor && weekIsos.includes(picked.scheduledFor)
-      ? picked.scheduledFor
-      : weekIsos.includes(input.todayIso)
-        ? input.todayIso
-        : monday;
+  const pulseIso = weekStripPulseIso(
+    picked?.scheduledFor,
+    input.todayIso,
+    weekIsos,
+  );
 
   return weekIsos.map((iso, i) => {
     const session = byDate.get(iso);

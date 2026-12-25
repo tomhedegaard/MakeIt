@@ -11,6 +11,7 @@
     "done": "Gennemført",
     "today": "I dag",
     "rest": "Hvile",
+    "range": "{range}",
     "days": {
       "mon": "Man",
       "tue": "Tir",
@@ -115,6 +116,9 @@
     "ariaLabel": "Næste pas",
     "eyebrow": "Næste pas",
     "meta": "{sets} sæt · {minutes} min",
-    "start": "Start"
+    "start": "Start",
+    "unfinishedEyebrow": "Uafsluttet pas",
+    "unfinishedMeta": "Fra {date} · {sets} sæt · {minutes} min",
+    "resume": "Fortsæt"
   }
 }

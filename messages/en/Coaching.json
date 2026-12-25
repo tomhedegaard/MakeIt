@@ -11,6 +11,7 @@
     "done": "Completed",
     "today": "Today",
     "rest": "Hvile",
+    "range": "{range}",
     "days": {
       "mon": "Man",
       "tue": "Tir",
@@ -115,6 +116,9 @@
     "ariaLabel": "Next session",
     "eyebrow": "Next session",
     "meta": "{sets} sets · {minutes} min",
-    "start": "Start"
+    "start": "Start",
+    "unfinishedEyebrow": "Unfinished session",
+    "unfinishedMeta": "From {date} · {sets} sets · {minutes} min",
+    "resume": "Resume"
   }
 }

@@ -36,7 +36,21 @@
     "eyebrow": "Betaling",
     "title": "Abonnement & betaling",
     "description": "Administrér dit Crew-medlemskab og 1:1-tillæg. Sikker betaling via Stripe.",
-    "open": "Åbn betaling →"
+    "open": "Åbn betaling →",
+    "none": "Intet aktivt abonnement",
+    "demo": "Demo · intet abonnement slået op",
+    "crewStatus": "Crew · {status}",
+    "oneOnOneStatus": "1:1 · {status}",
+    "status": {
+      "trialing": "Prøveperiode",
+      "active": "Aktiv",
+      "past_due": "Betaling fejlede",
+      "canceled": "Opsagt",
+      "incomplete": "Afventer betaling",
+      "incomplete_expired": "Udløbet",
+      "unpaid": "Ubetalt",
+      "paused": "Pauset"
+    }
   },
   "formChecks": {
     "ariaLabel": "Mine form-checks",
