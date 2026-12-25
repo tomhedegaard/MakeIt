@@ -21,7 +21,9 @@ import {
 } from "@/lib/data/nutrition";
 import { gradeMealPhoto } from "@/lib/data/nutrition-photo-claude";
 import { estimateMeal, identifyMeal, type MealAnswer, type MealInput } from "@/lib/data/nutrition-estimate-claude";
+import { demoEstimateMeal, demoIdentifyMeal } from "@/lib/data/nutrition-estimate-demo";
 import { ApprovedSchema, mealEstimateEnabled, type IdentifyResult, type MealEstimate } from "@/lib/data/nutrition-estimate";
+import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { generatePlanWithClaude } from "@/lib/data/nutrition-planner-claude";
 import {
   resolveDailyTargets,
@@ -571,7 +573,13 @@ export type EstimateResponse = { status: "ok"; estimate: MealEstimate } | Estima
  * passed and NUTRITION_ESTIMATE_ENABLED=1 is set (spec A.2).
  */
 export async function isMealEstimateEnabled(member: { isCoach?: boolean }): Promise<boolean> {
+  // Demo has no evaluation gate: the sheet must be tryable without Vercel flags.
+  if (!SUPABASE_ENABLED) return true;
   return mealEstimateEnabled(process.env.NUTRITION_ESTIMATE_ENABLED, member.isCoach);
+}
+
+function demoEstimateActive(): boolean {
+  return !SUPABASE_ENABLED && !process.env.ANTHROPIC_API_KEY;
 }
 
 const MAX_PHOTO_BYTES = 1_500_000;
@@ -604,7 +612,7 @@ export async function identifyMealAction(formData: FormData): Promise<IdentifyRe
   const input = await readMealInput(formData);
   if (!input) return { status: "unavailable" };
   if (!(await claimEstimateCall(member.id))) return { status: "limited" };
-  const result = await identifyMeal(input);
+  const result = demoEstimateActive() ? demoIdentifyMeal(input) : await identifyMeal(input);
   if (!result) return { status: "unavailable" };
   if (!result.foodVisible) return { status: "no_food" };
   return { status: "ok", result };
@@ -628,7 +636,7 @@ export async function estimateMealAction(formData: FormData): Promise<EstimateRe
     answers = [];
   }
   if (!(await claimEstimateCall(member.id))) return { status: "limited" };
-  const estimate = await estimateMeal(input, answers);
+  const estimate = demoEstimateActive() ? demoEstimateMeal(input, answers) : await estimateMeal(input, answers);
   return estimate ? { status: "ok", estimate } : { status: "unavailable" };
 }
 

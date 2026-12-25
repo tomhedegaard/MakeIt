@@ -4,6 +4,7 @@ import type { Json, Tables, TablesInsert } from "@/lib/supabase/database.types";
 import { generateMockPlan } from "@/lib/nutrition/mock-plan";
 import { fallbackPlanNotes } from "@/lib/nutrition/plan-macros";
 import { getMealImage, getMealImagesBatch } from "@/lib/nutrition/unsplash";
+import { insertDemoLog, listDemoLogs } from "@/lib/data/nutrition-demo-store";
 
 /* ---------------------------------------------------------------- *
  * Types
@@ -470,7 +471,7 @@ export async function listLogsForRange(
   toDate: string
 ): Promise<NutritionLog[]> {
   const supabase = await createClient();
-  if (!supabase) return [];
+  if (!supabase) return listDemoLogs(memberId, fromDate, toDate);
   const { data } = await supabase
     .from("nutrition_logs")
     .select("*")
@@ -506,37 +507,70 @@ export async function createLog(input: {
   notes: string | null;
 }): Promise<NutritionLog | null> {
   const supabase = await createClient();
-  if (!supabase) return null;
-  const { data } = await supabase
-    .from("nutrition_logs")
-    .insert({
-      member_id: input.memberId,
-      meal_id: input.mealId,
-      logged_for_date: input.loggedForDate,
-      logged_for_slot: input.loggedForSlot,
+  if (!supabase) {
+    return insertDemoLog({
+      id: crypto.randomUUID(),
+      memberId: input.memberId,
+      mealId: input.mealId,
+      loggedForDate: input.loggedForDate,
+      loggedForSlot: input.loggedForSlot,
       status: input.status ?? "eaten",
-      off_plan: input.offPlan ?? false,
+      offPlan: input.offPlan ?? false,
       kcal: input.kcal ?? null,
-      protein_g: input.proteinG ?? null,
-      ...(input.estimate
-        ? {
-            carbs_g: input.estimate.carbsG,
-            fat_g: input.estimate.fatG,
-            estimate_source: input.estimate.source,
-            estimate_confidence: input.estimate.confidence,
-            estimate_items: input.estimate.items as Json,
-            estimate_edited: input.estimate.edited,
-            estimate_kcal_low: input.estimate.kcalLow,
-            estimate_kcal_high: input.estimate.kcalHigh,
-          }
-        : {}),
-      photo_path: input.photoPath,
+      proteinG: input.proteinG ?? null,
+      carbsG: input.estimate?.carbsG ?? null,
+      fatG: input.estimate?.fatG ?? null,
+      photoPath: input.photoPath,
+      matchScore: null,
+      proteinEstimate: null,
+      aiHeadline: null,
+      aiNotes: null,
+      gradedAt: null,
       rating: input.rating,
       notes: input.notes,
-    })
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  const base = {
+    member_id: input.memberId,
+    meal_id: input.mealId,
+    logged_for_date: input.loggedForDate,
+    logged_for_slot: input.loggedForSlot,
+    status: input.status ?? "eaten",
+    off_plan: input.offPlan ?? false,
+    kcal: input.kcal ?? null,
+    protein_g: input.proteinG ?? null,
+    photo_path: input.photoPath,
+    rating: input.rating,
+    notes: input.notes,
+  };
+  const estimateCols = input.estimate
+    ? {
+        carbs_g: input.estimate.carbsG,
+        fat_g: input.estimate.fatG,
+        estimate_source: input.estimate.source,
+        estimate_confidence: input.estimate.confidence,
+        estimate_items: input.estimate.items as Json,
+        estimate_edited: input.estimate.edited,
+        estimate_kcal_low: input.estimate.kcalLow,
+        estimate_kcal_high: input.estimate.kcalHigh,
+      }
+    : {};
+
+  const first = await supabase
+    .from("nutrition_logs")
+    .insert({ ...base, ...estimateCols })
     .select("*")
     .single();
-  return data ? rowToLog(data) : null;
+  if (first.data) return rowToLog(first.data);
+
+  // 0061 may not be pushed yet: keep kcal + protein so the meal still counts.
+  if (input.estimate && first.error) {
+    const retry = await supabase.from("nutrition_logs").insert(base).select("*").single();
+    return retry.data ? rowToLog(retry.data) : null;
+  }
+  return null;
 }
 
 export async function attachLogGrade(

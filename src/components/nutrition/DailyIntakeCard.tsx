@@ -29,6 +29,8 @@ export default async function DailyIntakeCard({
   const {
     consumedKcal,
     consumedProtein,
+    consumedCarbs = 0,
+    consumedFat = 0,
     targetKcal,
     targetProtein,
     offPlanKcal,
@@ -57,6 +59,12 @@ export default async function DailyIntakeCard({
         </ProgressArc>
       )}
       <Metric t={t} fmt={fmt} label={t("protein")} unit="g" consumed={consumedProtein} target={targetProtein} />
+      {hideNumbers ? null : (
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Metric t={t} fmt={fmt} label={t("carbs")} unit="g" consumed={consumedCarbs} target={null} />
+          <Metric t={t} fmt={fmt} label={t("fat")} unit="g" consumed={consumedFat} target={null} />
+        </div>
+      )}
 
       {!targetKcal && !targetProtein ? (
         <p className="mt-4 text-meta text-fg-dim">

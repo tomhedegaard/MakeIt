@@ -366,6 +366,8 @@
     "eyebrow": "Today",
     "kcal": "Calories",
     "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
     "offPlan": "Of which off-plan:",
     "offPlanProtein": "{protein} g protein",
     "progress": "{consumed} of {target} {unit}",

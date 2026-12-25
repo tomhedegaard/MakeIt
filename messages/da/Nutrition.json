@@ -366,6 +366,8 @@
     "eyebrow": "I dag",
     "kcal": "Kalorier",
     "protein": "Protein",
+    "carbs": "Kulhydrat",
+    "fat": "Fedt",
     "offPlan": "Heraf uden for planen:",
     "offPlanProtein": "{protein} g protein",
     "progress": "{consumed} af {target} {unit}",
