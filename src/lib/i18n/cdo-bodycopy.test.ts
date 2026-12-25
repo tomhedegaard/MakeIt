@@ -9,6 +9,7 @@ import {
   relativeAgoBucket,
   repsReasonMessageKey,
   seedProgramCopyPath,
+  seedProgramNamePath,
 } from "@/lib/i18n/member-bodycopy";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -332,6 +333,8 @@ describe("CDO DA/EN bodycopy — locale helpers", () => {
     expect(seedProgramCopyPath("PWR-10")).toBe("library.mock.PWR-10");
     expect(seedProgramCopyPath("DL-06")).toBe("library.mock.DL-06");
     expect(seedProgramCopyPath("ADAPT-01")).toBeNull();
+    expect(seedProgramNamePath("HYP-08", "Build Phase")).toBe("library.mock.HYP-08.name");
+    expect(seedProgramNamePath("HYP-08", "Marias blok")).toBeNull();
   });
 
   it("maps the known Franglais generator title to a locale key", () => {
@@ -482,6 +485,6 @@ describe("CDO DA/EN bodycopy — seed / demo catalog fixtures", () => {
     expect(repsPage).toContain("shop.mock.");
     const daAdaptive = loadJson("messages/da/Adaptive.json");
     const gloss = (daAdaptive.strip as { gloss: string }).gloss;
-    expect(gloss).toBe("Adaptive Engine tilpasser ugen. Munk er din coach.");
+    expect(gloss).toBe("HQ tilpasser ugen. Munk er din coach.");
   });
 });

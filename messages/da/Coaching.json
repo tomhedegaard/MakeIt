@@ -4,7 +4,7 @@
     "title": "Dit program.",
     "subtitle": "HQ planlægger vægtene. Munk skriver under når det kræver et menneske.",
     "coachChip": "Coach · Mikael Munk",
-    "motorChip": "HQ · Adaptive Engine"
+    "motorChip": "HQ · systemet"
   },
   "week": {
     "ariaLabel": "Ugeoversigt",
@@ -50,28 +50,32 @@
     "coach": "Coach",
     "coachFallback": "HQ",
     "engine": "HQ",
-    "engineName": "Adaptive Engine",
+    "engineName": "Automatisk",
     "level": "Niveau",
     "levelFallback": "-",
     "continue": "Fortsæt →",
     "details": "Detaljer",
     "mock": {
       "STR-12": {
+        "name": "PR-blok",
         "type": "Styrke",
         "level": "Mellem/øvet",
         "description": "Klassisk linær periodisering med RPE. Bygget til nye PR'er i Squat, Bench og Deadlift."
       },
       "HYP-08": {
+        "name": "Opbygning",
         "type": "Hypertrofi",
         "level": "Alle niveauer",
         "description": "Volumenblok med split på ben, ryg og skuldre. Flest gentagelser, mest masse."
       },
       "PWR-10": {
+        "name": "Powerbuilding",
         "type": "Hybrid",
         "level": "Mellem",
         "description": "Halv styrke og halv hypertrofi. Tunge topsæt på de store løft, støtteøvelser til æstetikken."
       },
       "DL-06": {
+        "name": "Dødløft-specialisering",
         "type": "Specialisering",
         "level": "Øvet",
         "description": "Seks uger kun på dødløft. Træk med pause, træk fra underskud, og en topuge der sigter efter ny 1RM."

@@ -30,12 +30,12 @@
     "leaderboardEyebrow": "Rangliste",
     "leaderboardTitle": "Topatleter",
     "leaderboardMonth": "{month} {year}",
-    "meetEyebrow": "Næste IRL-møde",
+    "meetEyebrow": "Næste fysiske møde",
     "meetTitle": "Open House · Amagerbro",
     "meetDescription": "{date} · København · Træning, kaffe og et første kig på nye produkter.",
-    "meetEmptyEyebrow": "IRL-møde",
-    "meetEmptyTitle": "Ingen planlagt IRL-møde.",
-    "meetEmptyBody": "Når crewet mødes IRL, vises det her. Vi finder ikke på møder."
+    "meetEmptyEyebrow": "Fysisk møde",
+    "meetEmptyTitle": "Intet planlagt fysisk møde.",
+    "meetEmptyBody": "Når crewet mødes fysisk, vises det her. Vi finder ikke på møder."
   },
   "post": {
     "prBadge": "PR",

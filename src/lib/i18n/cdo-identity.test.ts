@@ -48,12 +48,12 @@ describe("CDO identity — Munk (coach) vs Motor (engine)", () => {
     expect(keysOf(daStrip)).toEqual(keysOf(enStrip));
     expect(daStrip.role).toBe("HQ");
     expect(enStrip.role).toBe("HQ");
-    expect(daStrip.attribution).toBe("HQ · Adaptive Engine");
+    expect(daStrip.attribution).toBe("HQ · systemet");
     expect(enStrip.attribution).toBe("HQ · Adaptive Engine");
     expect(daStrip.munkRole).toBe("Coach");
     expect(enStrip.munkRole).toBe("Coach");
     expect(daStrip.gloss).toBe(
-      "Adaptive Engine tilpasser ugen. Munk er din coach.",
+      "HQ tilpasser ugen. Munk er din coach.",
     );
     expect(enStrip.gloss).toBe(
       "Adaptive Engine adapts the week. Munk is your coach.",
@@ -78,9 +78,9 @@ describe("CDO identity — Munk (coach) vs Motor (engine)", () => {
     expect(en.munkSub).toBe("Mikael Munk · person");
     expect(da.motorRole).toBe("HQ");
     expect(en.motorRole).toBe("HQ");
-    expect(da.motorTitle).toBe("HQ · Adaptive Engine");
+    expect(da.motorTitle).toBe("HQ · systemet");
     expect(en.motorTitle).toBe("HQ · Adaptive Engine");
-    expect(da.motorSub).toBe("Adaptive Engine · system");
+    expect(da.motorSub).toBe("Tilpasser ugen · ikke en person");
     expect(en.motorSub).toBe("Adaptive Engine · system");
 
     const daPage = daMessages.page as Record<string, string>;
@@ -98,7 +98,7 @@ describe("CDO identity — Munk (coach) vs Motor (engine)", () => {
     const en = enCoaching.header as Record<string, string>;
     expect(da.coachChip).toBe("Coach · Mikael Munk");
     expect(en.coachChip).toBe("Coach · Mikael Munk");
-    expect(da.motorChip).toBe("HQ · Adaptive Engine");
+    expect(da.motorChip).toBe("HQ · systemet");
     expect(en.motorChip).toBe("HQ · Adaptive Engine");
     expect(da.subtitle).toBe(
       "HQ planlægger vægtene. Munk skriver under når det kræver et menneske.",
@@ -111,7 +111,7 @@ describe("CDO identity — Munk (coach) vs Motor (engine)", () => {
     const enLib = enCoaching.library as Record<string, string>;
     expect(daLib.engine).toBe("HQ");
     expect(enLib.engine).toBe("HQ");
-    expect(daLib.engineName).toBe("Adaptive Engine");
+    expect(daLib.engineName).toBe("Automatisk");
     expect(enLib.engineName).toBe("Adaptive Engine");
   });
 
@@ -121,7 +121,7 @@ describe("CDO identity — Munk (coach) vs Motor (engine)", () => {
     expect(keysOf(da)).toEqual(keysOf(en));
     expect(da.eyebrow).toBe("HQ");
     expect(en.eyebrow).toBe("HQ");
-    expect(da.title).toBe("HQ · Adaptive Engine");
+    expect(da.title).toBe("HQ · systemet");
     expect(en.title).toBe("HQ · Adaptive Engine");
     expect(da.gloss).toMatch(/Munk er din coach/);
     expect(en.gloss).toMatch(/Munk is your coach/);

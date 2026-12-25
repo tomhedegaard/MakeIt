@@ -15,7 +15,7 @@ import {
   type ProgramDetailSet,
 } from "@/lib/data/program-detail";
 import StartProgramButton from "@/app/(app)/coaching/StartProgramButton";
-import { seedProgramCopyPath } from "@/lib/i18n/member-bodycopy";
+import { seedProgramCopyPath, seedProgramNamePath } from "@/lib/i18n/member-bodycopy";
 import { memberAudience } from "@/lib/youth/account";
 
 type Params = Promise<{ code: string }>;
@@ -25,9 +25,11 @@ export async function generateMetadata({ params }: { params: Params }) {
   const viewer = await getSession();
   const p = await getMemberProgramByCode(code, viewer ? await memberAudience(viewer.id) : "adult");
   const t = await getTranslations("ProgramDetail");
+  const tCoach = await getTranslations("Coaching");
+  const namePath = p ? seedProgramNamePath(p.code, p.name) : null;
   return {
     title: p
-      ? `${p.name} · ${p.code} · ${COMPANY.product}`
+      ? `${namePath ? tCoach(namePath) : p.name} · ${p.code} · ${COMPANY.product}`
       : t("metaFallback"),
   };
 }
@@ -48,6 +50,8 @@ export default async function ProgramDetailPage({
   const t = await getTranslations("ProgramDetail");
   const tCoach = await getTranslations("Coaching");
   const seedPath = seedProgramCopyPath(program.code);
+  const namePath = seedProgramNamePath(program.code, program.name);
+  const name = namePath ? tCoach(namePath) : program.name;
   const type = seedPath ? tCoach(`${seedPath}.type`) : program.type;
   const level = seedPath
     ? tCoach(`${seedPath}.level`)
@@ -69,7 +73,7 @@ export default async function ProgramDetailPage({
             <span aria-hidden>·</span>
             <span>{type}</span>
           </div>
-          <PageTitle title={`${program.name}.`} />
+          <PageTitle title={`${name}.`} />
           {description ? (
             <p className="mt-4 max-w-2xl text-fg-dim text-copy">
               {description}
@@ -96,7 +100,7 @@ export default async function ProgramDetailPage({
             ) : (
               <StartProgramButton
                 programId={program.id}
-                programName={program.name}
+                programName={name}
                 hasOtherActive={Boolean(active)}
                 hasDays={program.days.length > 0}
               />

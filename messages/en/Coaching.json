@@ -57,21 +57,25 @@
     "details": "Details",
     "mock": {
       "STR-12": {
+        "name": "PR-Block",
         "type": "Strength",
         "level": "Inter./Adv.",
         "description": "Classic linear periodization with RPE. Built for new PRs on Squat, Bench and Deadlift."
       },
       "HYP-08": {
+        "name": "Build Phase",
         "type": "Hypertrophy",
         "level": "All levels",
         "description": "Volume block split across legs, back and shoulders. Most reps, most mass."
       },
       "PWR-10": {
+        "name": "Powerbuilding",
         "type": "Hybrid",
         "level": "Intermediate",
         "description": "Half strength and half hypertrophy. Heavy top sets on the big lifts, accessories for aesthetics."
       },
       "DL-06": {
+        "name": "Deadlift Specialization",
         "type": "Specialization",
         "level": "Advanced",
         "description": "Six weeks on deadlift only. Pause pulls, deficit pulls, and a peak week aimed at a new 1RM."

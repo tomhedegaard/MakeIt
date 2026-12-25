@@ -1,21 +1,21 @@
 {
   "nav": {
-    "label": "Mind",
+    "label": "Sind",
     "today": "I dag",
     "check": "Mind-check",
     "journal": "Journal",
     "sessions": "Sessioner",
     "settings": "Indstillinger",
-    "aria": "Mind",
+    "aria": "Sind",
     "weekly": "Din uge",
     "cirkler": "Cirkler"
   },
   "disclaimer": {
-    "eyebrow": "Mind · søjle 5",
+    "eyebrow": "Sind · søjle 5",
     "title": "Mental sundhed. Vores 5. søjle.",
-    "intro": "Ægte sundhed er både fysisk og psykisk. Mind er dit daglige mentale check-in, din private journal, dit bibliotek af sessioner og en daglig refleksion skrevet af HQ.",
+    "intro": "Ægte sundhed er både fysisk og psykisk. Sind er dit daglige mentale check-in, din private journal, dit bibliotek af sessioner og en daglig refleksion skrevet af HQ.",
     "important_title": "Vigtigt: læs én gang.",
-    "important_body": "MakeIts Mind-modul er <strong>ikke</strong> klinisk behandling. Det er træning af mentale vaner, sammenlignelig med vejrtrækning, journaling og refleksion, ikke med terapi eller medicin. Hvis du har det meget skidt, eller hvis du tænker på at gøre skade på dig selv eller andre, så tal med et menneske der kan hjælpe nu.",
+    "important_body": "Sind i HQ er <strong>ikke</strong> klinisk behandling. Det er træning af mentale vaner, sammenlignelig med vejrtrækning, journaling og refleksion, ikke med terapi eller medicin. Hvis du har det meget skidt, eller hvis du tænker på at gøre skade på dig selv eller andre, så tal med et menneske der kan hjælpe nu.",
     "resources_title": "Hvis det brænder",
     "resources_bornetelefonen": "Børnetelefonen · 116 111 (døgnet rundt)",
     "resources_headspace": "headspace · gratis rådgivning for unge · headspace.dk",
@@ -33,7 +33,7 @@
     "accepted": "Tak. Modulet er åbnet."
   },
   "safety": {
-    "eyebrow": "Mind · sikkerhed",
+    "eyebrow": "Sind · sikkerhed",
     "title": "Vi så noget der bekymrer os.",
     "body": "Du skrev noget der lyder som om du har det rigtig svært lige nu. Du behøver ikke gøre noget med os her. Det vigtigste er, at du taler med et menneske der kan hjælpe.",
     "ifBurning": "Hvis det brænder",
@@ -46,14 +46,14 @@
     "privacy": "Din journal-post er gemt. Munk og coaches ser den ikke. Et uddrag kan være sendt til Anthropic til moderering, ikke til coaching.",
     "tellMunk": "Skriv til Munk",
     "close": "Tak, luk",
-    "escalateEyebrow": "Mind · skriv til Munk",
+    "escalateEyebrow": "Sind · skriv til Munk",
     "escalateTitle": "Skriv selv hvad du vil dele.",
     "escalateBody": "Munk ser kun det, du skriver her. Aldrig din journal. En styrkecoach er ikke en krisevagt. Livslinien og 112 er stadig det rigtige, hvis det brænder.",
     "escalatePlaceholder": "Fx: 'Jeg har det svært i øjeblikket. Kunne vi tale i denne uge?'",
     "back": "Tilbage",
     "send": "Gem til Munk",
     "sending": "Gemmer...",
-    "sentEyebrow": "Mind · gemt",
+    "sentEyebrow": "Sind · gemt",
     "sentTitle": "Din besked er gemt.",
     "sentBody": "Munk kan se den når han åbner Safety. Det er ikke en akut alarm, og han får ikke et push. Hvis du har det rigtig svært: Livslinien 70 201 201, døgnet rundt.",
     "sentDemoTitle": "I demo-mode gemmes beskeden ikke.",
@@ -70,7 +70,7 @@
     "youthPrivacy": "Din journal er gemt. Kun du kan læse den."
   },
   "journal": {
-    "eyebrow": "Mind · Journal",
+    "eyebrow": "Sind · Journal",
     "titleNew": "Journal · privat.",
     "titleUpdate": "Journal · opdater.",
     "subtitleNew": "Tre ord eller tre afsnit. Munk og coaches ser den ikke. Anthropic kan se et uddrag til krise-tekstmoderering.",
@@ -85,10 +85,10 @@
     "history": "Tidligere poster"
   },
   "settingsPage": {
-    "eyebrow": "Mind · Indstillinger",
+    "eyebrow": "Sind · Indstillinger",
     "title": "Privatliv + notifikationer.",
     "subtitle": "Munk og coaches ser ikke din journal-brødtekst. Anthropic kan se et uddrag til moderering. Resten kan du tænde og slukke for.",
-    "metaTitle": "Indstillinger · Mind · MakeIt",
+    "metaTitle": "Indstillinger · Sind · HQ by MakeIt",
     "crew": {
       "title": "Crew-deling",
       "body": "Hvad din buddy og dit cirkel ser. Begge sider skal sige ja."
@@ -139,19 +139,19 @@
     "readyCta": "Læs",
     "streakTitle": "Stribe: {days} dage",
     "streakSub": "Bliv på den. Næste milepæl er +20 Reps ved 7 dage.",
-    "streakCta": "Til Mind"
+    "streakCta": "Til Sind"
   },
   "reflection": {
     "eyebrow": "HQ",
-    "title": "HQ · Adaptive Engine",
+    "title": "HQ · systemet",
     "gloss": "HQ skriver refleksionen. Munk er din coach"
   },
   "check": {
-    "metaTitle": "Mind-check · MakeIt",
-    "eyebrow": "Mind · søjle 5",
+    "metaTitle": "Mind-check · HQ by MakeIt",
+    "eyebrow": "Sind · søjle 5",
     "titleNew": "Mind-check · 60 sek.",
     "titleUpdate": "Mind-check · opdater.",
-    "subtitleNew": "Tre sliders. Én sætning hvis du har lyst. Det tager kortere tid end at vente på din næste sæt.",
+    "subtitleNew": "Tre sliders. Én sætning hvis du har lyst. Det tager kortere tid end at vente på dit næste sæt.",
     "subtitleUpdate": "Du har tjekket ind i dag. Du kan opdatere indtil midnat.",
     "streakCurrent": "dages stribe",
     "streakLongest": "længste: {count}",
@@ -160,10 +160,10 @@
     "energyHigh": "opladt",
     "stress": "Stress",
     "stressLow": "rolig",
-    "stressHigh": "pumpet",
+    "stressHigh": "presset",
     "focus": "Fokus",
     "focusLow": "spredt",
-    "focusHigh": "laserskarp",
+    "focusHigh": "skarpt",
     "noteLabel": "En sætning",
     "noteOptional": "(valgfri)",
     "notePlaceholder": "Hvad præger dig lige nu?",
@@ -174,8 +174,8 @@
     "valueText": "{value} af 5"
   },
   "redirect": {
-    "eyebrow": "Mind",
-    "title": "Åbner Mind…",
+    "eyebrow": "Sind",
+    "title": "Åbner Sind…",
     "body": "Tjekker om du har sagt ja til disclaimer. Så sender vi dig videre."
   },
   "graph": {
@@ -194,14 +194,14 @@
     "begin": "Begynd →",
     "steps": {
       "pillar": {
-        "eyebrow": "Mind",
+        "eyebrow": "Sind",
         "title": "Søjle 5: den mentale maskine.",
         "body": "Du har lige bygget vanen op fysisk. Nu går vi i gang med hovedet. Tre minutter at sætte sig ind i, så er du i gang."
       },
       "check": {
         "eyebrow": "Mind-check",
         "title": "60 sek/dag. Tre sliders.",
-        "body": "Energi, stress, fokus. Det bygger en mental graf parallelt med din HRV. Når dine mind-check viser belastning, justerer Adaptive Engine din næste session."
+        "body": "Energi, stress, fokus. Det bygger en mental graf parallelt med din HRV. Når dine mind-check viser belastning, justerer HQ din næste session."
       },
       "library": {
         "eyebrow": "AI-coach + bibliotek",
@@ -211,20 +211,20 @@
     }
   },
   "todayPage": {
-    "metaTitle": "I dag · Mind · MakeIt",
-    "eyebrow": "Mind · I dag",
+    "metaTitle": "I dag · Sind · HQ by MakeIt",
+    "eyebrow": "Sind · I dag",
     "title": "Dagens refleksion.",
     "subtitle": "Personlig refleksion + session, bygget til din mind-check, HRV og uge."
   },
   "weeklyPage": {
-    "metaTitle": "Din uge · Mind · MakeIt",
-    "eyebrow": "Mind · Din uge",
+    "metaTitle": "Din uge · Sind · HQ by MakeIt",
+    "eyebrow": "Sind · Din uge",
     "title": "Sidste 7 dage.",
     "subtitle": "Mandage 18:00 lokal tid sender vi en mental uge-resumé som push."
   },
   "sessionsPage": {
-    "metaTitle": "Sessioner · Mind · MakeIt",
-    "eyebrow": "Mind · Sessioner",
+    "metaTitle": "Sessioner · Sind · HQ by MakeIt",
+    "eyebrow": "Sind · Sessioner",
     "title": "Bibliotek.",
     "subtitle": "Vejrtrækning, fokus, recovery, debrief. Vælg én. 1–5 minutter pr. session.",
     "category": {
@@ -250,8 +250,8 @@
     "backToLibrary": "← Tilbage til bibliotek"
   },
   "cirklerPage": {
-    "metaTitle": "Cirkler · Mind · MakeIt",
-    "eyebrow": "Mind · Cirkler",
+    "metaTitle": "Cirkler · Sind · HQ by MakeIt",
+    "eyebrow": "Sind · Cirkler",
     "locked": {
       "title": "Beast-tier låser cirkler op.",
       "subtitle": "Cirkler er små grupper (3–6 medlemmer) der laver ugentlige check-ins. Når du rykker til Beast, åbner det her sig.",
@@ -312,27 +312,27 @@
     "dismiss": "Tak, luk",
     "kind": {
       "first_check": {
-        "eyebrow": "Mind · første mind-check",
+        "eyebrow": "Sind · første mind-check",
         "title": "Du gjorde det.",
-        "body": "Velkommen i mental-data. Hver dag du tjekker ind, bygger du grafen og giver Adaptive Engine mere at arbejde med."
+        "body": "Velkommen i mental-data. Hver dag du tjekker ind, bygger du grafen og giver HQ mere at arbejde med."
       },
       "streak_3": {
-        "eyebrow": "Mind · 3-dages stribe",
+        "eyebrow": "Sind · 3-dages stribe",
         "title": "Tre dage i streg.",
         "body": "Det er der, vanen sætter sig. Fortsæt. Næste mål er 7 dage og +20 Reps."
       },
       "streak_7": {
-        "eyebrow": "Mind · 7-dages stribe",
+        "eyebrow": "Sind · 7-dages stribe",
         "title": "Hel uge i mål.",
         "body": "Du er nu blandt de medlemmer, der bygger mental data hver dag. Næste mål: 30 dage og +150 Reps."
       },
       "streak_30": {
-        "eyebrow": "Mind · 30-dages stribe",
+        "eyebrow": "Sind · 30-dages stribe",
         "title": "30 dage i træk.",
         "body": "En måneds mental data. Nu kan HQ se mønstre i din uge. +150 Reps er lagt på din saldo."
       },
       "streak_90": {
-        "eyebrow": "Mind · 90-dages stribe",
+        "eyebrow": "Sind · 90-dages stribe",
         "title": "90 dage. Det er en praksis.",
         "body": "Du har bygget mental sundhed som en disciplin. Det her er stadig den hårdeste del. Du gjorde det."
       }
@@ -353,7 +353,7 @@
     "meta": "{minutes} min · {pattern}",
     "done": "✓ Gennemført i dag. Gå videre.",
     "start": "Start session →",
-    "overlayEyebrow": "Mind · session",
+    "overlayEyebrow": "Sind · session",
     "close": "Luk",
     "saving": "Gemmer...",
     "finish": "Færdig, gem"

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render } from "../test-render";
 import da from "../../../../messages/da/index";
@@ -21,6 +22,12 @@ describe("LandingMunk", () => {
       expect(flow).toContain(step.t);
       expect(flow).toContain(step.label);
     }
+  });
+
+  it("keeps the waiting steps readable: dim ink, never faded", () => {
+    const css = readFileSync(new URL("../../../app/globals.css", import.meta.url), "utf8");
+    expect(css).toMatch(/\.munk-flow\[data-motion="armed"\] ol > li > b \{ color: var\(--fg-dim\); \}/);
+    expect(css).not.toMatch(/\.munk-flow[^{]*ol > li[^{]*\{[^}]*opacity/);
   });
 
   it("strikes the AI draft and shows the final answer", () => {

@@ -64,7 +64,7 @@ import {
   todayCardForSurface,
   upcomingForSurface,
 } from "@/lib/trust/connected-first-run";
-import { generatedSessionTitleKey } from "@/lib/i18n/member-bodycopy";
+import { generatedSessionTitleKey, seedProgramNamePath } from "@/lib/i18n/member-bodycopy";
 import YouthToday from "@/components/youth/YouthToday";
 import { youthClaimsFor } from "@/lib/youth/account";
 import { glasViewport } from "@/lib/design/glas-viewport";
@@ -170,6 +170,7 @@ export default async function TodayPage() {
 
   const locale = await getLocale();
   const t = await getTranslations("Dashboard");
+  const tCoach = await getTranslations("Coaching");
   const [stripCopy, dotsCopy] = await Promise.all([
     loadStripCopy(),
     loadDotsCopy(),
@@ -290,6 +291,10 @@ export default async function TodayPage() {
       })
     : demoInsightStream();
 
+  const programName = today?.programName ?? today?.programCode ?? "";
+  const programNamePath = today ? seedProgramNamePath(today.programCode, programName) : null;
+  const programLabel = programNamePath ? tCoach(programNamePath) : programName;
+
   return (
     <Container className="relative isolate py-6 lg:py-12 space-y-8">
       <FirstTimeTour />
@@ -342,7 +347,7 @@ export default async function TodayPage() {
 
           <div className="px-5 pt-3 pb-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="eyebrow eyebrow-domain">{t("todaySession.eyebrow", { programName: today.programName ?? today.programCode, week: today.week })}</span>
+              <span className="eyebrow eyebrow-domain">{t("todaySession.eyebrow", { programName: programLabel, week: today.week })}</span>
               {today.isDeload ? (
                 <span className="chip ml-auto numeric text-micro px-2 py-0.5">
                   {t("todaySession.deload")}

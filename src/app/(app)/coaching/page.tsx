@@ -33,6 +33,7 @@ import {
   computeTrendChip,
   generatedSessionTitleKey,
   seedProgramCopyPath,
+  seedProgramNamePath,
 } from "@/lib/i18n/member-bodycopy";
 import {
   libraryForSurface,
@@ -124,7 +125,7 @@ export default async function TrainPage() {
         // still sees here, .glass is the same flat card as .surface-2.
         <section className="glass card-bleed p-5 lg:p-6">
           <div className="eyebrow mb-1">{t("active.eyebrow")}</div>
-          <div className="font-display text-section">{active.name}</div>
+          <div className="font-display text-section">{localizeProgramName(active, t)}</div>
           {/* The block as an arc, one segment per week (BlockArc); the week
               stands inside it as the page's one hero number. */}
           <div className="relative mx-auto mt-4 w-60">
@@ -481,11 +482,17 @@ function localizeGeneratedTitle(title: string, t: CoachingT): string {
   return key ? t(`today.${key}`) : title;
 }
 
+function localizeProgramName(p: { code: string; name: string }, t: CoachingT): string {
+  const path = seedProgramNamePath(p.code, p.name);
+  return path ? t(path) : p.name;
+}
+
 function localizeSeedProgram(p: ProgramListing, t: CoachingT): ProgramListing {
   const path = seedProgramCopyPath(p.code);
   if (!path) return p;
   return {
     ...p,
+    name: localizeProgramName(p, t),
     type: t(`${path}.type`),
     level: t(`${path}.level`),
     description: t(`${path}.description`),

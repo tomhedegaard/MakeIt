@@ -15,7 +15,9 @@ import {
 import { assignProgramForAuthenticatedMember } from "@/lib/data/assign-program";
 import { parseOneRmForm } from "@/lib/programs/one-rm";
 import { canMemberAssignProgram } from "@/lib/programs/synthetic";
+import { emailTranslator } from "@/lib/email/footer";
 import { sendWelcomeEmail } from "@/lib/email/templates/welcome";
+import { seedProgramNamePath } from "@/lib/i18n/member-bodycopy";
 import { isLocale, type Locale } from "@/i18n/config";
 import {
   isNextRedirectError,
@@ -287,10 +289,13 @@ export async function completeOnboardingAction(formData: FormData) {
       const proto = h.get("x-forwarded-proto") ?? "http";
       const host = h.get("host") ?? "localhost:3002";
       const locale: Locale = isLocale(m.locale) ? m.locale : "da";
+      const namePath = seedProgramNamePath(choice.programCode, assignedProgramName);
       await sendWelcomeEmail({
         to: m.email,
         handle: m.handle,
-        programName: assignedProgramName,
+        programName: namePath
+          ? emailTranslator(locale, "Coaching")(namePath)
+          : assignedProgramName,
         firstSessionLabel,
         baseUrl: `${proto}://${host}`,
         locale,

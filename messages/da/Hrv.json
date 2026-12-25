@@ -91,7 +91,7 @@
     "subtitle": "Din ugentlige observation og hvad din livsstil ser ud til at betyde.",
     "empty": "Din første ugentlige indsigt skrives søndag aften, så snart du har 14 dages data fra dit wearable.",
     "provenanceAuto": "Skrevet automatisk.",
-    "provenanceCoach": "Skrevet af MakeIt-coachen.",
+    "provenanceCoach": "Skrevet af HQ.",
     "weekFrom": "Uge fra {date}."
   },
   "page": {
@@ -100,15 +100,15 @@
     "subtitle": "Din hjerterytmevariabilitet: et dagligt mål for, hvor klar din krop er til at træne.",
     "connectEyebrow": "Kom i gang",
     "connectTitle": "Lad din HRV køre i baggrunden.",
-    "connectBody": "HRV (hjerterytmevariabilitet) fortæller, hvor restitueret du er. Forbind en wearable-enhed, så synker MakeIt din HRV automatisk hver morgen. Ingen manuel måling, ingen ekstra rutine. Den er der bare, når du vågner.",
+    "connectBody": "HRV (hjerterytmevariabilitet) fortæller, hvor restitueret du er. Forbind en wearable-enhed, så synker HQ din HRV automatisk hver morgen. Ingen manuel måling, ingen ekstra rutine. Den er der bare, når du vågner.",
     "connectStep1Title": "Forbind din wearable-enhed",
     "connectStep1Body": "Ét tryk. Du godkender adgang hos din wearable-udbyder.",
     "connectStep2Title": "HRV synker hver morgen",
-    "connectStep2Body": "MakeIt henter nattens måling automatisk. Du gør ingenting.",
+    "connectStep2Body": "HQ henter nattens måling automatisk. Du gør ingenting.",
     "connectStep3Title": "Vi bygger din baseline",
-    "connectStep3Body": "De første par uger lærer MakeIt din normal. Derefter ser du din HRV-klarhed.",
+    "connectStep3Body": "De første par uger lærer HQ din normal. Derefter ser du din HRV-klarhed.",
     "connectCta": "Forbind din wearable-enhed",
-    "connectAppleNote": "Apple Watch-understøttelse kommer med MakeIt-appen til iPhone.",
+    "connectAppleNote": "Apple Watch-understøttelse kommer med HQ-appen til iPhone.",
     "yourWearable": "din wearable",
     "unit": "ms",
     "syncedFrom": "Synket fra {provider}",
@@ -127,7 +127,7 @@
     "warmingUp": {
       "eyebrow": "Bygger din baseline",
       "latest": "Seneste HRV",
-      "body": "Vi bygger din baseline. <em>{count, plural, one {# dag} other {# dage}} tilbage.</em> Indtil da viser vi din rå måling. Readiness kommer, når MakeIt kender din normal."
+      "body": "Vi bygger din baseline. <em>{count, plural, one {# dag} other {# dage}} tilbage.</em> Indtil da viser vi din rå måling. Readiness kommer, når HQ kender din normal."
     },
     "active": {
       "eyebrow": "Dagens readiness",
@@ -267,7 +267,7 @@
     "eyebrow": "HRV",
     "title": "Wearables og recovery",
     "connected": "Forbundne wearables",
-    "empty": "Du har ingen wearable forbundet. Forbind én, så synker MakeIt din HRV automatisk hver morgen.",
+    "empty": "Du har ingen wearable forbundet. Forbind én, så synker HQ din HRV automatisk hver morgen.",
     "connect": "Forbind wearable",
     "saving": "Gemmer…",
     "makePrimary": "Gør primær",

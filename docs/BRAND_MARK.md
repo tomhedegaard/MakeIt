@@ -41,7 +41,9 @@ Navnet udadtil er "HQ by MakeIt" (`COMPANY.product`, besluttet
 2026-11-05): fanetitel, vilkår, privatliv, mails, offline-side og
 dataeksport. I tekst skrives MakeIt med stort M og I, aldrig i versaler;
 versalerne hører til ordmærket. I løbende tekst inde i appen er det bare
-"HQ". "MakeIt // HQ" bruges ikke mere.
+"HQ". "MakeIt // HQ" bruges ikke mere. Motoren hedder også "HQ" på
+dansk, ikke "Adaptive Engine". Domænet hedder "Sind" på dansk i menu,
+fliser og sider; "Mind-check" er navnet på selve funktionen.
 
 Under ikonet på hjemmeskærmen står stadig "MakeIt" (`COMPANY.name`,
 Capacitor `appName`). Det og navnet i App Store er ikke besluttet.

@@ -37,7 +37,7 @@ const MOCK_FEED: FeedPost[] = [
   },
   {
     id: "m2", who: "@kasper_s", tier: "Athlete",
-    content: "Afsluttet uge 8 af PR-Block. Squat top single 162,5 kg, sad let.",
+    content: "Afsluttet uge 8 af PR-blok. Squat top single 162,5 kg, sad let.",
     tag: null, isPr: false, whenLabel: "1t",
     reactionsCount: 41, commentsCount: 5, reactedByMe: false,
   },
@@ -193,7 +193,7 @@ export default async function CrewPage() {
       ) : (
       <section className="surface-2 card-bleed overflow-hidden px-5 py-6">
         <SectionHeader eyebrow={t("challengeEmptyEyebrow")} title={t("challengeEmptyTitle")} />
-        <p className="text-fg-dim text-meta max-w-md">{t("challengeEmptyBody")}</p>
+        <p className="text-fg-dim text-meta max-w-prose text-pretty">{t("challengeEmptyBody")}</p>
       </section>
       )}
 
@@ -211,7 +211,7 @@ export default async function CrewPage() {
         {isEmpty ? (
           <div className="surface-2 p-8">
             <div className="font-display text-section mb-2">{t("emptyTitle")}</div>
-            <p className="text-fg-dim text-meta mb-4 max-w-sm">
+            <p className="text-fg-dim text-meta mb-4 max-w-prose text-pretty">
               {t("emptyBody")}
             </p>
             <PostComposer

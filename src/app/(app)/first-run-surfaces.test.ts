@@ -52,7 +52,7 @@ describe("leftover first-run surfaces after #66", () => {
     expect(Object.keys(da.loading)).toEqual(Object.keys(en.loading));
     expect(da.loading.nutritionTitle).toBe("Åbner kost…");
     expect(en.loading.nutritionTitle).toBe("Opening food…");
-    expect(da.loading.mindTitle).toBe("Åbner Mind…");
+    expect(da.loading.mindTitle).toBe("Åbner Sind…");
     expect(en.loading.mindTitle).toBe("Opening Mind…");
     expect(da.loading.nutritionBody).not.toMatch(/sender/i);
     expect(en.loading.nutritionBody).not.toMatch(/send you/i);

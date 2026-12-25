@@ -80,6 +80,23 @@ export function seedProgramCopyPath(
   return `library.mock.${code as SeedProgramCode}`;
 }
 
+/** Names the seed catalog ships with. A name a coach has changed is kept. */
+const SEED_PROGRAM_NAMES = [
+  "PR-Block",
+  "Build Phase",
+  "Powerbuilding",
+  "Deadlift Specialization",
+  "Deadlift Spec.",
+];
+
+export function seedProgramNamePath(
+  code: string,
+  name: string,
+): `library.mock.${SeedProgramCode}.name` | null {
+  const path = seedProgramCopyPath(code);
+  return path && SEED_PROGRAM_NAMES.includes(name) ? `${path}.name` : null;
+}
+
 /**
  * Stored generator titles that used to ship as Franglais. Display
  * resolves Coaching.today.generated.* / Dashboard.todaySession.generated.*

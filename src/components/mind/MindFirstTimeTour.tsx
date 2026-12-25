@@ -82,13 +82,13 @@ export default function MindFirstTimeTour() {
       </div>
 
       <div className="flex items-center justify-end gap-3 pt-2">
-        <button type="button" onClick={dismiss} className="text-fg-dim text-meta hover:text-fg transition-colors">
+        <button type="button" onClick={dismiss} className="btn btn-ghost">
           {t("skip")}
         </button>
         <button
           type="button"
           onClick={next}
-          className="inline-flex items-center justify-center rounded-control bg-fg text-bg px-7 py-3 text-copy font-medium hover:opacity-90 transition-opacity"
+          className="btn btn-primary"
         >
           {isLast ? t("begin") : t("next")}
         </button>

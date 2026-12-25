@@ -7,6 +7,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import type { DomainKey } from "@/lib/science/config";
+import { formatScienceText } from "@/lib/science/format";
 
 export interface ScienceFeedItem {
   id: string;
@@ -52,23 +53,25 @@ interface ScienceRow {
 const SELECT =
   "id, doi, title, journal, domain, evidence_badge, published_date, open_access, source_url, tldr_da, effect_da, caveat_da, source_conclusion, title_da, source_conclusion_da, verified, score";
 
+const show = (text: string | null): string | null => text && formatScienceText(text);
+
 function mapRow(r: ScienceRow): ScienceFeedItem {
   return {
     id: r.id,
     doi: r.doi,
-    title: r.title,
+    title: formatScienceText(r.title),
     journal: r.journal ?? "",
     domain: r.domain,
     evidenceBadge: r.evidence_badge ?? "Studie",
     publishedDate: r.published_date,
     openAccess: !!r.open_access,
     sourceUrl: r.source_url,
-    tldrDa: r.tldr_da ?? "",
-    effectDa: r.effect_da,
-    caveatDa: r.caveat_da,
-    sourceConclusion: r.source_conclusion,
-    titleDa: r.title_da,
-    sourceConclusionDa: r.source_conclusion_da,
+    tldrDa: show(r.tldr_da) ?? "",
+    effectDa: show(r.effect_da),
+    caveatDa: show(r.caveat_da),
+    sourceConclusion: show(r.source_conclusion),
+    titleDa: show(r.title_da),
+    sourceConclusionDa: show(r.source_conclusion_da),
     verified: !!r.verified,
     score: r.score,
   };

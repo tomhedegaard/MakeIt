@@ -5,7 +5,7 @@
     "food": "Mad",
     "crew": "Crew",
     "hrv": "HRV",
-    "mind": "Mind",
+    "mind": "Sind",
     "reps": "Reps",
     "me": "Mig",
     "messages": "Beskeder",
@@ -49,7 +49,7 @@
       "tabs": {
         "eyebrow": "Faner og menu",
         "title": "Fem faner bærer hele appen.",
-        "body": "I dag, Træn, Mad, Mind og Crew ligger i bunden. Beskeder ligger øverst til højre, og bag person-ikonet ved siden af finder du Mig, Reps, HRV og Forskning."
+        "body": "I dag, Træn, Mad, Sind og Crew ligger i bunden. Beskeder ligger øverst til højre, og bag person-ikonet ved siden af finder du Mig, Reps, HRV og Forskning."
       },
       "formCheck": {
         "eyebrow": "Form-check",

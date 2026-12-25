@@ -304,7 +304,7 @@ function EmptyState({
   );
   const resetLabel = describeNextAvailable(planLimit.nextAvailableAt);
   return (
-    <section className="surface-2 p-6 lg:p-10 max-w-2xl">
+    <section className="surface-2 p-6 lg:p-10">
       <SectionHeader
         eyebrow={t("page.emptyEyebrow", { week: weekStartLabel(weekStart) })}
         title={t("page.emptyTitle")}

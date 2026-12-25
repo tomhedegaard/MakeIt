@@ -250,9 +250,9 @@ describe("CDO DA/EN chrome — Crew / HRV / Mig empty surfaces", () => {
     expect(da.feedEyebrow).toBe("Crew-feed");
     expect(da.feedCount).toBe("{count} opslag");
     expect(da.leaderboardEyebrow).toBe("Rangliste");
-    expect(da.meetEmptyEyebrow).toBe("IRL-møde");
-    expect(da.meetEmptyTitle).toBe("Ingen planlagt IRL-møde.");
-    expect(da.meetEyebrow).toBe("Næste IRL-møde");
+    expect(da.meetEmptyEyebrow).toBe("Fysisk møde");
+    expect(da.meetEmptyTitle).toBe("Intet planlagt fysisk møde.");
+    expect(da.meetEyebrow).toBe("Næste fysiske møde");
     expect(en.title).toBe("Crew feed.");
     expect(en.feedEyebrow).toBe("Crew feed");
     expect(en.feedCount).toBe("{count} posts");
@@ -270,7 +270,7 @@ describe("CDO DA/EN chrome — Crew / HRV / Mig empty surfaces", () => {
     expect(daBlob).not.toMatch(/\bLeaderboard\b/);
     expect(daBlob).not.toMatch(/\{count\} posts/);
     expect(daBlob).not.toMatch(/\bposts\b/);
-    expect(daBlob).not.toMatch(/\bIRL-meet\b/);
+    expect(daBlob).not.toMatch(/\bIRL\b/);
     expect(daBlob).not.toMatch(/planlagt meet/);
 
     const enBlob = allStrings(enCommunity).join("\n");
@@ -304,11 +304,11 @@ describe("CDO DA/EN chrome — Crew / HRV / Mig empty surfaces", () => {
     expect(da.connectCta).toBe("Forbind din wearable-enhed");
     expect(da.connectStep3Body).toMatch(/HRV-klarhed/);
     expect(da.connectAppleNote).toBe(
-      "Apple Watch-understøttelse kommer med MakeIt-appen til iPhone.",
+      "Apple Watch-understøttelse kommer med HQ-appen til iPhone.",
     );
     expect(en.connectStep3Body).toMatch(/HRV readiness/);
     expect(en.connectAppleNote).toBe(
-      "Apple Watch support arrives with the MakeIt iPhone app.",
+      "Apple Watch support arrives with the HQ iPhone app.",
     );
 
     const daBlob = [da.connectBody, da.connectStep1Title, da.connectStep1Body, da.connectStep3Body, da.connectCta, da.connectAppleNote].join("\n");

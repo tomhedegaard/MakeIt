@@ -29,6 +29,7 @@ export default async function MindSessionRunnerPage({
 }) {
   const { slug } = await params;
   const t = await getTranslations("Mind.sessionPage");
+  const tNav = await getTranslations("Mind.nav");
   const member = await getSession();
   if (!member) redirect("/login");
   if (!(await hasAcknowledgedMentalDisclaimer(member.id))) {
@@ -49,7 +50,7 @@ export default async function MindSessionRunnerPage({
   return (
     <>
       <PageHeader
-        eyebrow={`Mind · ${session.category}`}
+        eyebrow={`${tNav("label")} · ${session.category}`}
         title={session.title}
         subtitle={session.subtitle ?? undefined}
       />

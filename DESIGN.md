@@ -127,7 +127,7 @@ components:
 
 # Design System: HQ by MakeIt
 
-**Status 02.12.2026: fundamentet er bygget, og de fem faner (I dag, Træn, Mad, Mind, Crew), HRV, buddy, menu-siderne (Mig, indstillinger, Reps, Forskning, Beskeder), passet, programsiden, øvelsesbiblioteket, betaling, Coach School, login og onboarding er flyttet.** Tom valgte denne retning den 30.11.2026 ud fra billeder af I dag og HRV. Farver, skrift, former og glas ligger i `src/app/globals.css` bag et scope: `glas` følger telefonen, `grafit` er altid mørk. Flyttede ruter og afsnit står i `src/lib/design/moved.ts`; skallen (`AppShell`) giver dem scopet og den svævende fanebjælke. Alt andet er stadig Nord, og der gælder `docs/design/NORD.md` og Nords gates. MakeIt Ung er ikke tegnet og bliver i Nord, også på I dag. Prøvesiden `/glas` viser byggeklodserne i begge tilstande (`/glas?mode=grafit` tvinger den mørke).
+**Status 02.12.2026: fundamentet er bygget, og de fem faner (I dag, Træn, Mad, Sind, Crew), HRV, buddy, menu-siderne (Mig, indstillinger, Reps, Forskning, Beskeder), passet, programsiden, øvelsesbiblioteket, betaling, Coach School, login og onboarding er flyttet.** Tom valgte denne retning den 30.11.2026 ud fra billeder af I dag og HRV. Farver, skrift, former og glas ligger i `src/app/globals.css` bag et scope: `glas` følger telefonen, `grafit` er altid mørk. Flyttede ruter og afsnit står i `src/lib/design/moved.ts`; skallen (`AppShell`) giver dem scopet og den svævende fanebjælke. Alt andet er stadig Nord, og der gælder `docs/design/NORD.md` og Nords gates. MakeIt Ung er ikke tegnet og bliver i Nord, også på I dag. Prøvesiden `/glas` viser byggeklodserne i begge tilstande (`/glas?mode=grafit` tvinger den mørke).
 
 Kilde: billederne og tokens i `.reviews/2026-11-30-visuelt-loeft/` (`retninger.html`, `ud/*.png`, `check.py`). Frontmatter er normativ; prosaen forklarer brugen. Det, der ikke er tegnet endnu, står samlet under "Ikke afgjort" og må ikke gættes ind i koden.
 
@@ -273,7 +273,7 @@ Billederne brugte enkelte mellemstørrelser (27, 23 og 13,5 px). De lander på s
 - **Margin:** fri tekst står 20 px fra kanten, kort står 14 px fra kanten. Kort har 20 px indvendig margin. Fra `md` er sidemargin 40 px.
 - **Rytme:** 8 px mellem fliser, 12 px mellem kort og mellem tekstblokke, 32 px mellem sektioner.
 - **Retning:** venstrestillet. Kun måleren, dens aflæsning og tal i kolonner centreres.
-- **Mobil shell:** en svævende fanebjælke i glas (I dag · Træn · Mad · Mind · Crew), 66 px høj, 14 px fra siderne og 22 px plus safe area fra bunden. Indholdet scroller under den.
+- **Mobil shell:** en svævende fanebjælke i glas (I dag · Træn · Mad · Sind · Crew), 66 px høj, 14 px fra siderne og 22 px plus safe area fra bunden. Indholdet scroller under den.
 - **Topbjælke:** "HQ by MAKEIT" til venstre, beskeder og profil til højre som 44 px runde trykflader. Ingen linje under.
 - **Safe area:** `.safe-top` og `--safe-bottom` fortsætter som i Nord.
 - **Touch:** 44 px er gulvet for alt trykbart, også hver fane i et segmenteret valg.
