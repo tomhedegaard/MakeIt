@@ -4129,6 +4129,10 @@ export type Database = {
         Args: { p_member_id: string }
         Returns: number
       }
+      hrv_member_shares_with_coach: {
+        Args: { p_member_id: string }
+        Returns: boolean
+      }
       is_current_user_admin: { Args: never; Returns: boolean }
       is_current_user_coach: { Args: never; Returns: boolean }
       is_current_user_invite_admitted: { Args: never; Returns: boolean }
