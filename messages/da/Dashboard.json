@@ -36,6 +36,10 @@
     "emptyTitle": "Intet pas endnu",
     "emptyBody": "Når du vælger et program, lander dagens session her. Ingen demo-pas.",
     "emptyCta": "Vælg program →",
+    "restEyebrow": "{programName} · Uge {week} af {weeks}",
+    "restTitle": "Hviledag",
+    "restBody": "Ingen planlagt session i dag.",
+    "restCta": "Se program →",
     "keepOriginal": "Behold original",
     "keptOriginal": "Du kører den oprindelige plan i dag.",
     "keepOriginalError": "Det gik ikke igennem. Prøv igen."

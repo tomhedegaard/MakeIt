@@ -26,4 +26,13 @@ describe("dashboard connected first-run", () => {
     expect(page).toContain("data-today-empty");
     expect(page).toContain("todaySession.emptyCta");
   });
+
+  it("shows rest day from the same active program Træn uses", () => {
+    expect(page).toContain("getActiveProgram");
+    expect(page).toContain("resolveDashboardTodayHero");
+    expect(page).toContain("<RestDayCard");
+    expect(page).toContain("todaySession.restTitle");
+    expect(page).toContain("todaySession.restCta");
+    expect(page).toContain('todayHero === "rest"');
+  });
 });

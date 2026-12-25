@@ -10,6 +10,7 @@ import type { ReadinessBucket } from "@/lib/hrv/types";
 import {
   getTodayCard,
   getStaleUnfinishedCard,
+  getTodaySessionSignal,
   getUpcomingSessions,
   getRecentFeed,
   getMemberStats,
@@ -41,6 +42,7 @@ import PageTitle from "@/components/ui/PageTitle";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Avatar from "@/components/ui/Avatar";
 import KeepOriginal from "@/components/dashboard/KeepOriginal";
+import RestDayCard from "@/components/dashboard/RestDayCard";
 import UnfinishedSessionCard from "@/components/dashboard/UnfinishedSessionCard";
 import MorningSignal from "@/components/dashboard/MorningSignal";
 import AdaptiveReasonStrip from "@/components/adaptive/AdaptiveReasonStrip";
@@ -55,6 +57,7 @@ import {
   demoInsightStream,
 } from "@/lib/dashboard/insight-stream";
 import { getTodayProse } from "@/lib/data/today-prose";
+import { resolveDashboardTodayHero } from "@/lib/dashboard/today-hero";
 import { buildHrvBandView, isOutOfBand, qualitativeFromBucket, rmssdMsFromLn } from "@/lib/hrv/band";
 import { demoSteadySeries } from "@/lib/hrv/demo-series";
 import { loadDotsCopy, loadStripCopy } from "@/lib/ui/sprint-a-copy";
@@ -182,6 +185,7 @@ export default async function TodayPage() {
     todayDb,
     staleDb,
     activeProgramDb,
+    todaySignal,
     upcomingDb,
     feedDb,
     statsDb,
@@ -198,6 +202,7 @@ export default async function TodayPage() {
     connected ? getTodayCard(member.id) : null,
     connected ? getStaleUnfinishedCard(member.id) : null,
     connected ? getActiveProgram(member.id) : null,
+    connected ? getTodaySessionSignal(member.id) : null,
     connected ? getUpcomingSessions(member.id, 3) : null,
     connected ? getRecentFeed(3) : null,
     connected ? getMemberStats(member.id) : null,
@@ -294,6 +299,16 @@ export default async function TodayPage() {
   const programName = today?.programName ?? today?.programCode ?? "";
   const programNamePath = today ? seedProgramNamePath(today.programCode, programName) : null;
   const programLabel = programNamePath ? tCoach(programNamePath) : programName;
+  const restProgramName = activeProgramDb?.name ?? activeProgramDb?.code ?? "";
+  const restProgramPath = activeProgramDb
+    ? seedProgramNamePath(activeProgramDb.code, restProgramName)
+    : null;
+  const restProgramLabel = restProgramPath ? tCoach(restProgramPath) : restProgramName;
+  const todayHero = resolveDashboardTodayHero({
+    hasOpenTodaySession: today != null,
+    hasActiveProgram: activeProgramDb != null,
+    sessionState: todaySignal?.state ?? null,
+  });
 
   return (
     <Container className="relative isolate py-6 lg:py-12 space-y-8">
@@ -420,6 +435,20 @@ export default async function TodayPage() {
             })}
           </ul>
         </section>
+      ) : todayHero === "rest" && activeProgramDb ? (
+        <RestDayCard
+          ariaLabel={t("todaySession.ariaLabel")}
+          className="glass overflow-hidden max-md:-mx-1.5"
+          eyebrow={t("todaySession.restEyebrow", {
+            programName: restProgramLabel,
+            week: activeProgramDb.currentWeek,
+            weeks: activeProgramDb.weeks,
+          })}
+          title={t("todaySession.restTitle")}
+          body={t("todaySession.restBody")}
+          actionHref="/coaching"
+          actionLabel={t("todaySession.restCta")}
+        />
       ) : (
         <EmptyState
           role="region"
