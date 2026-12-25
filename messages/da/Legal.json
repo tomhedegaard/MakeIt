@@ -179,7 +179,7 @@
         },
         "basis": {
           "k": "Retsgrundlag",
-          "v": "Udtrykkeligt samtykke (art. 9, stk. 2, litra a): Mind-onboarding-disclaimeret, og for wearables OAuth hos udbyderen. Der er ikke en separat samtykke-checkbox pr. datakategori i denne version."
+          "v": "Udtrykkeligt samtykke (art. 9, stk. 2, litra a): Sind-onboarding-disclaimeret, og for wearables OAuth hos udbyderen. Der er ikke en separat samtykke-checkbox pr. datakategori i denne version."
         },
         "stop": {
           "k": "Stop",
