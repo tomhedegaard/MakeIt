@@ -6,7 +6,7 @@ import MindDisclaimer from "@/components/mind/MindDisclaimer";
 
 export async function generateMetadata() {
   const t = await getTranslations("Mind.disclaimer");
-  return { title: `${t("title")} · MakeIt` };
+  return { title: `${t("title")} · HQ by MakeIt` };
 }
 
 /**

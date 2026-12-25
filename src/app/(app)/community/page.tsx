@@ -37,7 +37,7 @@ const MOCK_FEED: FeedPost[] = [
   },
   {
     id: "m2", who: "@kasper_s", tier: "Athlete",
-    content: "Afsluttet uge 8 af PR-Block. Squat top single 162,5 kg, sad let.",
+    content: "Afsluttet uge 8 af PR-blok. Squat top single 162,5 kg, sad let.",
     tag: null, isPr: false, whenLabel: "1t",
     reactionsCount: 41, commentsCount: 5, reactedByMe: false,
   },

@@ -304,11 +304,11 @@ describe("CDO DA/EN chrome — Crew / HRV / Mig empty surfaces", () => {
     expect(da.connectCta).toBe("Forbind din wearable-enhed");
     expect(da.connectStep3Body).toMatch(/HRV-klarhed/);
     expect(da.connectAppleNote).toBe(
-      "Apple Watch-understøttelse kommer med MakeIt-appen til iPhone.",
+      "Apple Watch-understøttelse kommer med HQ-appen til iPhone.",
     );
     expect(en.connectStep3Body).toMatch(/HRV readiness/);
     expect(en.connectAppleNote).toBe(
-      "Apple Watch support arrives with the MakeIt iPhone app.",
+      "Apple Watch support arrives with the HQ iPhone app.",
     );
 
     const daBlob = [da.connectBody, da.connectStep1Title, da.connectStep1Body, da.connectStep3Body, da.connectCta, da.connectAppleNote].join("\n");

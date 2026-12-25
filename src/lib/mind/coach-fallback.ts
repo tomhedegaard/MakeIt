@@ -68,7 +68,7 @@ function buildQuestion(ctx: CoachContext, hasToday: boolean): string {
 
 function buildAction(ctx: CoachContext, hasToday: boolean): string {
   if (hasToday && ctx.mind_today.stress !== null && ctx.mind_today.stress >= 4) {
-    return "3 minutters coherence 5-5 i Mind-biblioteket. Det er det hurtigste skridt mod ro.";
+    return "3 minutters coherence 5-5 i Sind-biblioteket. Det er det hurtigste skridt mod ro.";
   }
   if (hasToday && ctx.mind_today.energy !== null && ctx.mind_today.energy <= 2) {
     return "Drik et glas vand. Læg dig 5 minutter på sofaen uden telefon. Ingen krav.";

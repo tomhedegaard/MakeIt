@@ -275,7 +275,7 @@ Vær ærlig. Det er kun dig der hører dette.
 
 Én lille ting. "Næste gang…" Fyld ud.
 
-Måske er det noget med at logge mind-check INDEN næste session, så Adaptive Engine kan justere før du står med stangen i hånden.
+Måske er det noget med at logge mind-check INDEN næste session, så HQ kan justere før du står med stangen i hånden.
 
 ## Sidste ting
 

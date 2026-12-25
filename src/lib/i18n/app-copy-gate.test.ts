@@ -37,6 +37,12 @@ describe("app copy gate (spec §5 taste rules, §8)", () => {
     expect(bad).toEqual([]);
   });
 
+  // docs/BRAND_MARK.md, "Navnet i tekst".
+  it("calls the engine HQ and the domain Sind in Danish", () => {
+    const da = all.filter(([k]) => k.startsWith("da/"));
+    expect(da.filter(([, s]) => /Adaptive Engine|(?<!\{)\bMind\b(?!-check)/.test(s))).toEqual([]);
+  });
+
   it("keeps da and en keys in lockstep", () => {
     for (const ns of APP_NAMESPACES) {
       const keys = (l: string) => entries(load(l, ns)).map(([k]) => k).sort();

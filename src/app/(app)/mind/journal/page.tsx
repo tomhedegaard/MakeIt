@@ -14,7 +14,7 @@ import JournalHistory from "@/components/mind/JournalHistory";
 import { pickPromptForToday } from "@/lib/mind/prompts";
 
 export const metadata = {
-  title: "Journal · Mind · MakeIt",
+  title: "Journal · Sind · HQ by MakeIt",
 };
 
 /**

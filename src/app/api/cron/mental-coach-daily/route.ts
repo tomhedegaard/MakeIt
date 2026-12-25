@@ -116,7 +116,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       if (!recentEnough) {
         if (row.notif_ai_coach_morning) {
           await sendPushToMember(memberId, {
-            title: "Mind-coach venter",
+            title: "HQ venter",
             body: "Vi mangler dit mind-check for at give dig dagens refleksion.",
             url: "/mind/check",
             tag: "mind-coach-missing-data",
@@ -197,7 +197,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
       if (row.notif_ai_coach_morning) {
         await sendPushToMember(memberId, {
-          title: "Mind-coach",
+          title: "HQ",
           body: "Dagens refleksion er klar.",
           url: "/mind/today",
           tag: "mind-coach-daily",

@@ -105,7 +105,7 @@ export async function sendMessageAction(
   // the send. We craft the title/body so it works as a phone-lock
   // peek without leaking sensitive content.
   if (PUSH_ENABLED && recipientId) {
-    const senderHandle = member.handle ?? "MakeIt";
+    const senderHandle = member.handle ?? "HQ";
     const previewBody =
       input.kind === "text"
         ? (input.body ?? "").slice(0, 120)
