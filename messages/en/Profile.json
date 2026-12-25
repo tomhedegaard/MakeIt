@@ -36,7 +36,21 @@
     "eyebrow": "Billing",
     "title": "Subscription & payment",
     "description": "Manage your Crew membership and 1:1 add-on. Secure checkout via Stripe.",
-    "open": "Open billing →"
+    "open": "Open billing →",
+    "none": "No active subscription",
+    "demo": "Demo · no subscription looked up",
+    "crewStatus": "Crew · {status}",
+    "oneOnOneStatus": "1:1 · {status}",
+    "status": {
+      "trialing": "Trial",
+      "active": "Active",
+      "past_due": "Payment failed",
+      "canceled": "Canceled",
+      "incomplete": "Awaiting payment",
+      "incomplete_expired": "Expired",
+      "unpaid": "Unpaid",
+      "paused": "Paused"
+    }
   },
   "formChecks": {
     "ariaLabel": "My form checks",

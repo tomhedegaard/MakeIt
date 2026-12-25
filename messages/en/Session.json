@@ -90,6 +90,14 @@
     "summary": "{exerciseCount} exercises · {setCount} sets",
     "start": "Start the session"
   },
+  "stale": {
+    "back": "Back",
+    "eyebrow": "Unfinished session",
+    "body": "This session is from {date}. It is not a new workout for today. You can resume where you left off, or set it aside.",
+    "resume": "Resume session →",
+    "startFresh": "Start fresh today",
+    "unknownDate": "an earlier day"
+  },
   "sheet": {
     "fallbackTitle": "Panel"
   },

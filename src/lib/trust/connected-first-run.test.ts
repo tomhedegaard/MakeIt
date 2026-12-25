@@ -22,6 +22,7 @@ const MOCK_TODAY: TodayCard = {
   title: "Squat — Top set @ RPE 8",
   estimatedMinutes: 65,
   exerciseCount: 4,
+  scheduledFor: "2026-12-25",
   setCount: 16,
   exercises: [],
 };

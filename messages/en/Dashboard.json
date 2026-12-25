@@ -16,7 +16,7 @@
   },
   "todaySession": {
     "ariaLabel": "Today's session",
-    "eyebrow": "Today's session · {programCode} · week {week}",
+    "eyebrow": "Today's session · {programName} · week {week}",
     "deload": "Deload",
     "exercises": "Exercises",
     "sets": "Sets",
@@ -40,10 +40,18 @@
     "keptOriginal": "You are running the original plan today.",
     "keepOriginalError": "That did not go through. Try again."
   },
+  "unfinished": {
+    "ariaLabel": "Unfinished session",
+    "eyebrow": "Unfinished session",
+    "body": "Started {date}. This is not today's new workout.",
+    "resume": "Resume session →",
+    "unknownDate": "an earlier day"
+  },
   "upcoming": {
     "title": "Upcoming sessions",
     "seeWeek": "See week →",
     "empty": "No sessions scheduled. Your coach drops new sessions soon.",
+    "emptyWithUnfinished": "No more sessions after today. The unfinished session is shown above.",
     "soon": "Soon",
     "today": "Today",
     "tomorrow": "Tomorrow",

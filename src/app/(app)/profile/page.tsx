@@ -10,6 +10,7 @@ import FormCheckProgressionCard from "@/components/profile/FormCheckProgressionC
 import { getSession } from "@/lib/auth";
 import { getMyFormChecks, type MyFormCheck } from "@/lib/data/me";
 import { getMyLifts, type LiftPr, type LiftStats } from "@/lib/data/lifts";
+import { getActiveSubscriptions } from "@/lib/data/billing";
 import { COMPANY } from "@/lib/company";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { youthClaimsFor } from "@/lib/youth/account";
@@ -19,7 +20,7 @@ export const generateViewport = glasViewport;
 
 export default async function ProfilePage() {
   const m = (await getSession())!;
-  const [formChecks, lifts, youth] = await Promise.all([
+  const [formChecks, lifts, youth, subscriptions] = await Promise.all([
     // Pull a deeper history (was 8) so members can see real progression
     // over months. Volume is naturally low (Athlete = 1/month) so 50
     // is comfortable headroom even for power users.
@@ -27,7 +28,11 @@ export default async function ProfilePage() {
     getMyLifts(m.id),
     // MakeIt Ung is still Nord and always light; everyone else follows the phone.
     SUPABASE_ENABLED ? youthClaimsFor(m.id) : null,
+    // RLS + security_invoker on member_active_subscriptions (0072).
+    SUPABASE_ENABLED ? getActiveSubscriptions(m.id) : null,
   ]);
+  const crewSub = subscriptions?.crew ?? null;
+  const oneOnOneSub = subscriptions?.one_on_one ?? null;
   const reviewed = formChecks.filter((f) => f.reviewedAt);
   const pending = formChecks.filter((f) => !f.reviewedAt);
   const recentPRs = collectRecentPRs(lifts);
@@ -179,6 +184,23 @@ export default async function ProfilePage() {
                 <p className="text-meta text-fg-dim mt-1 max-w-md">
                   {t("billing.description")}
                 </p>
+                <p className="mt-3 text-copy" data-profile="subscription">
+                  {crewSub
+                    ? t("billing.crewStatus", {
+                        status: t(`billing.status.${crewSub.status}`),
+                      })
+                    : t("billing.none")}
+                </p>
+                {oneOnOneSub ? (
+                  <p className="mt-1 text-meta text-fg-dim">
+                    {t("billing.oneOnOneStatus", {
+                      status: t(`billing.status.${oneOnOneSub.status}`),
+                    })}
+                  </p>
+                ) : null}
+                {!SUPABASE_ENABLED ? (
+                  <p className="mt-1 text-meta text-fg-dim">{t("billing.demo")}</p>
+                ) : null}
               </div>
               <Link href="/billing" className="btn btn-sm btn-primary">
                 {t("billing.open")}

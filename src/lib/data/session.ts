@@ -27,7 +27,7 @@ export async function getFullSession(
     .from("sessions")
     .select(
       `
-      id, week, day_label, title, estimated_minutes, status,
+      id, week, day_label, title, estimated_minutes, status, scheduled_for,
       program:programs(code, name),
       exercises:session_exercises(
         id, exercise_name, cue, position,
@@ -62,6 +62,7 @@ export async function getFullSession(
     title: data.title,
     estimatedMinutes: data.estimated_minutes ?? 0,
     status: (data.status ?? "scheduled") as SessionStatus,
+    scheduledFor: data.scheduled_for,
     exercises: exercises.map((ex) => ({
       id: ex.id,
       name: ex.exercise_name,

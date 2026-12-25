@@ -19,4 +19,11 @@ describe("ChartEmptyFrame", () => {
     expect(html).not.toContain("Ikke nok data");
     expect(html).not.toContain("circle");
   });
+
+  it("does not set the invalid SVG attribute height=auto", () => {
+    const html = renderToStaticMarkup(createElement(ChartEmptyFrame));
+    expect(html).not.toMatch(/height="auto"/);
+    expect(html).toContain("h-auto");
+    expect(html).toContain("viewBox");
+  });
 });

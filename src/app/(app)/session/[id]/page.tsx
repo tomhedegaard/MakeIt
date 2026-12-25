@@ -18,6 +18,10 @@ import { getActiveAdaptationForSession } from "@/lib/data/adaptive";
 import { applyAdaptationToSession } from "@/lib/adaptive/apply";
 import { getTodaysReadinessNudge } from "@/lib/data/hrv";
 import { sessionViewport, youthViewer } from "@/lib/design/glas-viewport";
+import { copenhagenTodayIso } from "@/lib/dates/copenhagen";
+import { isStaleSessionDate } from "@/lib/dashboard/pick-today-session";
+import { getTodayCard } from "@/lib/data/dashboard";
+import StaleSessionGate from "./StaleSessionGate";
 
 // The live session is always dark (DESIGN.md): Grafit, and Nord's Nat for
 // MakeIt Ung, which has not moved. The browser chrome follows.
@@ -40,10 +44,13 @@ function Dark({ youth, children }: { youth: boolean; children: React.ReactNode }
 
 export default async function SessionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ resume?: string }>;
 }) {
   const { id } = await params;
+  const { resume } = await searchParams;
   const youth = Boolean(await youthViewer());
 
   if (SUPABASE_ENABLED) {
@@ -51,6 +58,23 @@ export default async function SessionPage({
     if (!member) notFound();
     const session = await getFullSession(id, member.id);
     if (!session) notFound();
+
+    const todayIso = copenhagenTodayIso();
+    const stale =
+      (session.status === "scheduled" || session.status === "active") &&
+      isStaleSessionDate(session.scheduledFor, todayIso);
+    if (stale && resume !== "1") {
+      const todayCard = await getTodayCard(member.id);
+      return (
+        <Dark youth={youth}>
+          <StaleSessionGate
+            session={session}
+            todaySessionId={todayCard?.id ?? null}
+            youth={youth}
+          />
+        </Dark>
+      );
+    }
 
     // Scheduled (not-yet-started) sessions render the read-only
     // preview. The "Start session" button flips status to "active"

@@ -368,6 +368,8 @@
     "protein": "Protein",
     "offPlan": "Heraf uden for planen:",
     "offPlanProtein": "{protein} g protein",
-    "progress": "{consumed} af {target} {unit}"
+    "progress": "{consumed} af {target} {unit}",
+    "noTarget": "Intet dagligt mål for kcal og protein endnu.",
+    "setTarget": "Sæt rammen →"
   }
 }

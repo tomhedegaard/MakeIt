@@ -203,6 +203,9 @@ const BLUR_BUDGET: Record<string, Record<string, number>> = {
   "/session (planlagt)": {
     "app/(app)/session/[id]/SessionPreview.tsx": 2, // topbjælke og bundbjælke
   },
+  "/session (uafsluttet)": {
+    "app/(app)/session/[id]/StaleSessionGate.tsx": 1, // topbjælke
+  },
   "/reps": {
     "app/(app)/reps/page.tsx": 1, // saldoen
     "components/app/MobileTabBar.tsx": 1,

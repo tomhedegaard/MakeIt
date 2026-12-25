@@ -32,12 +32,19 @@ describe("Today surfaces share one session pick", () => {
     );
   });
 
-  it("week strip builds from the shared pick, not a UTC ISO-week clamp", () => {
+  it("week strip loads the current Copenhagen ISO week, not the first 80 historical rows", () => {
     expect(coaching).toContain("buildWeekStrip");
     expect(coaching).toContain("copenhagenTodayIso");
+    expect(coaching).toContain("copenhagenIsoMonday");
+    expect(coaching).toMatch(/gte\("scheduled_for", monday\)/);
+    expect(coaching).toMatch(/lte\("scheduled_for", sunday\)/);
     expect(coaching).not.toMatch(/function todayIso\(/);
-    expect(coaching).not.toMatch(/currentIsoMonday/);
-    expect(coaching).not.toMatch(/gte\("scheduled_for", monday\)/);
+    expect(coaching).not.toMatch(/\.limit\(80\)/);
+  });
+
+  it("dashboard exposes a stale unfinished card separate from today's pick", () => {
+    expect(dashboard).toContain("pickStaleUnfinishedSession");
+    expect(dashboard).toContain("getStaleUnfinishedCard");
   });
 
   it("Today-prose composer still reads getTodaySessionSignal", () => {

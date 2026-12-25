@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildTodayProse } from "./today-prose";
 import {
   pickDashboardTodaySession,
+  pickStaleUnfinishedSession,
   preferSessionForDate,
   todayProseSessionFromPick,
   weekStripPulseIso,
@@ -45,11 +46,15 @@ const TOMTESTY2: TodaySessionCandidate[] = [
   }),
 ];
 
-describe("pickDashboardTodaySession — tomtesty2 mismatch", () => {
-  it("picks the active Dag A, not calendar-today Dag B", () => {
+describe("pickDashboardTodaySession — calendar today wins", () => {
+  it("picks calendar-today Dag B, not yesterday's still-active Dag A", () => {
     const picked = pickDashboardTodaySession(TOMTESTY2, "2026-09-08");
-    expect(picked?.id).toBe("a");
-    expect(picked?.dayLabel).toBe("Dag A — Squat");
+    expect(picked?.id).toBe("b");
+    expect(picked?.dayLabel).toBe("Dag B — Bench");
+
+    const stale = pickStaleUnfinishedSession(TOMTESTY2, "2026-09-08");
+    expect(stale?.id).toBe("a");
+    expect(stale?.dayLabel).toBe("Dag A — Squat");
 
     const prose = todayProseSessionFromPick(picked);
     expect(prose.state).toBe("assigned");
@@ -61,8 +66,7 @@ describe("pickDashboardTodaySession — tomtesty2 mismatch", () => {
       mind: { checkedToday: true },
     });
     expect(model.lines[0]?.key).toBe("sessionAssignedWithLabel");
-    // The row still holds the stored dash; prose normalises it on render.
-    expect(model.lines[0]?.params).toEqual({ label: "Dag A · Squat" });
+    expect(model.lines[0]?.params).toEqual({ label: "Dag B · Bench" });
   });
 
   it("keeps header + card on Dag A on the onboarding calendar day", () => {
@@ -72,6 +76,13 @@ describe("pickDashboardTodaySession — tomtesty2 mismatch", () => {
     const picked = pickDashboardTodaySession(onboard, "2026-09-07");
     expect(picked?.dayLabel).toBe("Dag A — Squat");
     expect(todayProseSessionFromPick(picked).dayLabel).toBe("Dag A — Squat");
+    expect(pickStaleUnfinishedSession(onboard, "2026-09-07")).toBeNull();
+  });
+
+  it("does not treat a months-old active pas as today's session", () => {
+    const picked = pickDashboardTodaySession(TOMTESTY2, "2026-12-25");
+    expect(picked).toBeNull();
+    expect(pickStaleUnfinishedSession(TOMTESTY2, "2026-12-25")?.id).toBe("a");
   });
 
   it("moves to Dag B once the overdue / active pas is closed", () => {
@@ -82,6 +93,7 @@ describe("pickDashboardTodaySession — tomtesty2 mismatch", () => {
     expect(picked?.id).toBe("b");
     expect(picked?.dayLabel).toBe("Dag B — Bench");
     expect(todayProseSessionFromPick(picked).dayLabel).toBe("Dag B — Bench");
+    expect(pickStaleUnfinishedSession(afterA, "2026-09-08")).toBeNull();
   });
 });
 

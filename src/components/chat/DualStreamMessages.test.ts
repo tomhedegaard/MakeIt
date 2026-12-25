@@ -14,7 +14,7 @@ const COPY: DualStreamCopy = {
   motorRole: "Motor",
   motorTitle: "Motor · Adaptive Engine",
   motorSub: "Adaptive Engine · system",
-  propose: "@foreslår",
+  propose: "// HQ",
   voice: "Lydbesked",
 };
 
@@ -69,7 +69,9 @@ describe("DualStreamMessages", () => {
     expect(html).toContain('data-stream-bubble="munk"');
     expect(html).toContain('data-stream-bubble="motor"');
     expect(html).toContain('data-propose="true"');
-    expect(html).toContain("@foreslår");
+    expect(html).toContain("// HQ");
+    expect(html).not.toContain("@foreslår");
+    expect(html).toContain("Let topsæt på squat i dag");
     expect(html).toContain("data-engine-strip");
     expect(html).toContain("Lydbesked");
     expect(html.toLowerCase()).not.toContain("sparkle");

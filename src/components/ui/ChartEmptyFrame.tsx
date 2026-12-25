@@ -40,10 +40,8 @@ export default function ChartEmptyFrame({
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      width="100%"
-      height="auto"
       preserveAspectRatio="xMidYMid meet"
-      className={cn("chart-empty-frame block w-full text-fg", className)}
+      className={cn("chart-empty-frame block w-full h-auto text-fg", className)}
       data-chart-empty="plot"
       aria-hidden
     >

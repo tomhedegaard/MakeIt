@@ -32,16 +32,18 @@ export async function getWeekStrip(memberId: string): Promise<WeekDay[] | null> 
   if (!supabase) return null;
 
   const today = copenhagenTodayIso();
-  // Do not clamp to the current UTC ISO week — that drops an overdue
-  // Dag A and the pulse lands on Bench. Same universe as the Today pick:
-  // dated sessions the member actually has (open + this horizon).
+  const monday = copenhagenIsoMonday();
+  const sunday = isoPlusDays(monday, 6);
+  // Current Copenhagen week only. A leftover from September must not
+  // pull the strip back to Man 07. Stale unfinished sessions are
+  // fetched separately and labelled with their date.
   const { data: sessions } = await supabase
     .from("sessions")
     .select("id, day_label, title, scheduled_for, status")
     .eq("member_id", memberId)
-    .not("scheduled_for", "is", null)
-    .order("scheduled_for", { ascending: true })
-    .limit(80);
+    .gte("scheduled_for", monday)
+    .lte("scheduled_for", sunday)
+    .order("scheduled_for", { ascending: true });
 
   return buildWeekStrip({
     todayIso: today,

@@ -80,6 +80,10 @@ describe("moved surfaces (DESIGN.md)", () => {
     const nav = readFileSync(new URL("../../components/hrv/HrvSubNav.tsx", import.meta.url), "utf8");
     const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
     expect(nav).toMatch(/const seg = isMovedRoute\(pathname\);/);
+    expect(nav).toContain("isHrvTabActive");
+    expect(nav).toContain('data-hrv-tab={link.key}');
+    expect(nav).toContain('href: "/hrv/insights"');
+    expect(nav).toContain('href: "/hrv/learn"');
     expect(nav).toContain('seg ? "seg glass glass-pill');
     // 54 px container, 4 px padding and a 1 px edge leave 44 px tabs.
     expect(css).toMatch(/\.seg \{[^}]*height: 54px;[^}]*padding: 4px;/);

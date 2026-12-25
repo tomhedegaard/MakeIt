@@ -1,6 +1,6 @@
 import MotorGlyph from "@/components/adaptive/MotorGlyph";
 import MunkMark from "@/components/brand/MunkMark";
-import type { StreamMessage } from "@/lib/data/message-streams";
+import { motorDisplayBody, type StreamMessage } from "@/lib/data/message-streams";
 import type { DualStreamCopy } from "./DualStreamMessages";
 import { Mic } from "lucide-react";
 import { ICON } from "@/components/ui/icon";
@@ -13,6 +13,7 @@ export default function DualStreamBubble({
   copy: DualStreamCopy;
 }) {
   const motor = message.stream === "motor";
+  const body = motor ? motorDisplayBody(message.body) : message.body;
   return (
     <li
       data-stream-bubble={message.stream}
@@ -44,9 +45,9 @@ export default function DualStreamBubble({
             ) : null}
           </div>
         ) : null}
-        {message.body ? (
+        {body ? (
           <p className="text-copy whitespace-pre-wrap break-words">
-            {message.body}
+            {body}
           </p>
         ) : null}
       </div>

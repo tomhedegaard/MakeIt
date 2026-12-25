@@ -1,7 +1,13 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
-import { currentIsoMonday } from "@/lib/data/nutrition";
+import {
+  currentIsoMonday,
+  getOrCreateNutritionProfile,
+} from "@/lib/data/nutrition";
 import { copenhagenIsoDate } from "@/lib/data/nutrition-checkin";
+import { copenhagenIsoMonday } from "@/lib/dates/copenhagen";
+import { getMemberCalorieFloor } from "@/lib/data/body";
+import { resolveDailyTargets } from "@/lib/nutrition/plan-macros";
 
 /**
  * Today's calorie + protein intake vs. target.
@@ -11,9 +17,9 @@ import { copenhagenIsoDate } from "@/lib/data/nutrition-checkin";
  *   - planned logs contribute the linked nutrition_meals macros
  *
  * Target comes from this week's active plan; if no plan exists we
- * fall back to the standing nutrition_profiles target so the
- * "Spiste noget andet" flow still has a denominator. Either may be
- * null — the card then shows the consumed number without a goal.
+ * fall back to the standing nutrition_profiles target, then to the
+ * same resolved daily targets the meal planner uses. Either may be
+ * null — the card then shows an honest setup prompt.
  */
 export type DailyIntake = {
   dateIso: string;
@@ -39,13 +45,23 @@ export async function getDailyIntake(memberId: string): Promise<DailyIntake> {
   };
 
   const supabase = await createClient();
-  if (!supabase) return empty;
+  if (!supabase) {
+    const profile = await getOrCreateNutritionProfile(memberId);
+    const floor = await getMemberCalorieFloor(memberId);
+    const resolved = resolveDailyTargets(profile, floor);
+    return {
+      ...empty,
+      targetKcal: resolved.kcal,
+      targetProtein: resolved.proteinG,
+    };
+  }
 
+  const weekStart = copenhagenIsoMonday() || currentIsoMonday();
   const { data: plan } = await supabase
     .from("nutrition_plans")
     .select("daily_kcal, daily_protein_g")
     .eq("member_id", memberId)
-    .eq("week_start", currentIsoMonday())
+    .eq("week_start", weekStart)
     .is("archived_at", null)
     .maybeSingle();
 
@@ -94,14 +110,29 @@ export async function getDailyIntake(memberId: string): Promise<DailyIntake> {
   let targetKcal = plan?.daily_kcal ?? null;
   let targetProtein = plan?.daily_protein_g ?? null;
 
-  if (targetKcal == null && targetProtein == null) {
+  if (targetKcal == null || targetProtein == null) {
     const { data: profile } = await supabase
       .from("nutrition_profiles")
-      .select("daily_kcal_target, daily_protein_g_target")
+      .select("goal, daily_kcal_target, daily_protein_g_target")
       .eq("member_id", memberId)
       .maybeSingle();
-    targetKcal = profile?.daily_kcal_target ?? null;
-    targetProtein = profile?.daily_protein_g_target ?? null;
+    if (profile) {
+      const floor = await getMemberCalorieFloor(memberId);
+      const resolved = resolveDailyTargets(
+        {
+          goal: (profile.goal ?? "maintain") as
+            | "cut"
+            | "recomp"
+            | "mass"
+            | "maintain",
+          dailyKcalTarget: profile.daily_kcal_target,
+          dailyProteinGTarget: profile.daily_protein_g_target,
+        },
+        floor,
+      );
+      targetKcal = targetKcal ?? resolved.kcal;
+      targetProtein = targetProtein ?? resolved.proteinG;
+    }
   }
 
   return {
