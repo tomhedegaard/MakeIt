@@ -193,7 +193,7 @@ export default async function CrewPage() {
       ) : (
       <section className="surface-2 card-bleed overflow-hidden px-5 py-6">
         <SectionHeader eyebrow={t("challengeEmptyEyebrow")} title={t("challengeEmptyTitle")} />
-        <p className="text-fg-dim text-meta max-w-md">{t("challengeEmptyBody")}</p>
+        <p className="text-fg-dim text-meta max-w-prose text-pretty">{t("challengeEmptyBody")}</p>
       </section>
       )}
 
@@ -211,7 +211,7 @@ export default async function CrewPage() {
         {isEmpty ? (
           <div className="surface-2 p-8">
             <div className="font-display text-section mb-2">{t("emptyTitle")}</div>
-            <p className="text-fg-dim text-meta mb-4 max-w-sm">
+            <p className="text-fg-dim text-meta mb-4 max-w-prose text-pretty">
               {t("emptyBody")}
             </p>
             <PostComposer
