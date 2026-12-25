@@ -3,7 +3,7 @@
     "metaTitle": "Privacy Policy — {product}",
     "eyebrow": "Privacy Policy",
     "title": "Hvad vi gemmer.",
-    "introUpdated": "Senest opdateret: september 2026 · Dataansvarlig: ",
+    "introUpdated": "Senest opdateret: december 2026 · Dataansvarlig: ",
     "introCvrFallback": "CVR er endnu ikke offentliggjort — selskabet er under registrering. Kontakt",
     "s01": {
       "eyebrow": "01",
@@ -179,7 +179,7 @@
         },
         "basis": {
           "k": "Retsgrundlag",
-          "v": "Udtrykkeligt samtykke (art. 9, stk. 2, litra a): Mind-onboarding-disclaimeret, og for wearables OAuth hos udbyderen. Der er ikke en separat samtykke-checkbox pr. datakategori i denne version."
+          "v": "Udtrykkeligt samtykke (art. 9, stk. 2, litra a): Sind-onboarding-disclaimeret, og for wearables OAuth hos udbyderen. Der er ikke en separat samtykke-checkbox pr. datakategori i denne version."
         },
         "stop": {
           "k": "Stop",
