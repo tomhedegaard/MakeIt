@@ -20,6 +20,7 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/database.types";
+import { demoEstimateCallAllowed, recordDemoEstimateCall } from "@/lib/data/nutrition-demo-store";
 
 export type RateLimitedAction =
   | "plan_regen"
@@ -72,7 +73,17 @@ export async function checkLimit(
   const limit = LIMITS[action];
   const supabase = await createClient();
   if (!supabase) {
-    // Demo mode — no enforcement.
+    // Demo mode — only the HQ meal estimate is capped, so the sheet
+    // can still fall back to manual entry after 20 demo calls.
+    if (action === "meal_estimate") {
+      const allowed = demoEstimateCallAllowed(memberId);
+      return {
+        allowed,
+        daily: { used: allowed ? 0 : limit.daily, max: limit.daily },
+        weekly: { used: 0, max: limit.weekly },
+        nextAvailableAt: null,
+      };
+    }
     return {
       allowed: true,
       daily: { used: 0, max: limit.daily },
@@ -144,7 +155,10 @@ export async function recordAction(
   metadata?: Record<string, unknown>,
 ): Promise<void> {
   const supabase = await createClient();
-  if (!supabase) return;
+  if (!supabase) {
+    if (action === "meal_estimate") recordDemoEstimateCall(memberId);
+    return;
+  }
   await supabase.from("member_action_logs").insert({
     member_id: memberId,
     action,

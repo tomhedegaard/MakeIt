@@ -222,7 +222,7 @@ export default function OffPlanLogButton({
         <SheetContent title={t("title")} description={estimateEnabled ? t("intro") : t("introManual")}>
           <div data-offplan-step={step} className="space-y-5">
             {notice ? (
-              <p role="status" className="border hairline bg-bg-3 px-4 py-3 text-meta text-fg-body">
+              <p role="status" className="rounded-tile bg-bg-3 px-4 py-3 text-meta text-fg-body">
                 {t(notice)}
               </p>
             ) : null}
@@ -262,7 +262,7 @@ export default function OffPlanLogButton({
             {step === "photo" && photoUrl ? (
               <div className="space-y-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
-                <img src={photoUrl} alt="" className="block max-h-72 w-full object-cover" />
+                <img src={photoUrl} alt="" className="block max-h-72 w-full rounded-tile object-cover" />
                 <label className="block space-y-1.5">
                   <span className="text-meta">{t("photoNoteLabel")}</span>
                   <input
@@ -346,7 +346,7 @@ export default function OffPlanLogButton({
                   {questions.map((q, i) => (
                     <li key={q.id} className="space-y-2">
                       <p className="flex items-start gap-2 text-copy">
-                        <span className="inline-flex size-6 shrink-0 items-center justify-center bg-fg text-micro text-bg">
+                        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-fg text-micro text-bg">
                           {i + 1}
                         </span>
                         <span>
@@ -362,7 +362,7 @@ export default function OffPlanLogButton({
                             aria-pressed={answers[q.id] === o}
                             onClick={() => setAnswers((a) => ({ ...a, [q.id]: o }))}
                             className={cn(
-                              "rounded-control border px-2.5 py-1.5 text-micro",
+                              "min-h-11 rounded-full border px-4 py-2 text-meta",
                               answers[q.id] === o ? "border-fg bg-fg text-bg" : "border-line-strong text-fg",
                             )}
                           >
@@ -396,7 +396,7 @@ export default function OffPlanLogButton({
                 </div>
 
                 <div>
-                  {hideNumbers ? null : <p className="font-display text-title numeric">{kcalLine(shown)}</p>}
+                  {hideNumbers ? null : <p className="font-display text-section numeric">{kcalLine(shown)}</p>}
                   <dl className="mt-3 grid grid-cols-3 gap-2">
                     {(
                       [
@@ -405,7 +405,7 @@ export default function OffPlanLogButton({
                         ["fat", shown.totals.fatG],
                       ] as const
                     ).map(([k, g]) => (
-                      <div key={k} className="border hairline px-3 py-2">
+                      <div key={k} className="rounded-tile bg-bg-3 px-3 py-2">
                         <dt className="text-micro text-fg-dim">{t(k)}</dt>
                         <dd className="text-card numeric">{t("grams", { g: nf.format(g) })}</dd>
                       </div>
@@ -610,14 +610,14 @@ function MarkedPhoto({ src, questions }: { src: string; questions: MealQuestion[
   return (
     <div className="relative">
       {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
-      <img src={src} alt="" className="block w-full" />
+      <img src={src} alt="" className="block w-full rounded-tile" />
       {questions.map((q, i) =>
         q.box ? (
           <span
             key={q.id}
             aria-hidden
             data-question-marker={q.id}
-            className="absolute border-2 border-bg outline outline-1 outline-fg"
+            className="absolute rounded-tile border-2 border-bg outline outline-1 outline-fg"
             style={{
               left: `${q.box.x * 100}%`,
               top: `${q.box.y * 100}%`,
@@ -625,7 +625,7 @@ function MarkedPhoto({ src, questions }: { src: string; questions: MealQuestion[
               height: `${q.box.h * 100}%`,
             }}
           >
-            <span className="absolute -left-0.5 -top-0.5 inline-flex size-6 items-center justify-center bg-fg text-micro text-bg">
+            <span className="absolute -left-0.5 -top-0.5 inline-flex size-6 items-center justify-center rounded-full bg-fg text-micro text-bg">
               {i + 1}
             </span>
           </span>
