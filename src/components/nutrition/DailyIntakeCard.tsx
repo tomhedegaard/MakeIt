@@ -3,16 +3,17 @@ import { intlLocaleTag } from "@/i18n/config";
 import { formatNumber } from "@/lib/utils";
 import Progress from "@/components/ui/Progress";
 import ProgressArc from "@/components/ui/ProgressArc";
+import Link from "next/link";
 import type { DailyIntake } from "@/lib/data/nutrition-intake";
 
 type T = Awaited<ReturnType<typeof getTranslations<"Nutrition.intake">>>;
 
 /**
  * Today's intake vs. target — calories + protein, each with the shared
- * mos progress bar. Fed by getDailyIntake(). When no target exists (no
- * plan, no profile target) the bar is omitted and only the consumed
- * number shows. The off-plan portion of the total is called out so
- * the member sees how much came from "Spiste noget andet" logs.
+ * mos progress bar. Fed by getDailyIntake(). When no target exists the
+ * arc stays an empty track and the card asks the member to set a ramme.
+ * The off-plan portion of the total is called out so the member sees
+ * how much came from "Spiste noget andet" logs.
  */
 export default async function DailyIntakeCard({
   intake,
@@ -56,6 +57,15 @@ export default async function DailyIntakeCard({
         </ProgressArc>
       )}
       <Metric t={t} fmt={fmt} label={t("protein")} unit="g" consumed={consumedProtein} target={targetProtein} />
+
+      {!targetKcal && !targetProtein ? (
+        <p className="mt-4 text-meta text-fg-dim">
+          {t("noTarget")}{" "}
+          <Link href="/nutrition/setup" className="underline underline-offset-2">
+            {t("setTarget")}
+          </Link>
+        </p>
+      ) : null}
 
       {offPlanKcal > 0 && !hideNumbers ? (
         <p className="text-meta text-fg-dim mt-4">

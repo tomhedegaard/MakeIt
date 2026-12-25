@@ -2,6 +2,7 @@ import { copenhagenTodayIso } from "@/lib/dates/copenhagen";
 import {
   isOpenSessionStatus,
   pickDashboardTodaySession,
+  pickStaleUnfinishedSession,
   todayProseSessionFromPick,
   type TodaySessionCandidate,
 } from "@/lib/dashboard/pick-today-session";
@@ -26,6 +27,7 @@ export type TodayCard = {
   estimatedMinutes: number;
   exerciseCount: number;
   setCount: number;
+  scheduledFor: string | null;
   exercises: { name: string; setCount: number; slug: string | null }[];
 };
 
@@ -116,6 +118,7 @@ function mapSessionRowToCard(data: SessionRow): TodayCard {
     estimatedMinutes: data.estimated_minutes ?? 0,
     exerciseCount: exercises.length,
     setCount,
+    scheduledFor: data.scheduled_for,
     exercises: exercises.map((e) => {
       const lib = Array.isArray(e.library) ? e.library[0] ?? null : e.library;
       return {
@@ -211,6 +214,26 @@ export async function getTodayCard(
   }
 
   const row = resolved.rows.find((r) => r.id === resolved.picked?.id);
+  if (!row) return null;
+  return mapSessionRowToCard(row);
+}
+
+/**
+ * Unfinished pas from a previous Copenhagen day. I dag and Træn
+ * surface this with its date instead of treating it as today's workout.
+ */
+export async function getStaleUnfinishedCard(
+  memberId: string,
+  now: Date = new Date(),
+): Promise<TodayCard | null> {
+  const loaded = await loadTodayPickRows(memberId, now);
+  if (!loaded) return null;
+  const stale = pickStaleUnfinishedSession(
+    loaded.rows.map(toCandidate),
+    loaded.today,
+  );
+  if (!stale || !isOpenSessionStatus(stale.status)) return null;
+  const row = loaded.rows.find((r) => r.id === stale.id);
   if (!row) return null;
   return mapSessionRowToCard(row);
 }

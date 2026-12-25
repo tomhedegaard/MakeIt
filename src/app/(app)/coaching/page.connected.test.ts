@@ -26,4 +26,10 @@ describe("coaching connected first-run", () => {
   it("disables Start Program when the catalog row has no days", () => {
     expect(page).toContain("hasDays={p.dayCount > 0}");
   });
+
+  it("labels the current week with month and surfaces a stale unfinished pas", () => {
+    expect(page).toContain("formatWeekRange");
+    expect(page).toContain("getStaleUnfinishedCard");
+    expect(page).toContain('data-coaching="unfinished"');
+  });
 });

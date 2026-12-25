@@ -26,10 +26,29 @@ export function streamFor(
   const handle = (message.senderHandle ?? "").toLowerCase();
   if (handle === "motor" || handle === "adaptive") return "motor";
   const body = message.body ?? "";
-  if (body.startsWith("@foreslår") || body.startsWith("@propose")) {
+  if (isMotorProposeBody(body)) {
     return "motor";
   }
   return "munk";
+}
+
+const PROPOSE_PREFIX = /^@(foreslår|propose)\s*:?\s*/i;
+
+/** Stored engine rows may still start with the internal @propose token. */
+export function isMotorProposeBody(body: string | null | undefined): boolean {
+  return PROPOSE_PREFIX.test(body ?? "");
+}
+
+/**
+ * Member-facing HQ copy: drop the internal @foreslår / @propose token
+ * so the bubble reads as a sentence, not a malformed handle.
+ */
+export function motorDisplayBody(body: string | null | undefined): string | null {
+  if (body == null) return null;
+  const stripped = body.replace(PROPOSE_PREFIX, "").trim();
+  if (!stripped) return null;
+  if (stripped === body.trim()) return body;
+  return stripped.charAt(0).toLocaleUpperCase("da-DK") + stripped.slice(1);
 }
 
 export function splitByStream(messages: StreamMessage[]): {
@@ -126,7 +145,7 @@ export function demoDualStream(now = new Date()): {
         stream: "motor",
         propose: true,
         kind: "text",
-        body: "@foreslår: let topsæt på squat i dag, nattens HRV ligger under båndet.",
+        body: "Let topsæt på squat i dag, nattens HRV ligger under båndet.",
       },
       now,
       120,
@@ -140,7 +159,7 @@ export function demoDualStream(now = new Date()): {
         stream: "motor",
         propose: true,
         kind: "text",
-        body: "@foreslår: behold original volume. Kun topsæt −10%.",
+        body: "Behold original volume. Kun topsæt −10%.",
       },
       now,
       118,

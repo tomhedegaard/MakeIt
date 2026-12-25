@@ -9,12 +9,14 @@ import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import type { ReadinessBucket } from "@/lib/hrv/types";
 import {
   getTodayCard,
+  getStaleUnfinishedCard,
   getUpcomingSessions,
   getRecentFeed,
   getMemberStats,
   type TodayCard,
   type CrewItem,
 } from "@/lib/data/dashboard";
+import { getActiveProgram } from "@/lib/data/coaching";
 import { getMyFormChecks } from "@/lib/data/me";
 import { getLatestUnseenPromotion } from "@/lib/data/tier-events";
 import TierBanner from "@/components/app/TierBanner";
@@ -39,6 +41,7 @@ import PageTitle from "@/components/ui/PageTitle";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Avatar from "@/components/ui/Avatar";
 import KeepOriginal from "@/components/dashboard/KeepOriginal";
+import UnfinishedSessionCard from "@/components/dashboard/UnfinishedSessionCard";
 import MorningSignal from "@/components/dashboard/MorningSignal";
 import AdaptiveReasonStrip from "@/components/adaptive/AdaptiveReasonStrip";
 import ConnectDotsStream from "@/components/dashboard/ConnectDotsStream";
@@ -106,6 +109,7 @@ function todayCardFromMock(t: Translator): TodayCard {
     estimatedMinutes: TODAY_SESSION.estimatedMinutes,
     exerciseCount: TODAY_SESSION.exercises.length,
     setCount: totalSets(TODAY_SESSION),
+    scheduledFor: null,
     exercises: TODAY_SESSION.exercises.map((ex) => ({
       name: ex.name,
       setCount: ex.sets.length,
@@ -175,6 +179,8 @@ export default async function TodayPage() {
   // dashboard queries exactly as before (null → surface fallbacks).
   const [
     todayDb,
+    staleDb,
+    activeProgramDb,
     upcomingDb,
     feedDb,
     statsDb,
@@ -189,6 +195,8 @@ export default async function TodayPage() {
     body,
   ] = await Promise.all([
     connected ? getTodayCard(member.id) : null,
+    connected ? getStaleUnfinishedCard(member.id) : null,
+    connected ? getActiveProgram(member.id) : null,
     connected ? getUpcomingSessions(member.id, 3) : null,
     connected ? getRecentFeed(3) : null,
     connected ? getMemberStats(member.id) : null,
@@ -232,8 +240,17 @@ export default async function TodayPage() {
     ? {
         ...todayRaw,
         title: localizeGeneratedTitle(todayRaw.title, t),
+        programCode: activeProgramDb?.code ?? todayRaw.programCode,
+        programName: activeProgramDb?.name ?? todayRaw.programName ?? todayRaw.programCode,
+        week: activeProgramDb?.currentWeek ?? todayRaw.week,
       }
     : todayRaw;
+  const stale = staleDb
+    ? {
+        ...staleDb,
+        title: localizeGeneratedTitle(staleDb.title, t),
+      }
+    : null;
   const upcomingRaw = upcomingForSurface({ connected, fromDb: upcomingDb });
   const upcoming = upcomingRaw
     ? upcomingRaw.map((row) => ({
@@ -325,7 +342,7 @@ export default async function TodayPage() {
 
           <div className="px-5 pt-3 pb-4">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="eyebrow eyebrow-domain">{t("todaySession.eyebrow", { programCode: today.programCode, week: today.week })}</span>
+              <span className="eyebrow eyebrow-domain">{t("todaySession.eyebrow", { programName: today.programName ?? today.programCode, week: today.week })}</span>
               {today.isDeload ? (
                 <span className="chip ml-auto numeric text-micro px-2 py-0.5">
                   {t("todaySession.deload")}
@@ -412,6 +429,11 @@ export default async function TodayPage() {
           actionLabel={t("todaySession.emptyCta")}
         />
       )}
+      {stale ? (
+        <div className="mt-3">
+          <UnfinishedSessionCard session={stale} />
+        </div>
+      ) : null}
       </div>
 
       {/* 3. morningSignal */}
@@ -478,7 +500,7 @@ export default async function TodayPage() {
           </ul>
         ) : (
           <div className="surface-2 p-6 text-meta text-fg-dim max-md:-mx-1.5">
-            {t("upcoming.empty")}
+            {stale ? t("upcoming.emptyWithUnfinished") : t("upcoming.empty")}
           </div>
         )}
       </section>

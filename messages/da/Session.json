@@ -90,6 +90,14 @@
     "summary": "{exerciseCount} øvelser · {setCount} sæt",
     "start": "Start sessionen"
   },
+  "stale": {
+    "back": "Tilbage",
+    "eyebrow": "Uafsluttet pas",
+    "body": "Dette pas er fra {date}. Det er ikke et nyt pas for i dag. Du kan fortsætte, hvor du slap, eller lægge det til side.",
+    "resume": "Fortsæt passet →",
+    "startFresh": "Start forfra i dag",
+    "unknownDate": "en tidligere dag"
+  },
   "sheet": {
     "fallbackTitle": "Panel"
   },
