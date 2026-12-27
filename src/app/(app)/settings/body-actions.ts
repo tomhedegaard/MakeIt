@@ -77,3 +77,23 @@ export async function saveBodyAction(input: BodyInput): Promise<{ ok: true } | {
   revalidatePath("/nutrition");
   return { ok: true };
 }
+
+/**
+ * "Vis tal" on Mad: the one-tap opt-in to calories and weight. Turning
+ * them off again is in Indstillinger (saveBodyAction).
+ */
+export async function showNumbersAction(): Promise<void> {
+  if (!SUPABASE_ENABLED) return;
+  const supabase = await createClient();
+  if (!supabase) return;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return;
+  await supabase
+    .from("member_body")
+    .upsert({ member_id: user.id, hide_numbers: false, updated_at: new Date().toISOString() });
+  revalidatePath("/settings");
+  revalidatePath("/dashboard");
+  revalidatePath("/nutrition");
+}

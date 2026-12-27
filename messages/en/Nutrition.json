@@ -5,6 +5,8 @@
     "title": "Fuel.",
     "intro": "HQ lays out the week's meals inside the brand frame. Olive oil and butter, not rapeseed oil. Skyr and cottage cheese, not protein bars. Whole foods.",
     "shoppingLink": "Shopping list",
+    "numbersHidden": "You see Food without calories and weight. You can change it again under Body in your settings.",
+    "showNumbers": "Show numbers",
     "preferencesLink": "Settings",
     "kcalAdjustEyebrow": "Auto-adjust",
     "kcalAdjustBody": "We've adjusted your daily calorie target <strong>{sign}{delta} kcal</strong>{reason}. Based on your weight trend over the last 14 days.",
