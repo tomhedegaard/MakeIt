@@ -21,14 +21,22 @@ export type MemberBody = {
   hideNumbers: boolean;
 };
 
+/**
+ * A member with no row yet: Mad without calories and weight. Numbers are
+ * an opt-in (one tap on Mad, or Indstillinger). Members from before
+ * migration 0076 got a row that keeps the numbers they already saw.
+ */
 export const EMPTY_BODY: MemberBody = {
   heightCm: null,
   birthYear: null,
   sex: null,
   pejlemaerkeKg: null,
   showWeightCard: false,
-  hideNumbers: false,
+  hideNumbers: true,
 };
+
+/** Demo mode shows the numbers, so the estimate and plan features can be seen. */
+const DEMO_BODY: MemberBody = { ...EMPTY_BODY, hideNumbers: false };
 
 type BodyRow = {
   height_cm: number | null;
@@ -52,7 +60,7 @@ function fromRow(row: BodyRow | null): MemberBody {
 }
 
 export async function getMemberBody(memberId: string): Promise<MemberBody> {
-  if (!SUPABASE_ENABLED) return EMPTY_BODY;
+  if (!SUPABASE_ENABLED) return DEMO_BODY;
   const supabase = await createClient();
   if (!supabase) return EMPTY_BODY;
   const { data } = await supabase

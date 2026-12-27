@@ -34,6 +34,7 @@ import DailyIntakeCard from "@/components/nutrition/DailyIntakeCard";
 import OffPlanLogButton from "./OffPlanLogButton";
 import { getMemberBody } from "@/lib/data/body";
 import { isMealEstimateEnabled } from "./actions";
+import { showNumbersAction } from "../settings/body-actions";
 import { getDailyCheckIn } from "@/lib/data/nutrition-checkin";
 import { getDailyIntake } from "@/lib/data/nutrition-intake";
 import { isNutritionProfileFresh } from "@/lib/nutrition/profile-fresh";
@@ -153,6 +154,15 @@ export default async function NutritionPage({
       {plan?.generator === "mock" ? <FallbackPlanBanner t={t} /> : null}
 
       <DailyCheckInCard checkin={checkin} hideNumbers={hide} />
+
+      {hide ? (
+        <form action={showNumbersAction} data-numbers-optin className="flex flex-wrap items-center gap-x-4 gap-y-2 text-meta text-fg-dim">
+          <span>{t("page.numbersHidden")}</span>
+          <button type="submit" className="btn btn-ghost btn-sm">
+            {t("page.showNumbers")}
+          </button>
+        </form>
+      ) : null}
 
       {/* Today's intake and the weigh-in share one card, so the plan starts sooner. */}
       {/* The page's one glass card (DESIGN.md, The Glass Rule). */}

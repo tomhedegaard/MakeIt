@@ -5,6 +5,8 @@
     "title": "Brændstof.",
     "intro": "HQ lægger ugens måltider inden for brand-rammen. Olivenolie og smør, ikke rapsolie. Skyr og hytteost, ikke proteinbarer. Hele varer.",
     "shoppingLink": "Indkøbsliste",
+    "numbersHidden": "Du ser Mad uden kalorier og vægt. Det kan ændres igen under Krop i dine indstillinger.",
+    "showNumbers": "Vis tal",
     "preferencesLink": "Indstillinger",
     "kcalAdjustEyebrow": "Auto-justering",
     "kcalAdjustBody": "Vi har justeret dit daglige kalorie-mål <strong>{sign}{delta} kcal</strong>{reason}. Trækker på din vægt-trend over de seneste 14 dage.",
