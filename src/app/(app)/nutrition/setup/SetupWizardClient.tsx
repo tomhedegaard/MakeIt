@@ -15,7 +15,7 @@ import PlanGenerationOverlay from "@/components/nutrition/PlanGenerationOverlay"
  * never lit up).
  *
  * One form submit at the end. The action handles save + plan
- * generation + redirect; we just collect the four inputs.
+ * generation + redirect; we just collect the three choices (and an optional bodyweight).
  */
 type Goal = "cut" | "recomp" | "maintain" | "mass";
 type Diet = "omnivore" | "pescatarian" | "vegetarian" | "vegan";
@@ -39,24 +39,56 @@ export default function SetupWizardClient() {
         title={t("goalTitle")}
         sub={t("goalSub")}
       >
-        <Grid>
-          {(
-            [
-              { id: "cut",      title: t("goalCutTitle"),      sub: t("goalCutSub") },
-              { id: "recomp",   title: t("goalRecompTitle"),   sub: t("goalRecompSub") },
-              { id: "maintain", title: t("goalMaintainTitle"), sub: t("goalMaintainSub") },
-              { id: "mass",     title: t("goalMassTitle"),     sub: t("goalMassSub") },
-            ] as { id: Goal; title: string; sub: string }[]
-          ).map((o) => (
-            <Choice
-              key={o.id}
-              checked={goal === o.id}
-              onCheck={() => setGoal(o.id)}
-              title={o.title}
-              sub={o.sub}
-            />
-          ))}
-        </Grid>
+        <Choice
+          checked={goal === "maintain"}
+          onCheck={() => setGoal("maintain")}
+          title={t("goalMaintainTitle")}
+          sub={t("goalMaintainSub")}
+        />
+        {/* Weight direction and bodyweight are an opt-in, never a requirement. */}
+        <details className="mt-4">
+          <summary className="cursor-pointer text-meta text-fg-dim touch-app py-2">
+            {t("weightGoalToggle")}
+          </summary>
+          <p className="text-meta text-fg-dim mt-2 mb-4 max-w-lg">{t("weightGoalSub")}</p>
+          <Grid>
+            {(
+              [
+                { id: "cut",    title: t("goalCutTitle"),    sub: t("goalCutSub") },
+                { id: "recomp", title: t("goalRecompTitle"), sub: t("goalRecompSub") },
+                { id: "mass",   title: t("goalMassTitle"),   sub: t("goalMassSub") },
+              ] as { id: Goal; title: string; sub: string }[]
+            ).map((o) => (
+              <Choice
+                key={o.id}
+                checked={goal === o.id}
+                onCheck={() => setGoal(o.id)}
+                title={o.title}
+                sub={o.sub}
+              />
+            ))}
+          </Grid>
+          <label className="block max-w-xs mt-5">
+            <span className="eyebrow block mb-2">{t("weightFieldLabel")}</span>
+            <div className="relative">
+              <input
+                type="number"
+                name="kg"
+                min="35"
+                max="250"
+                step="0.1"
+                inputMode="decimal"
+                placeholder="-"
+                className="field text-section numeric pr-12"
+                autoComplete="off"
+              />
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-micro text-fg-faint">
+                kg
+              </span>
+            </div>
+          </label>
+          <p className="mt-3 text-meta text-fg-faint">{t("weightSub")}</p>
+        </details>
       </Section>
 
       <Section
@@ -106,36 +138,6 @@ export default function SetupWizardClient() {
             />
           ))}
         </Grid>
-      </Section>
-
-      <Section
-        num="04"
-        title={t("weightTitle")}
-        sub={t("weightSub")}
-      >
-        <label className="block max-w-xs">
-          <span className="eyebrow block mb-2">{t("weightFieldLabel")}</span>
-          <div className="relative">
-            <input
-              type="number"
-              name="kg"
-              required
-              min="35"
-              max="250"
-              step="0.1"
-              inputMode="decimal"
-              placeholder="-"
-              className="field text-section numeric pr-12"
-              autoComplete="off"
-            />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-micro text-fg-faint">
-              kg
-            </span>
-          </div>
-        </label>
-        <p className="mt-3 text-meta text-fg-faint">
-          {t("weightTiming")}
-        </p>
       </Section>
 
       <div className="border-t hairline pt-6 flex flex-wrap items-center gap-4">

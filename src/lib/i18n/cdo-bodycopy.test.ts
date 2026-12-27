@@ -201,7 +201,7 @@ describe("CDO DA/EN bodycopy — Nutrition setup", () => {
     const en = enNutrition.setup as Record<string, string>;
     expect(da.goalCutTitle).toBe("Fedttab");
     expect(da.goalRecompTitle).toBe("Ombygning");
-    expect(da.goalMaintainTitle).toBe("Hold");
+    expect(da.goalMaintainTitle).toBe("Spis nok og godt");
     expect(da.goalMassTitle).toBe("Masse");
     expect(da.dietOmnivoreTitle).toBe("Alt");
     expect(da.dietPescatarianTitle).toBe("Fisk + plante");
@@ -209,7 +209,7 @@ describe("CDO DA/EN bodycopy — Nutrition setup", () => {
     expect(da.dietVeganTitle).toBe("Veganer");
     expect(en.goalCutTitle).toBe("Cut");
     expect(en.goalRecompTitle).toBe("Recomp");
-    expect(en.goalMaintainTitle).toBe("Maintain");
+    expect(en.goalMaintainTitle).toBe("Eat enough and well");
     expect(en.goalMassTitle).toBe("Mass");
     expect(en.dietOmnivoreTitle).toBe("Omnivore");
     const daBlob = allStrings(daNutrition.setup).join("\n");

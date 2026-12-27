@@ -26,7 +26,6 @@ vi.mock("@/lib/data/nutrition-estimate-claude", () => ({
   estimateMeal: (...args: unknown[]) => estimateMeal(...args),
 }));
 vi.mock("@/lib/data/nutrition", () => ({
-  attachLogGrade: vi.fn(),
   createLog: (...args: unknown[]) => createLog(...args),
   currentIsoMonday: vi.fn(),
   generatePlan: vi.fn(),
@@ -34,7 +33,6 @@ vi.mock("@/lib/data/nutrition", () => ({
   saveNutritionProfile: vi.fn(),
   swapMeal: vi.fn(),
 }));
-vi.mock("@/lib/data/nutrition-photo-claude", () => ({ gradeMealPhoto: vi.fn() }));
 vi.mock("@/lib/data/nutrition-planner-claude", () => ({ generatePlanWithClaude: vi.fn() }));
 vi.mock("@/lib/data/rate-limits", () => ({
   checkLimit: (...args: unknown[]) => checkLimit(...args),

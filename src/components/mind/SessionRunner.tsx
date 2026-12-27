@@ -88,6 +88,7 @@ export default function SessionRunner({
             pattern: visualPattern.replace(/_/g, " "),
           })}
         </p>
+        <p className="text-fg-dim text-meta" data-stop-note>{t("stopNote")}</p>
         <div className="pt-2">
           {completed ? (
             <span className="inline-flex items-center gap-2 text-meta text-fg-dim">

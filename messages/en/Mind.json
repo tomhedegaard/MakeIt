@@ -351,6 +351,7 @@
   "runner": {
     "eyebrow": "Today's session",
     "meta": "{minutes} min · {pattern}",
+    "stopNote": "The exercise can bring up unease or discomfort. You can always stop.",
     "done": "✓ Completed today. Move on.",
     "start": "Start session →",
     "overlayEyebrow": "Mind · session",

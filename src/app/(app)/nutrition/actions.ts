@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import {
-  attachLogGrade,
   createLog,
   currentIsoMonday,
   generatePlan,
@@ -19,7 +18,6 @@ import {
   type MealSlot,
   type NutritionGoal,
 } from "@/lib/data/nutrition";
-import { gradeMealPhoto } from "@/lib/data/nutrition-photo-claude";
 import { estimateMeal, identifyMeal, type MealAnswer, type MealInput } from "@/lib/data/nutrition-estimate-claude";
 import { demoEstimateMeal, demoIdentifyMeal } from "@/lib/data/nutrition-estimate-demo";
 import { ApprovedSchema, mealEstimateEnabled, type IdentifyResult, type MealEstimate } from "@/lib/data/nutrition-estimate";
@@ -357,8 +355,6 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
 
   // Upload photo if present
   let photoPath: string | null = null;
-  let photoBytes: Buffer | null = null;
-  let photoMime: string | null = null;
   if (photo instanceof File && photo.size > 0) {
     const supabase = await createClient();
     if (supabase) {
@@ -371,11 +367,7 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
           contentType: photo.type || "image/jpeg",
           upsert: false,
         });
-      if (!error) {
-        photoPath = path;
-        photoBytes = buf;
-        photoMime = photo.type || "image/jpeg";
-      }
+      if (!error) photoPath = path;
     }
   }
 
@@ -387,7 +379,7 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
     await createClient(),
   );
 
-  const log = await createLog({
+  await createLog({
     memberId: member.id,
     mealId,
     loggedForDate,
@@ -398,31 +390,6 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
   });
 
   const streakMilestone = await tracker.after();
-
-  // Background-grade the photo if we have one and a planned meal to compare to.
-  if (log && photoBytes && photoMime && mealId) {
-    try {
-      const supabase = await createClient();
-      if (supabase) {
-        const { data: meal } = await supabase
-          .from("nutrition_meals")
-          .select("title, description, ingredients")
-          .eq("id", mealId)
-          .single();
-        if (meal) {
-          const grade = await gradeMealPhoto({
-            photoBase64: photoBytes.toString("base64"),
-            mimeType: photoMime,
-            plannedTitle: meal.title,
-            plannedIngredients: (meal.ingredients ?? []) as Array<{ name: string }>,
-          });
-          if (grade) await attachLogGrade(log.id, grade);
-        }
-      }
-    } catch (err) {
-      console.warn("[logMealAction] grading failed:", err);
-    }
-  }
 
   revalidatePath("/nutrition");
   revalidatePath("/dashboard");
