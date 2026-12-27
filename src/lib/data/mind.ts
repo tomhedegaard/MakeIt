@@ -386,9 +386,9 @@ export async function submitJournalEntry(
   // treated as clean. Users never see a raw AI error.
   const claudeVerdict = await moderateJournalText(trimmedBody);
   const moderation_status: "clean" | "flagged" | "crisis" =
-    combineModerationVerdicts(flag.isCrisis, claudeVerdict);
+    combineModerationVerdicts(flag.isCrisis, claudeVerdict, flag.eatingConcern);
   const moderation_reason_pieces: string[] = [];
-  if (flag.isCrisis) moderation_reason_pieces.push(`keyword:${flag.categories.join(",")}`);
+  if (flag.categories.length > 0) moderation_reason_pieces.push(`keyword:${flag.categories.join(",")}`);
   if (claudeVerdict) {
     moderation_reason_pieces.push(
       `claude:${claudeVerdict.status}:${claudeVerdict.categories.join(",")}`,

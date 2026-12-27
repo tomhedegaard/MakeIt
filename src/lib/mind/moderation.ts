@@ -21,15 +21,17 @@ export type ClaudeVerdictLike = {
  * Resolve a final moderation status.
  *
  * Conservative: keyword crisis wins; Claude-null is flagged (Livslinien
- * modal still surfaces); any Claude flag wins over clean.
+ * modal still surfaces); any Claude flag wins over clean. A keyword
+ * concern (eating-disorder language) is at least flagged, never clean.
  */
 export function combineModerationVerdicts(
   keywordIsCrisis: boolean,
   claude: ClaudeVerdictLike,
+  keywordIsConcern = false,
 ): CombinedModerationStatus {
   if (keywordIsCrisis) return "crisis";
-  if (!claude) return "flagged";
-  if (claude.status === "crisis") return "crisis";
+  if (claude?.status === "crisis") return "crisis";
+  if (!claude || keywordIsConcern) return "flagged";
   if (claude.status === "flagged") return "flagged";
   return "clean";
 }

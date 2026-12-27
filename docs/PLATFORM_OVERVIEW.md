@@ -175,7 +175,6 @@ Idempotens sikres i skemaet (fx `UNIQUE (member_id, for_date)` på
 | `hrv-alert-detect` | 06:00 dagligt |
 | `coach-digest` · `coach-quality-score` | 06:00 mandag |
 | `buddy-streak-weekly` · `buddy-mental-weekly-checkin` | 07:00 mandag |
-| `streak-milestone-nudge` | 15:00 dagligt |
 | `mind-check-nudge` | 18:00 dagligt |
 | `hrv-weekly-insights` · `mental-weekly-insights` | 18:00 søndag |
 | `buddy-rematch-weekly` | 19:00 søndag |

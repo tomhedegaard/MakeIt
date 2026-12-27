@@ -56,3 +56,17 @@ describe("claudeNullReasonFragment", () => {
     expect(claudeNullReasonFragment()).toBe("claude:null");
   });
 });
+
+describe("combineModerationVerdicts: keyword concern", () => {
+  it("lifts a clean Claude verdict to flagged, never to crisis", () => {
+    expect(
+      combineModerationVerdicts(false, { status: "clean", categories: [] }, true),
+    ).toBe("flagged");
+  });
+
+  it("lets a Claude crisis verdict win over the concern", () => {
+    expect(
+      combineModerationVerdicts(false, { status: "crisis", categories: ["eating"] }, true),
+    ).toBe("crisis");
+  });
+});

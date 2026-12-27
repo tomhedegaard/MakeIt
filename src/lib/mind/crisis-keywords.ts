@@ -11,11 +11,15 @@
  *   suicidal  — suicidal ideation
  *   severe    — severe distress / hopelessness without specific intent
  *   substance — substance crisis
+ *   eating    — disordered eating or compulsive exercise. A concern, not
+ *               a crisis: it surfaces the resources (with the eating
+ *               disorder helpline) but never sets isCrisis, so it does
+ *               not trigger the crisis-only paths (guardian notice).
  *
  * Hardened in MH-9 with Claude moderation; this layer is the fast path.
  */
 
-export type CrisisCategory = "self_harm" | "suicidal" | "severe" | "substance";
+export type CrisisCategory = "self_harm" | "suicidal" | "severe" | "substance" | "eating";
 
 interface KeywordRule {
   category: CrisisCategory;
@@ -59,10 +63,24 @@ const RULES: KeywordRule[] = [
   rule("substance", [
     "overdose", "overdosering", "drikker mig fuld hver dag",
   ]),
+  // Disordered eating and compulsive exercise — Danish + English.
+  // Specific phrases only: "spiste for meget" is a normal day.
+  rule("eating", [
+    "spiseforstyr[a-z]*", "anoreksi[a-z]*", "bulimi[a-z]*",
+    "kaster op efter", "kastet op efter", "kastede op efter",
+    "fingre(?:ne)? i halsen", "fingeren i halsen",
+    "sulter? mig selv", "tør ikke spise", "fortjener ikke at spise",
+    "afføringsmid[a-z]*", "hader min krop",
+    "træner? maden væk", "straffer? mig selv med træning",
+    "eating disorder", "anorexia", "bulimia", "purging",
+    "starv(?:e|ing) myself", "make myself throw up", "hate my body",
+  ]),
 ];
 
 export interface CrisisFlag {
   isCrisis: boolean;
+  /** Eating-disorder language: show help, but it is not a crisis. */
+  eatingConcern: boolean;
   categories: CrisisCategory[];
   matches: string[];
 }
@@ -85,8 +103,10 @@ export function detectCrisisKeywords(text: string): CrisisFlag {
     }
   }
 
+  const eatingConcern = categories.has("eating");
   return {
-    isCrisis: categories.size > 0,
+    isCrisis: categories.size > (eatingConcern ? 1 : 0),
+    eatingConcern,
     categories: Array.from(categories),
     matches,
   };
