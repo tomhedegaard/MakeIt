@@ -19,11 +19,14 @@ export default function MentalResourcesModal({
   open,
   onClose,
   guardianNotified = false,
+  eatingHelp = false,
 }: {
   open: boolean;
   onClose: () => void;
   /** MakeIt Ung: the guardian has been told (spec afsnit 5). */
   guardianNotified?: boolean;
+  /** The entry had eating-disorder language: add that helpline. */
+  eatingHelp?: boolean;
 }) {
   const t = useTranslations("Mind.safety");
   // Radix Dialog (ui/Modal): focus is trapped, Escape closes, and the
@@ -41,6 +44,7 @@ export default function MentalResourcesModal({
       <MentalResourcesDialog
         onClose={onClose}
         guardianNotified={guardianNotified}
+        eatingHelp={eatingHelp}
       />
     </Modal>
   );
@@ -49,9 +53,11 @@ export default function MentalResourcesModal({
 function MentalResourcesDialog({
   onClose,
   guardianNotified,
+  eatingHelp,
 }: {
   onClose: () => void;
   guardianNotified: boolean;
+  eatingHelp: boolean;
 }) {
   const t = useTranslations("Mind.safety");
   // MakeIt Ung has no coach contact with minors (Toms beslutning 4), so
@@ -115,7 +121,7 @@ function MentalResourcesDialog({
 
           <p className="text-fg-dim leading-relaxed">{t("body")}</p>
 
-          <CrisisLines t={t} />
+          <CrisisLines t={t} eatingHelp={eatingHelp} />
 
           {youth && guardianNotified ? (
             <p className="text-fg leading-relaxed" data-guardian-notified>
@@ -154,7 +160,7 @@ function MentalResourcesDialog({
           <p className="text-fg-dim text-copy">
             {t("escalateBody")}
           </p>
-          <CrisisLines t={t} />
+          <CrisisLines t={t} eatingHelp={eatingHelp} />
           <textarea
             name="summary"
             value={summary}
@@ -210,7 +216,7 @@ function MentalResourcesDialog({
           <p className="text-fg-dim leading-relaxed">
             {persisted ? t("sentBody") : t("sentDemoBody")}
           </p>
-          <CrisisLines t={t} />
+          <CrisisLines t={t} eatingHelp={eatingHelp} />
           <button type="button" onClick={close} className="btn btn-primary">
             {t("sentClose")}
           </button>
@@ -222,10 +228,14 @@ function MentalResourcesDialog({
 
 function CrisisLines({
   t,
+  eatingHelp,
 }: {
   t: ReturnType<typeof useTranslations<"Mind.safety">>;
+  eatingHelp: boolean;
 }) {
   const youth = useYouth();
+  // Same name and link as the soft food question (FoodSoftQuestion).
+  const tFood = useTranslations("Mind.foodQuestion");
   return (
     <div className="border-l hairline-strong pl-5 space-y-1.5">
       <p className="eyebrow mb-2">{t("ifBurning")}</p>
@@ -245,6 +255,13 @@ function CrisisLines({
             </a>
           </p>
         </>
+      ) : null}
+      {eatingHelp ? (
+        <p data-eating-help>
+          <a href="https://lms.dk" className="underline hover:opacity-80">
+            {tFood("lms")}
+          </a>
+        </p>
       ) : null}
       <p>
         <a href="tel:70201201" className="underline hover:opacity-80">

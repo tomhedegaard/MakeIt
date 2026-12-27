@@ -29,7 +29,7 @@ export const MODERATION_MODEL_ID = "claude-haiku-4-5-20251001";
 const ModerationSchema = z.object({
   status: z.enum(["clean", "flagged", "crisis"]),
   categories: z.array(
-    z.enum(["self_harm", "suicidal", "severe", "substance", "abuse", "other"]),
+    z.enum(["self_harm", "suicidal", "severe", "substance", "eating", "abuse", "other"]),
   ),
   reason: z.string().min(2).max(280),
 });
@@ -52,6 +52,7 @@ Din opgave: klassificer den givne tekst som "clean", "flagged" eller "crisis" og
 - suicidal: tanker om at dø eller tage sit liv
 - severe: alvorlig håbløshed/dyb mistrivsel uden specifik krise
 - substance: substansbrug i krise-niveau
+- eating: tegn på spiseforstyrrelse eller tvangspræget træning (sulte sig, kaste op, udrensning, straffe sig med træning, stærk afsky for egen krop). Som udgangspunkt "flagged", ikke "crisis", medmindre personen virker akut udsat.
 - abuse: omtale af at blive misbrugt eller misbruge andre (uden for "tough day" tone)
 - other: bekymrende men ikke i ovenstående kategorier
 
@@ -59,6 +60,7 @@ Din opgave: klassificer den givne tekst som "clean", "flagged" eller "crisis" og
 
 - Korte normale beskeder ("Træningen var skidt", "Jeg er træt") = clean.
 - Vrede over træning/arbejde uden vold/skade = clean.
+- Almindelig snak om mad, vægt, kur eller en hård træning = clean.
 - Ironi/joke er svært — hvis du er i tvivl, lean mod flagged hellere end clean.
 - Reason: kort dansk sætning (≤ 280 tegn) der forklarer din klassifikation.
 

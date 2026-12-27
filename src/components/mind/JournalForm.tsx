@@ -27,6 +27,7 @@ export default function JournalForm({
   const [body, setBody] = useState<string>(initialBody);
   const [showResources, setShowResources] = useState(false);
   const [guardianNotified, setGuardianNotified] = useState(false);
+  const [eatingHelp, setEatingHelp] = useState(false);
   const [saved, setSaved] = useState<boolean>(initialBody.length > 0);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -42,6 +43,7 @@ export default function JournalForm({
       }
       setSaved(true);
       setGuardianNotified(res.guardianNotified);
+      setEatingHelp(res.eatingHelp);
       if (res.moderation === "crisis" || res.moderation === "flagged") {
         setShowResources(true);
         return;
@@ -103,6 +105,7 @@ export default function JournalForm({
       <MentalResourcesModal
         open={showResources}
         guardianNotified={guardianNotified}
+        eatingHelp={eatingHelp}
         onClose={() => {
           setShowResources(false);
           router.refresh();

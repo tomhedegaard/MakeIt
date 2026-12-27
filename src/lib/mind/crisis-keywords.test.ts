@@ -48,3 +48,29 @@ describe("detectCrisisKeywords", () => {
     expect(r.isCrisis).toBe(false);
   });
 });
+
+describe("detectCrisisKeywords: eating", () => {
+  it.each([
+    "Jeg kaster op efter aftensmaden.",
+    "Jeg tror jeg har en spiseforstyrrelse.",
+    "Jeg sulter mig selv for tiden.",
+    "I have been purging again.",
+  ])("flags %s as an eating concern, not a crisis", (text) => {
+    const r = detectCrisisKeywords(text);
+    expect(r.eatingConcern).toBe(true);
+    expect(r.categories).toEqual(["eating"]);
+    expect(r.isCrisis).toBe(false);
+  });
+
+  it("leaves ordinary food and training talk alone", () => {
+    const r = detectCrisisKeywords("Jeg spiste for meget til jul og trænede hårdt i dag.");
+    expect(r.eatingConcern).toBe(false);
+    expect(r.categories).toEqual([]);
+  });
+
+  it("stays a crisis when eating language comes with suicidal language", () => {
+    const r = detectCrisisKeywords("Jeg hader min krop og vil dø.");
+    expect(r.isCrisis).toBe(true);
+    expect(r.eatingConcern).toBe(true);
+  });
+});

@@ -16,7 +16,13 @@ export async function submitJournalEntryAction(
   formData: FormData,
 ):
   Promise<
-    | { ok: true; moderation: "clean" | "flagged" | "crisis"; guardianNotified: boolean }
+    | {
+        ok: true;
+        moderation: "clean" | "flagged" | "crisis";
+        guardianNotified: boolean;
+        /** Eating-disorder language: the modal adds that helpline. */
+        eatingHelp: boolean;
+      }
     | { error: string }
   > {
   const member = await getSession();
@@ -53,5 +59,10 @@ export async function submitJournalEntryAction(
   });
 
   revalidatePath("/mind/journal");
-  return { ok: true, moderation: result.moderation, guardianNotified };
+  return {
+    ok: true,
+    moderation: result.moderation,
+    guardianNotified,
+    eatingHelp: result.crisisCategories.includes("eating"),
+  };
 }
