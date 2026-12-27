@@ -573,29 +573,6 @@ export async function createLog(input: {
   return null;
 }
 
-export async function attachLogGrade(
-  logId: string,
-  grade: {
-    matchScore: number;
-    proteinEstimate: "low" | "on_target" | "high";
-    aiHeadline: string;
-    aiNotes: string;
-  }
-): Promise<void> {
-  const supabase = await createClient();
-  if (!supabase) return;
-  await supabase
-    .from("nutrition_logs")
-    .update({
-      match_score: grade.matchScore,
-      protein_estimate: grade.proteinEstimate,
-      ai_headline: grade.aiHeadline,
-      ai_notes: grade.aiNotes,
-      graded_at: new Date().toISOString(),
-    })
-    .eq("id", logId);
-}
-
 /* ---------------------------------------------------------------- *
  * Helpers
  * ---------------------------------------------------------------- */

@@ -5,7 +5,7 @@
  *   identifyMeal  → is there food, and what does HQ need to ask?
  *   estimateMeal  → grams, kcal and macros per item, with an interval
  *
- * Same plug-in pattern as nutrition-photo-claude.ts: frozen, cacheable
+ * Plug-in pattern: frozen, cacheable
  * system prompt, Zod-shaped output, and null on any failure so the sheet
  * falls back to manual entry instead of blocking the member.
  */

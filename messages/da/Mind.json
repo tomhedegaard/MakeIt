@@ -351,6 +351,7 @@
   "runner": {
     "eyebrow": "Dagens session",
     "meta": "{minutes} min · {pattern}",
+    "stopNote": "Øvelsen kan vække uro eller ubehag. Du kan altid stoppe.",
     "done": "✓ Gennemført i dag. Gå videre.",
     "start": "Start session →",
     "overlayEyebrow": "Sind · session",
