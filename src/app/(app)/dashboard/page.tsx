@@ -27,7 +27,7 @@ import { getDailyIntake } from "@/lib/data/nutrition-intake";
 import { getOrCreateNutritionProfile } from "@/lib/data/nutrition";
 import { resolveDailyTargets } from "@/lib/nutrition/plan-macros";
 import { getTodayAdaptation } from "@/lib/data/today-adaptation";
-import { getHrvReadingSeries, getRecentSleepNights } from "@/lib/data/hrv";
+import { getHrvReadingSeries, getRecentSleepNights, getTogetherThisWeek } from "@/lib/data/hrv";
 import { sleepSummary } from "@/lib/hrv/sleep";
 import { getMemberBody } from "@/lib/data/body";
 import { getRecentWeights } from "@/lib/data/weight";
@@ -497,6 +497,7 @@ export default async function TodayPage() {
           hideNumbers: body.hideNumbers,
           weight: weightCard,
           sleep: sleepSignal,
+          together: await getTogetherThisWeek(member.id),
         }}
       />
       </div>

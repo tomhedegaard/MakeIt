@@ -535,6 +535,8 @@ html:has(.theme-root[data-theme="nat"]) {
 [data-domain="heart"] { --domain: var(--heart); --domain-tint: var(--heart-tint); --domain-line: var(--heart-line); }
 [data-domain="food"]  { --domain: var(--food);  --domain-tint: var(--food-tint);  --domain-line: var(--food-line); }
 [data-domain="body"]  { --domain: var(--body);  --domain-tint: var(--body-tint);  --domain-line: var(--body-line); }
+/* Together borrows Mind's hue. */
+[data-domain="together"] { --domain: var(--mind); --domain-tint: var(--mind-tint); --domain-line: var(--mind-line); }
 [data-domain="mind"]  { --domain: var(--mind);  --domain-tint: var(--mind-tint);  --domain-line: var(--mind-line); }
 
 @theme inline {

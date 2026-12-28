@@ -12,7 +12,7 @@ import { weightDirection } from "@/lib/health/body-rules";
  * the weight card is gone.
  */
 
-export type MorningSignalDomain = "sleep" | "heart" | "mind" | "food" | "body";
+export type MorningSignalDomain = "sleep" | "heart" | "mind" | "food" | "body" | "together";
 
 export type MorningSignalValueKey =
   | "belowBand"
@@ -24,6 +24,9 @@ export type MorningSignalValueKey =
   | "energy"
   | "logWeight"
   | "logSleep"
+  | "togetherAsk"
+  | "togetherYes"
+  | "togetherNo"
   | "down"
   | "up"
   | "stable";
@@ -45,6 +48,9 @@ export type MorningSignalWhyKey =
   | "logSleepWhy"
   | "sleepGuide"
   | "sleepAverage"
+  | "togetherAskWhy"
+  | "togetherYesWhy"
+  | "togetherNoWhy"
   | "average"
   | "pejlemaerke";
 
@@ -73,6 +79,11 @@ export interface MorningSignalInput {
    * card; lastNight null = nothing logged for today yet.
    */
   sleep?: { lastNight: number | null; avgHours: number | null; nights: number };
+  /**
+   * This week's answer to "did you do something with other people?" (report
+   * change 8). Absent = no card; null = not answered yet.
+   */
+  together?: boolean | null;
   /** The opt-in weight card; null when it is off. Averages oldest first. */
   weight?: { averages: number[]; pejlemaerkeKg: number | null } | null;
 }
@@ -150,6 +161,12 @@ function sleepCard(sleep: NonNullable<MorningSignalInput["sleep"]>): MorningSign
         : [{ key: "sleepGuide" }],
     ink: null,
   };
+}
+
+/** A weekly yes or no. Never counted, never a streak; a "no" gets no warning. */
+function togetherCard(answer: boolean | null): MorningSignalCard {
+  const state = answer === null ? "Ask" : answer ? "Yes" : "No";
+  return { domain: "together", href: "/crew", valueKey: `together${state}`, why: [{ key: `together${state}Why` }], ink: null };
 }
 
 function mindCard(mind: MorningSignalInput["mind"]): MorningSignalCard {
@@ -234,6 +251,7 @@ export function buildMorningSignal(input: MorningSignalInput): MorningSignalCard
     heartCard(input.hrv),
     foodCard(input.intake, input.trainingDay, hide),
     mindCard(input.mind),
+    ...(input.together !== undefined ? [togetherCard(input.together)] : []),
   ];
   if (input.weight && !hide) cards.push(weightCard(input.weight));
   return cards;
