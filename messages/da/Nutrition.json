@@ -237,11 +237,6 @@
     "slotWindow": "{slot} · {window}",
     "slotNoWindow": "{slot}",
     "loggedToday": "{logged}/{total} i dag",
-    "streak": "stribe",
-    "milestoneDaysAwayOne": "+50 om {days} dag",
-    "milestoneDaysAwayOther": "+50 om {days} dage",
-    "milestonePrompt": "Log mad i {days} dage",
-    "milestoneReward": "→ +50 Reps",
     "kcal": "{value} kcal",
     "protein": "{value} g protein",
     "prep": "{value} min prep",
@@ -292,17 +287,6 @@
     "markAria": "Markér {day} som fridag",
     "skip": "Fri",
     "regenHint": "Regenerér ugeplan for at fjerne måltider fra fridagene"
-  },
-  "streak": {
-    "dialogLabel": "Stribe-milepæl: {days} dage",
-    "brand": "Streak",
-    "stamp": "Dage i træk",
-    "copy3": "Tre dage i træk. Vanen er ved at sætte sig.",
-    "copy7": "En hel uge. Det er ikke tilfældigt længere.",
-    "copy14": "Fjorten dage. De fleste falder fra her. Ikke dig.",
-    "copy30": "Tredive dage. Det er en livsstil nu, ikke et forsøg.",
-    "copyDefault": "{days} dage i træk. Stærkt.",
-    "continue": "Fortsæt"
   },
   "offPlan": {
     "trigger": "Spiste noget andet",

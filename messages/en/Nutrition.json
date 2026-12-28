@@ -237,11 +237,6 @@
     "slotWindow": "{slot} · {window}",
     "slotNoWindow": "{slot}",
     "loggedToday": "{logged}/{total} today",
-    "streak": "streak",
-    "milestoneDaysAwayOne": "+50 in {days} day",
-    "milestoneDaysAwayOther": "+50 in {days} days",
-    "milestonePrompt": "Log food for {days} days",
-    "milestoneReward": "→ +50 Reps",
     "kcal": "{value} kcal",
     "protein": "{value} g protein",
     "prep": "{value} min prep",
@@ -292,17 +287,6 @@
     "markAria": "Mark {day} as a day off",
     "skip": "Off",
     "regenHint": "Regenerate the weekly plan to remove meals from days off"
-  },
-  "streak": {
-    "dialogLabel": "Streak milestone: {days} days",
-    "brand": "Streak",
-    "stamp": "Days in a row",
-    "copy3": "Three days in a row. The habit is starting to set.",
-    "copy7": "A whole week. It's not random anymore.",
-    "copy14": "Fourteen days. Most people drop off here. Not you.",
-    "copy30": "Thirty days. It's a lifestyle now, not an experiment.",
-    "copyDefault": "{days} days in a row. Strong.",
-    "continue": "Continue"
   },
   "offPlan": {
     "trigger": "Ate something else",

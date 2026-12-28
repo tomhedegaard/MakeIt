@@ -12,8 +12,7 @@ import { useTranslations } from "next-intl";
  * the URL on mount via history.replaceState so a refresh does
  * NOT re-show the toast. No DB state.
  *
- * Brand vocabulary: no emoji — matches HrvMilestoneToast and the
- * nutrition StreakCelebration register.
+ * Brand vocabulary: no emoji — matches HrvMilestoneToast.
  */
 export function HrvWelcomeBonusToast() {
   const t = useTranslations("Hrv.toast");

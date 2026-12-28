@@ -21,10 +21,6 @@ vi.mock("./actions", () => ({
   logOffPlanAction: (...args: unknown[]) => logOffPlanAction(...args),
 }));
 
-vi.mock("@/components/nutrition/StreakCelebration", () => ({
-  default: () => null,
-}));
-
 import OffPlanLogButton from "./OffPlanLogButton";
 
 const estimate = {
@@ -84,7 +80,7 @@ describe("OffPlanLogButton estimate sheet", () => {
   beforeEach(() => {
     identifyMealAction.mockResolvedValue({ status: "ok", result: { foodVisible: true, questions: [] } });
     estimateMealAction.mockResolvedValue({ status: "ok", estimate });
-    logEstimatedMealAction.mockResolvedValue({ ok: true, streakMilestone: null });
+    logEstimatedMealAction.mockResolvedValue({ ok: true });
     mount();
   });
 

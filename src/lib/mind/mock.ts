@@ -283,6 +283,50 @@ Skriv det evt. ned i journalen. To linjer. Du vil takke dig selv om en måned.
 
 Gå. Ingen tilbagekig.`;
 
+const POLISHED_SELF_COMPASSION = `## Hvad du laver
+
+Du øver dig i at tale til dig selv, som du ville tale til en ven. Det er ikke at give op, og det er ikke at lyve for dig selv. Det tager presset af, så du kan tænke klart.
+
+## Sig det, som det er
+
+Tænk på det, der fylder lige nu. En dårlig træning, en dag der skred, noget du sagde. Sig det stille: "Det her er svært lige nu." Ikke værre, end det er. Ikke mindre.
+
+## Du er ikke den eneste
+
+Alle, der prøver på noget, rammer det her. Det er ikke et tegn på, at der er noget galt med dig. Det hører med til at være i gang.
+
+## Hvad ville du sige til en ven?
+
+Forestil dig en, du holder af, i præcis samme situation. Hvad ville du sige? I hvilken tone? Sig det samme til dig selv. Samme ord, samme tone.
+
+## Inden du går videre
+
+Én ting, du har brug for nu. Hvile, mad, en gåtur, en snak. Vælg den, og gør den.
+
+Bliver det for meget undervejs, så stop. Du kan altid vende tilbage.`;
+
+const POLISHED_BODY_CAN = `## Hvad du laver
+
+Du flytter blikket fra, hvordan kroppen ser ud, til hvad den kan. Tre minutter. Ingen tal, intet spejl.
+
+## I dag
+
+Hvad har din krop gjort for dig i dag? Båret dig op ad en trappe. Holdt et barn. Løftet en stang. Fået dig gennem en arbejdsdag. Find tre ting. Små ting tæller.
+
+## Sanserne
+
+Hvad har du smagt, hørt eller mærket i dag, som var godt? Varm kaffe. Kold luft. Musik. Det er også kroppen.
+
+## Sammen med andre
+
+Et kram, et håndtryk, et grin. Hvad har din krop gjort muligt mellem dig og et andet menneske i denne uge?
+
+## Én ting, du er glad for
+
+Vælg én ting, din krop kan, som du ikke vil undvære. Sig den højt, eller skriv den i journalen.
+
+Gør det ondt at tænke på kroppen i dag, så stop her. Det er helt i orden.`;
+
 const HERO_SEEDS: HeroSeed[] = [
   { slug: "box-breath-4-4-4-4-da", category: "breathing", title: "Box breath 4-4-4-4", subtitle: "For indre ro · 3 min", duration_seconds: 180, visual_pattern: "box_breath_4_4_4_4", body_md: POLISHED_BOX_BREATH },
   { slug: "coherence-5-5-da", category: "breathing", title: "Coherence 5-5", subtitle: "For HRV-løft · 4 min", duration_seconds: 240, visual_pattern: "coherence_5_5", body_md: POLISHED_COHERENCE },
@@ -292,6 +336,8 @@ const HERO_SEEDS: HeroSeed[] = [
   { slug: "sleep-body-scan-da", category: "recovery", title: "Sov bedre · body scan", subtitle: "Til sengetid · 5 min", duration_seconds: 300, visual_pattern: "none", body_md: POLISHED_SLEEP_SCAN },
   { slug: "debrief-what-worked-da", category: "debrief", title: "Hvad gik godt? Hvad næste gang?", subtitle: "Efter en god session · 2 min", duration_seconds: 120, visual_pattern: "still_focus", body_md: POLISHED_DEBRIEF_GOOD },
   { slug: "debrief-bad-session-da", category: "debrief", title: "Når træningen var dårlig", subtitle: "Lige efter en lortesession · 3 min", duration_seconds: 180, visual_pattern: "still_focus", body_md: POLISHED_DEBRIEF_BAD },
+  { slug: "self-compassion-break-da", category: "recovery", title: "Vær på din egen side", subtitle: "Når du er hård ved dig selv · 3 min", duration_seconds: 180, visual_pattern: "still_focus", body_md: POLISHED_SELF_COMPASSION },
+  { slug: "what-my-body-can-do-da", category: "recovery", title: "Hvad kan min krop?", subtitle: "Blikket væk fra spejlet · 3 min", duration_seconds: 180, visual_pattern: "still_focus", body_md: POLISHED_BODY_CAN },
 ];
 
 /** 8 hero sessions matching the seed in migration 0046. */

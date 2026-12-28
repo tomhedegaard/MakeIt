@@ -176,8 +176,6 @@ describe("CDO DA/EN bodycopy — Today / Train / Reps", () => {
     const en = enNutrition.checkIn as Record<string, string>;
     expect(da.eyebrow).toBe("Dagligt check-in");
     expect(en.eyebrow).toBe("Daily check-in");
-    expect(da.streak).toBe("stribe");
-    expect(en.streak).toBe("streak");
     expect(keysOf(daNutrition.checkIn).sort()).toEqual(
       keysOf(enNutrition.checkIn).sort(),
     );
