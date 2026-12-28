@@ -29,9 +29,14 @@ export type FeelingState = (typeof FEELING_STATES)[number];
 export interface AlcoholDrinksValue {
   count: number;
 }
-/** `value` jsonb shape for `sleep_hours` — hours 0..24. */
+/**
+ * `value` jsonb shape for `sleep_hours` — hours 0..24, and the bedtime and
+ * wake-up time ("HH:MM") when the member logged the night as two times.
+ */
 export interface SleepHoursValue {
   hours: number;
+  bed?: string;
+  wake?: string;
 }
 /** `value` jsonb shape for `feeling`. */
 export interface FeelingValue {
@@ -119,7 +124,12 @@ export function validateLifestyleValue(
       if (typeof hours !== "number" || !Number.isFinite(hours)) {
         throw new Error("sleep_hours.hours must be a finite number");
       }
-      return { hours: clamp(hours, 0, 24) };
+      const isTime = (v: unknown): v is string =>
+        typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+      return {
+        hours: clamp(hours, 0, 24),
+        ...(isTime(rec.bed) && isTime(rec.wake) ? { bed: rec.bed, wake: rec.wake } : {}),
+      };
     }
     case "feeling": {
       const rec = asRecord(value);

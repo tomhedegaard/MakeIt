@@ -7,7 +7,7 @@ import { getSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { mockListReadings } from "@/lib/hrv/mock";
-import { getTodayLifestyleLogs, getHrvSyncProgress, getHrvReadingSeries, getLatestWeeklyInsight } from "@/lib/data/hrv";
+import { getRecentSleepNights, getTodayLifestyleLogs, getHrvSyncProgress, getHrvReadingSeries, getLatestWeeklyInsight } from "@/lib/data/hrv";
 import { intlLocaleTag } from "@/i18n/config";
 import {
   getAdaptiveConsentEligibility,
@@ -23,6 +23,7 @@ import HrvBandHero from "@/components/hrv/HrvBandHero";
 import HrvTodayDetail from "@/components/hrv/HrvTodayDetail";
 import HrvShareConsent from "@/components/hrv/HrvShareConsent";
 import { getMemberHrvSettings } from "@/lib/data/settings";
+import SleepCard from "@/components/hrv/SleepCard";
 import LifestyleLogCard from "@/components/hrv/LifestyleLogCard";
 import { buildHrvBandView } from "@/lib/hrv/band";
 import { demoSteadySeries } from "@/lib/hrv/demo-series";
@@ -332,6 +333,8 @@ export default async function HrvPage() {
         )}
 
         <HrvSyncStreakLine progress={progress} />
+
+        <SleepCard nights={await getRecentSleepNights(member.id)} today={new Date().toISOString().slice(0, 10)} />
 
         {lifestyleCard}
       </Container>

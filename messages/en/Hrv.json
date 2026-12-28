@@ -289,9 +289,6 @@
     "title": "Today",
     "saveError": "Could not save. Try again.",
     "alcohol": "Alcohol",
-    "sleep": "Sleep",
-    "sleepAria": "Hours of sleep",
-    "hours": "hours",
     "feeling": "State",
     "feelings": {
       "fresh": "Fresh",
@@ -336,5 +333,18 @@
     "onHint": "Munk and your coaches see your HRV readings and alerts.",
     "offHint": "Your HRV is yours alone. Turn sharing on and coaches can help when it runs low.",
     "error": "That didn't save. Try again."
+  },
+  "sleep": {
+    "eyebrow": "Sleep",
+    "title": "Last night",
+    "bed": "Went to bed",
+    "wake": "Got up",
+    "hours": "{value} hours",
+    "week": "The last {nights} nights: {avg} hours on average.",
+    "spread": "You got up within {minutes} minutes of each other.",
+    "guide": "7–9 hours suits most adults. Regular times are linked to better health.",
+    "empty": "Enter when you went to bed and got up. You don't need a watch.",
+    "tip": "Caffeine late in the day and alcohol in the evening often make sleep worse.",
+    "saveError": "Could not save. Try again."
   }
 }

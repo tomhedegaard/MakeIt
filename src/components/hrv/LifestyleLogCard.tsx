@@ -36,12 +36,6 @@ function readAlcohol(value: unknown): 0 | 1 | 2 | 3 | null {
   return null;
 }
 
-function readSleep(value: unknown): number | null {
-  if (typeof value !== "object" || value === null) return null;
-  const hours = (value as { hours?: unknown }).hours;
-  return typeof hours === "number" && Number.isFinite(hours) ? hours : null;
-}
-
 function readFeeling(value: unknown): FeelingState | null {
   if (typeof value !== "object" || value === null) return null;
   const state = (value as { state?: unknown }).state;
@@ -152,9 +146,6 @@ export default function LifestyleLogCard({
   const [alcohol, setAlcohol] = useState<0 | 1 | 2 | 3 | null>(
     readAlcohol(initialLogs.alcohol_drinks),
   );
-  const [sleep, setSleep] = useState<number | null>(
-    readSleep(initialLogs.sleep_hours),
-  );
   const [feeling, setFeeling] = useState<FeelingState | null>(
     readFeeling(initialLogs.feeling),
   );
@@ -193,19 +184,6 @@ export default function LifestyleLogCard({
     const prev = alcohol;
     setAlcohol(next);
     commit("alcohol_drinks", { count: next }, prev, setAlcohol);
-  }
-
-  function changeSleep(raw: string) {
-    if (raw === "") {
-      setSleep(null);
-      return;
-    }
-    const parsed = Number(raw);
-    if (!Number.isFinite(parsed)) return;
-    const next = Math.min(24, Math.max(0, parsed));
-    const prev = sleep;
-    setSleep(next);
-    commit("sleep_hours", { hours: next }, prev, setSleep);
   }
 
   function selectFeeling(next: FeelingState) {
@@ -250,25 +228,6 @@ export default function LifestyleLogCard({
             { value: 3, label: "3+" },
           ]}
         />
-      </Row>
-
-      <Row label={t("sleep")}>
-        <div className="flex items-center gap-2">
-          <input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            max={24}
-            step={0.5}
-            value={sleep ?? ""}
-            onChange={(e) => changeSleep(e.target.value)}
-            aria-label={t("sleepAria")}
-            className="input w-24"
-          />
-          <span className="text-micro text-fg-faint">
-            {t("hours")}
-          </span>
-        </div>
       </Row>
 
       <Row label={t("feeling")}>

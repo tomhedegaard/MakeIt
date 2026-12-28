@@ -289,9 +289,6 @@
     "title": "I dag",
     "saveError": "Kunne ikke gemme. Prøv igen.",
     "alcohol": "Alkohol",
-    "sleep": "Søvn",
-    "sleepAria": "Timers søvn",
-    "hours": "timer",
     "feeling": "Tilstand",
     "feelings": {
       "fresh": "Frisk",
@@ -336,5 +333,18 @@
     "onHint": "Munk og dine coaches ser dine HRV-målinger og alarmer.",
     "offHint": "Din HRV er kun din. Slår du deling til, kan coaches hjælpe, når den ligger lavt.",
     "error": "Det blev ikke gemt. Prøv igen."
+  },
+  "sleep": {
+    "eyebrow": "Søvn",
+    "title": "I nat",
+    "bed": "Gik i seng",
+    "wake": "Stod op",
+    "hours": "{value} timer",
+    "week": "De seneste {nights} nætter: {avg} timer i snit.",
+    "spread": "Du er stået op inden for {minutes} minutter af hinanden.",
+    "guide": "7–9 timer passer til de fleste voksne. Faste tider hænger sammen med bedre helbred.",
+    "empty": "Skriv, hvornår du gik i seng og stod op. Du behøver ikke et ur.",
+    "tip": "Koffein sent på dagen og alkohol om aftenen giver ofte dårligere søvn.",
+    "saveError": "Kunne ikke gemme. Prøv igen."
   }
 }
