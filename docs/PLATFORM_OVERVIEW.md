@@ -174,9 +174,8 @@ Idempotens sikres i skemaet (fx `UNIQUE (member_id, for_date)` på
 | `science-feed` *(kun main)* | 05:30 dagligt |
 | `hrv-alert-detect` | 06:00 dagligt |
 | `coach-digest` · `coach-quality-score` | 06:00 mandag |
-| `buddy-streak-weekly` · `buddy-mental-weekly-checkin` | 07:00 mandag |
-| `mind-check-nudge` | 18:00 dagligt |
-| `hrv-weekly-insights` · `mental-weekly-insights` | 18:00 søndag |
+| `buddy-streak-weekly` | 07:00 mandag |
+| `hrv-weekly-insights` | 18:00 søndag |
 | `buddy-rematch-weekly` | 19:00 søndag |
 
 ### 3.7 i18n

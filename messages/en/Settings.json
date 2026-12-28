@@ -23,8 +23,8 @@
   },
   "notifications": {
     "title": "When we may reach out to you",
-    "pushTitle": "Push reminders",
-    "pushDescription": "A notification on your phone when it is time to log a meal or start a session. Requires you to allow notifications in the browser.",
+    "pushTitle": "Push messages",
+    "pushDescription": "Notifications on your phone from HQ. No scheduled reminders are sent. Requires you to allow notifications in the browser.",
     "formCheckLabel": "Coach notes on your form checks",
     "formCheckSub": "Email when Mikael has reviewed and written a note.",
     "mentionLabel": "@mentions",

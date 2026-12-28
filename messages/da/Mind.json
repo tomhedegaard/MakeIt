@@ -86,7 +86,7 @@
   },
   "settingsPage": {
     "eyebrow": "Sind · Indstillinger",
-    "title": "Privatliv + notifikationer.",
+    "title": "Privatliv.",
     "subtitle": "Munk og coaches ser ikke din journal-brødtekst. Anthropic kan se et uddrag til moderering. Resten kan du tænde og slukke for.",
     "metaTitle": "Indstillinger · Sind · HQ by MakeIt",
     "crew": {
@@ -112,21 +112,6 @@
       "title": "AI mental coach",
       "rowTitle": "AI-coach daglige refleksion",
       "rowDescription": "AI læser din mind-check, HRV og uge og skriver en kort daglig refleksion. Ingen adgang til din journal."
-    },
-    "notifications": {
-      "title": "Notifikationer",
-      "evening": {
-        "title": "Aften-mind-check nudge",
-        "description": "20:00 lokal tid hvis du endnu ikke har tjekket ind."
-      },
-      "morning": {
-        "title": "Morgen-refleksion push",
-        "description": "06:30 lokal tid. AI-coachens daglige refleksion."
-      },
-      "buddy": {
-        "title": "Buddy-mental check-in",
-        "description": "Hvis du og din buddy ikke har interageret i 7 dage og I begge har sagt ja til deling."
-      }
     },
     "streak": "Stribe: {current} dage · længste: {longest} dage."
   },
