@@ -82,4 +82,13 @@ describe("buildMorningSignal", () => {
     expect(food).toMatchObject({ value: 96, unit: "proteinOf", of: 182, ink: { kind: "bar" } });
     expect(JSON.stringify(food)).not.toMatch(/kcal|1312|2740/);
   });
+
+  it("puts sleep first when the member can log it, as hours or an invitation", () => {
+    const logged = buildMorningSignal({ ...base, sleep: { lastNight: 7.5, avgHours: 7.2, nights: 4 } });
+    expect(logged.map((c) => c.domain)).toEqual(["sleep", "heart", "food", "mind"]);
+    expect(logged[0]).toMatchObject({ value: 7.5, unit: "hours", why: [{ key: "sleepAverage", values: { avg: 7.2, nights: 4 } }] });
+    const empty = buildMorningSignal({ ...base, sleep: { lastNight: null, avgHours: null, nights: 0 } })[0];
+    expect(empty).toMatchObject({ domain: "sleep", valueKey: "logSleep", href: "/hrv" });
+    expect(empty.value).toBeUndefined();
+  });
 });

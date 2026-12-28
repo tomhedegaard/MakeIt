@@ -12,7 +12,7 @@ import { weightDirection } from "@/lib/health/body-rules";
  * the weight card is gone.
  */
 
-export type MorningSignalDomain = "heart" | "mind" | "food" | "body";
+export type MorningSignalDomain = "sleep" | "heart" | "mind" | "food" | "body";
 
 export type MorningSignalValueKey =
   | "belowBand"
@@ -23,11 +23,12 @@ export type MorningSignalValueKey =
   | "checkIn"
   | "energy"
   | "logWeight"
+  | "logSleep"
   | "down"
   | "up"
   | "stable";
 
-export type MorningSignalUnitKey = "ms" | "kcal" | "kcalOf" | "scale" | "kg" | "protein" | "proteinOf";
+export type MorningSignalUnitKey = "hours" | "ms" | "kcal" | "kcalOf" | "scale" | "kg" | "protein" | "proteinOf";
 
 export type MorningSignalWhyKey =
   | "band"
@@ -41,6 +42,9 @@ export type MorningSignalWhyKey =
   | "protein"
   | "proteinOf"
   | "logWeightWhy"
+  | "logSleepWhy"
+  | "sleepGuide"
+  | "sleepAverage"
   | "average"
   | "pejlemaerke";
 
@@ -64,6 +68,11 @@ export interface MorningSignalInput {
   trainingDay: boolean;
   /** "Vis ikke kalorier og vægt" (spec §S). */
   hideNumbers?: boolean;
+  /**
+   * Sleep the member logged themselves (report change 6). Absent = no sleep
+   * card; lastNight null = nothing logged for today yet.
+   */
+  sleep?: { lastNight: number | null; avgHours: number | null; nights: number };
   /** The opt-in weight card; null when it is off. Averages oldest first. */
   weight?: { averages: number[]; pejlemaerkeKg: number | null } | null;
 }
@@ -122,6 +131,24 @@ function heartCard(hrv: MorningSignalInput["hrv"]): MorningSignalCard {
       ? [{ key: "band", values: { low: Math.round(hrv.band.lowMs), high: Math.round(hrv.band.highMs) } }]
       : [{ key: "bandBuilding" }],
     ink: nights.length >= 2 ? { kind: "spark", data: nights } : null,
+  };
+}
+
+/** Hours and the week's average. A fact, never a score or a streak. */
+function sleepCard(sleep: NonNullable<MorningSignalInput["sleep"]>): MorningSignalCard {
+  if (sleep.lastNight === null) {
+    return { domain: "sleep", href: "/hrv", valueKey: "logSleep", why: [{ key: "logSleepWhy" }], ink: null };
+  }
+  return {
+    domain: "sleep",
+    href: "/hrv",
+    value: sleep.lastNight,
+    unit: "hours",
+    why:
+      sleep.avgHours !== null && sleep.nights > 1
+        ? [{ key: "sleepAverage", values: { avg: sleep.avgHours, nights: sleep.nights } }]
+        : [{ key: "sleepGuide" }],
+    ink: null,
   };
 }
 
@@ -202,7 +229,12 @@ function weightCard(weight: { averages: number[]; pejlemaerkeKg: number | null }
 
 export function buildMorningSignal(input: MorningSignalInput): MorningSignalCard[] {
   const hide = input.hideNumbers ?? false;
-  const cards = [heartCard(input.hrv), foodCard(input.intake, input.trainingDay, hide), mindCard(input.mind)];
+  const cards = [
+    ...(input.sleep ? [sleepCard(input.sleep)] : []),
+    heartCard(input.hrv),
+    foodCard(input.intake, input.trainingDay, hide),
+    mindCard(input.mind),
+  ];
   if (input.weight && !hide) cards.push(weightCard(input.weight));
   return cards;
 }

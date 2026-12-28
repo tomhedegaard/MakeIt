@@ -530,6 +530,8 @@ html:has(.theme-root[data-theme="nat"]) {
 /* data-domain scope — set once on a layout/section/card, every
  * descendant resolves text-domain / bg-domain-tint / border-domain-line
  * to the right hue. One component, four colors, zero props. */
+/* Sleep lives under Heart and borrows its hue. */
+[data-domain="sleep"] { --domain: var(--heart); --domain-tint: var(--heart-tint); --domain-line: var(--heart-line); }
 [data-domain="heart"] { --domain: var(--heart); --domain-tint: var(--heart-tint); --domain-line: var(--heart-line); }
 [data-domain="food"]  { --domain: var(--food);  --domain-tint: var(--food-tint);  --domain-line: var(--food-line); }
 [data-domain="body"]  { --domain: var(--body);  --domain-tint: var(--body-tint);  --domain-line: var(--body-line); }

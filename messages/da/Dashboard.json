@@ -115,7 +115,8 @@
       "heart": "Hjerte",
       "food": "Mad",
       "mind": "Sind",
-      "body": "Kropsvægt"
+      "body": "Kropsvægt",
+      "sleep": "Søvn"
     },
     "values": {
       "belowBand": "Under bånd",
@@ -128,7 +129,8 @@
       "logWeight": "Log din vægt",
       "down": "Retning ned",
       "up": "Retning op",
-      "stable": "Stabil"
+      "stable": "Stabil",
+      "logSleep": "Log din søvn"
     },
     "unit": {
       "ms": "ms",
@@ -137,7 +139,8 @@
       "scale": "af 5",
       "kg": "kg",
       "protein": "g protein",
-      "proteinOf": "af {of} g protein"
+      "proteinOf": "af {of} g protein",
+      "hours": "timer i nat"
     },
     "why": {
       "band": "Dit normalområde {low} til {high} ms",
@@ -152,7 +155,10 @@
       "proteinOf": "{value} af {of} g protein",
       "logWeightWhy": "Et snit over 7 dage, aldrig én vejning",
       "average": "Snit over 7 dage",
-      "pejlemaerke": "Pejlemærke sat"
+      "pejlemaerke": "Pejlemærke sat",
+      "logSleepWhy": "Sengetid og opvågning, uden ur",
+      "sleepGuide": "7–9 timer passer til de fleste voksne",
+      "sleepAverage": "Snit {avg} timer over {nights} nætter"
     },
     "sr": {
       "card": "{label}. {main}. {why}."
