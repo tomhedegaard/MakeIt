@@ -313,6 +313,38 @@ export async function getTodayLifestyleLogs(
   return map;
 }
 
+/**
+ * The member's logged nights for the last 7 days, newest first, for the
+ * sleep card. Demo mode, or no client → `[]`.
+ */
+export async function getRecentSleepNights(
+  memberId: string,
+): Promise<{ date: string; hours: number; bed?: string; wake?: string }[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+
+  const since = new Date(Date.now() - 6 * 86_400_000).toISOString().slice(0, 10);
+  const { data: rows } = await supabase
+    .from("hrv_lifestyle_logs")
+    .select("logged_for_date, value")
+    .eq("member_id", memberId)
+    .eq("event_type", "sleep_hours")
+    .gte("logged_for_date", since)
+    .order("logged_for_date", { ascending: false });
+
+  return (rows ?? []).flatMap((row) => {
+    const v = row.value as { hours?: unknown; bed?: unknown; wake?: unknown } | null;
+    if (typeof v?.hours !== "number") return [];
+    return [
+      {
+        date: row.logged_for_date as string,
+        hours: v.hours,
+        ...(typeof v.bed === "string" && typeof v.wake === "string" ? { bed: v.bed, wake: v.wake } : {}),
+      },
+    ];
+  });
+}
+
 /** A member's stored weekly HRV insight, shaped for the `/hrv` UI. */
 export interface WeeklyInsight {
   weekStart: string;
