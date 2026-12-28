@@ -9,7 +9,6 @@ import {
   logEstimatedMealAction,
   logOffPlanAction,
 } from "./actions";
-import StreakCelebration from "@/components/nutrition/StreakCelebration";
 import { Sheet, SheetContent } from "@/components/ui/Sheet";
 import { ICON } from "@/components/ui/icon";
 import {
@@ -66,7 +65,6 @@ export default function OffPlanLogButton({
   const [estimate, setEstimate] = useState<MealEstimate | null>(null);
   const [portion, setPortion] = useState<number>(1);
   const [pending, startTransition] = useTransition();
-  const [celebration, setCelebration] = useState<number | null>(null);
   const photoInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => () => {
@@ -169,7 +167,6 @@ export default function OffPlanLogButton({
       const res = await logEstimatedMealAction(fd);
       if (!res.ok) return fallback("unavailable");
       onOpenChange(false);
-      if (res.streakMilestone) setCelebration(res.streakMilestone);
     });
   }
 
@@ -177,9 +174,8 @@ export default function OffPlanLogButton({
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     startTransition(async () => {
-      const res = await logOffPlanAction(fd);
+      await logOffPlanAction(fd);
       onOpenChange(false);
-      if (res?.streakMilestone) setCelebration(res.streakMilestone);
     });
   }
 
@@ -559,8 +555,6 @@ export default function OffPlanLogButton({
           </div>
         </SheetContent>
       </Sheet>
-
-      <StreakCelebration milestone={celebration} onClose={() => setCelebration(null)} />
     </>
   );
 }

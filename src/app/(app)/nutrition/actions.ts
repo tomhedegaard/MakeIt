@@ -37,9 +37,7 @@ import {
   removeSkipDay,
 } from "@/lib/data/skip-days";
 import {
-  computeStreak,
   copenhagenIsoDate,
-  isCookingMilestone,
 } from "@/lib/data/nutrition-checkin";
 import { randomUUID } from "crypto";
 
@@ -51,42 +49,6 @@ async function requireMember() {
   const member = await getSession();
   if (!member) redirect("/login");
   return member;
-}
-
-export type LogResult = {
-  /**
-   * Set to the milestone day-count (3/7/14/30) when this log just
-   * advanced the cooking streak across a milestone — the client
-   * shows the celebration moment. Null otherwise.
-   */
-  streakMilestone: number | null;
-};
-
-/**
- * Detect whether an `eaten` log just crossed a cooking-streak
- * milestone. Compares the streak before vs. after the insert: only
- * a strict increase that lands on a milestone counts (so logging a
- * second meal the same day, or a skipped log, never re-fires it).
- *
- * Returns a closure pair — call before() pre-insert, then after()
- * post-insert. Both no-op (return null) outside Supabase mode.
- */
-async function streakMilestoneTracker(
-  memberId: string,
-  loggedForDate: string,
-  status: "eaten" | "skipped",
-  supabase: Awaited<ReturnType<typeof createClient>>,
-) {
-  if (status !== "eaten" || !supabase) {
-    return { after: async (): Promise<number | null> => null };
-  }
-  const before = await computeStreak(memberId, loggedForDate, supabase);
-  return {
-    after: async (): Promise<number | null> => {
-      const next = await computeStreak(memberId, loggedForDate, supabase);
-      return next > before && isCookingMilestone(next) ? next : null;
-    },
-  };
 }
 
 function parseStringList(raw: FormDataEntryValue | null): string[] {
@@ -341,7 +303,7 @@ export async function swapMealAction(formData: FormData): Promise<void> {
  * Photo-log a meal
  * ---------------------------------------------------------------- */
 
-export async function logMealAction(formData: FormData): Promise<LogResult> {
+export async function logMealAction(formData: FormData): Promise<void> {
   const member = await requireMember();
 
   const mealId = String(formData.get("mealId") ?? "") || null;
@@ -351,7 +313,7 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
   const notes = String(formData.get("notes") ?? "") || null;
   const photo = formData.get("photo");
 
-  if (!loggedForDate) return { streakMilestone: null };
+  if (!loggedForDate) return;
 
   // Upload photo if present
   let photoPath: string | null = null;
@@ -372,12 +334,6 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
   }
 
   // Photo-logged meals are always 'eaten' (createLog defaults to it).
-  const tracker = await streakMilestoneTracker(
-    member.id,
-    loggedForDate,
-    "eaten",
-    await createClient(),
-  );
 
   await createLog({
     memberId: member.id,
@@ -389,11 +345,9 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
     notes,
   });
 
-  const streakMilestone = await tracker.after();
 
   revalidatePath("/nutrition");
   revalidatePath("/dashboard");
-  return { streakMilestone };
 }
 
 /* ---------------------------------------------------------------- *
@@ -406,14 +360,14 @@ export async function logMealAction(formData: FormData): Promise<LogResult> {
  * short-circuits if a log already exists for the slot.
  * ---------------------------------------------------------------- */
 
-export async function quickLogAction(formData: FormData): Promise<LogResult> {
+export async function quickLogAction(formData: FormData): Promise<void> {
   const member = await requireMember();
   const mealId = String(formData.get("mealId") ?? "") || null;
   const loggedForDate = String(formData.get("loggedForDate") ?? "");
   const slot = String(formData.get("loggedForSlot") ?? "") as MealSlot | "";
   const status = String(formData.get("status") ?? "eaten") as "eaten" | "skipped";
 
-  if (!loggedForDate || !slot) return { streakMilestone: null };
+  if (!loggedForDate || !slot) return;
 
   const supabase = await createClient();
   if (supabase) {
@@ -426,16 +380,10 @@ export async function quickLogAction(formData: FormData): Promise<LogResult> {
       .limit(1);
     if (existing && existing.length > 0) {
       // Already logged this slot — do nothing rather than duplicate.
-      return { streakMilestone: null };
+      return;
     }
   }
 
-  const tracker = await streakMilestoneTracker(
-    member.id,
-    loggedForDate,
-    status,
-    supabase,
-  );
 
   await createLog({
     memberId: member.id,
@@ -448,11 +396,9 @@ export async function quickLogAction(formData: FormData): Promise<LogResult> {
     notes: null,
   });
 
-  const streakMilestone = await tracker.after();
 
   revalidatePath("/nutrition");
   revalidatePath("/dashboard");
-  return { streakMilestone };
 }
 
 /* ---------------------------------------------------------------- *
@@ -469,7 +415,7 @@ export async function quickLogAction(formData: FormData): Promise<LogResult> {
  * side, this is just the server backstop.
  * ---------------------------------------------------------------- */
 
-export async function logOffPlanAction(formData: FormData): Promise<LogResult> {
+export async function logOffPlanAction(formData: FormData): Promise<void> {
   const member = await requireMember();
 
   const kcal = Number.parseInt(String(formData.get("kcal") ?? ""), 10);
@@ -482,16 +428,10 @@ export async function logOffPlanAction(formData: FormData): Promise<LogResult> {
   // Sanity ranges mirror the migration 0033 CHECK constraints.
   const kcalOk = kcalHidden || (Number.isFinite(kcal) && kcal > 0 && kcal <= 10000);
   const proteinOk = Number.isFinite(proteinG) && proteinG >= 0 && proteinG <= 500;
-  if (!kcalOk || !proteinOk) return { streakMilestone: null };
+  if (!kcalOk || !proteinOk) return;
 
   const loggedForDate = copenhagenIsoDate();
 
-  const tracker = await streakMilestoneTracker(
-    member.id,
-    loggedForDate,
-    "eaten",
-    await createClient(),
-  );
 
   await createLog({
     memberId: member.id,
@@ -507,11 +447,9 @@ export async function logOffPlanAction(formData: FormData): Promise<LogResult> {
     notes: label,
   });
 
-  const streakMilestone = await tracker.after();
 
   revalidatePath("/nutrition");
   revalidatePath("/dashboard");
-  return { streakMilestone };
 }
 
 /* ---------------------------------------------------------------- *
@@ -607,7 +545,7 @@ export async function estimateMealAction(formData: FormData): Promise<EstimateRe
   return estimate ? { status: "ok", estimate } : { status: "unavailable" };
 }
 
-export async function logEstimatedMealAction(formData: FormData): Promise<LogResult & { ok: boolean }> {
+export async function logEstimatedMealAction(formData: FormData): Promise<{ ok: boolean }> {
   const member = await requireMember();
   const parsed = ApprovedSchema.safeParse(
     (() => {
@@ -618,7 +556,7 @@ export async function logEstimatedMealAction(formData: FormData): Promise<LogRes
       }
     })(),
   );
-  if (!parsed.success) return { ok: false, streakMilestone: null };
+  if (!parsed.success) return { ok: false };
   const a = parsed.data;
 
   // The approved photo is stored with the log, like a planned-meal photo.
@@ -636,7 +574,6 @@ export async function logEstimatedMealAction(formData: FormData): Promise<LogRes
   }
 
   const loggedForDate = copenhagenIsoDate();
-  const tracker = await streakMilestoneTracker(member.id, loggedForDate, "eaten", await createClient());
 
   const log = await createLog({
     memberId: member.id,
@@ -661,12 +598,11 @@ export async function logEstimatedMealAction(formData: FormData): Promise<LogRes
     rating: null,
     notes: a.label,
   });
-  if (!log) return { ok: false, streakMilestone: null };
+  if (!log) return { ok: false };
 
-  const streakMilestone = await tracker.after();
   revalidatePath("/nutrition");
   revalidatePath("/dashboard");
-  return { ok: true, streakMilestone };
+  return { ok: true };
 }
 
 /* ---------------------------------------------------------------- *

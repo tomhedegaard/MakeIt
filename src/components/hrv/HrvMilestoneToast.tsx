@@ -17,9 +17,7 @@ type Props = {
  * nothing. Dismiss button is purely cosmetic — the seen-flag is
  * what determines visibility on subsequent loads.
  *
- * Brand vocabulary: no emoji. Matches StreakCelebration.tsx — the
- * existing nutrition-streak celebration uses a typographic stamp,
- * not confetti. We stay in the same restrained register.
+ * Brand vocabulary: no emoji, no confetti.
  */
 export function HrvMilestoneToast({ unseen }: Props) {
   const t = useTranslations("Hrv.toast");

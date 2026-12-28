@@ -8,7 +8,6 @@ import { formatNumber } from "@/lib/utils";
 import type { DailyCheckIn } from "@/lib/data/nutrition-checkin";
 import { quickLogAction } from "@/app/(app)/nutrition/actions";
 import LogMealButton from "@/app/(app)/nutrition/LogMealButton";
-import StreakCelebration from "@/components/nutrition/StreakCelebration";
 import ConfirmSheet from "@/components/ui/ConfirmSheet";
 
 /**
@@ -35,15 +34,12 @@ export default function DailyCheckInCard({
   const t = useTranslations("Nutrition.checkIn");
   const ts = useTranslations("Nutrition.slotLabels");
   const [pending, startTransition] = useTransition();
-  const [celebration, setCelebration] = useState<number | null>(null);
   const [skipOpen, setSkipOpen] = useState(false);
   const tag = intlLocaleTag(useLocale());
   const fmt = (n: number | null) => (n == null ? "-" : formatNumber(n, tag));
 
   if (checkin.state === "no-plan" || !checkin.slot) return null;
 
-  // After-aften and other "nothing to log right now" states still
-  // surface the streak, since that's the daily-habit signal.
   const isActionable = checkin.state === "due" && checkin.meal !== null;
   const showCelebration = checkin.state === "logged" || checkin.state === "skipped";
 
@@ -55,8 +51,7 @@ export default function DailyCheckInCard({
     fd.set("loggedForSlot", checkin.slot);
     fd.set("status", status);
     startTransition(async () => {
-      const res = await quickLogAction(fd);
-      if (res?.streakMilestone) setCelebration(res.streakMilestone);
+      await quickLogAction(fd);
     });
   }
 
@@ -104,27 +99,6 @@ export default function DailyCheckInCard({
             </p>
           ) : null}
         </div>
-        {checkin.streakDays > 0 ? (
-          <div className="text-right shrink-0">
-            <div className="numeric text-section">{checkin.streakDays}</div>
-            <div className="eyebrow">{t("streak")}</div>
-            {checkin.nextMilestone ? (
-              <div className="mt-1 text-micro text-fg-dim whitespace-nowrap">
-                {checkin.nextMilestone.daysAway === 1
-                  ? t("milestoneDaysAwayOne", { days: checkin.nextMilestone.daysAway })
-                  : t("milestoneDaysAwayOther", { days: checkin.nextMilestone.daysAway })}
-              </div>
-            ) : null}
-          </div>
-        ) : checkin.nextMilestone ? (
-          <div className="text-right shrink-0">
-            <div className="text-micro text-fg-dim">
-              {t("milestonePrompt", { days: checkin.nextMilestone.days })}
-              <br />
-              <span className="text-fg">{t("milestoneReward")}</span>
-            </div>
-          </div>
-        ) : null}
       </div>
 
       {/* Macro pill — only when there's a meal to show */}
@@ -211,10 +185,6 @@ export default function DailyCheckInCard({
       title={t("skipConfirm")}
       confirmLabel={t("skipConfirmCta")}
       onConfirm={() => handleQuickLog("skipped")}
-    />
-    <StreakCelebration
-      milestone={celebration}
-      onClose={() => setCelebration(null)}
     />
     </>
   );

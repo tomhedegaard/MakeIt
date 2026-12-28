@@ -49,9 +49,7 @@ vi.mock("@/lib/data/skip-days", () => ({
 }));
 vi.mock("@/lib/data/training-week", () => ({ getTrainingDaysForWeek: vi.fn() }));
 vi.mock("@/lib/data/nutrition-checkin", () => ({
-  computeStreak: vi.fn(),
   copenhagenIsoDate: () => "2026-12-25",
-  isCookingMilestone: vi.fn(),
 }));
 
 import { estimateMealAction, identifyMealAction, isMealEstimateEnabled } from "./actions";

@@ -28,19 +28,6 @@ export type DailyCheckIn = {
    * "already logged" state and lets the card show what was eaten.
    */
   existingLogId: string | null;
-  /**
-   * Consecutive days ending on (or just before) today with at least
-   * one `status='eaten'` log. Skipped days break the streak. This
-   * mirrors the Reps cooking-streak reward, so the number on the
-   * card and the "+50 at 3/7/14/30" milestone are the same number.
-   */
-  streakDays: number;
-  /**
-   * Next streak milestone (3 / 7 / 14 / 30) and how many cooked
-   * days away the member is. Null after 30 — the long game is its
-   * own reward. Used for "Næste belønning: +50 om 2 dage" on the card.
-   */
-  nextMilestone: { days: number; daysAway: number } | null;
   /** Today's logged meals so far (for the "X/3 logget i dag" pip) */
   loggedToday: number;
   mealsToday: number;
@@ -122,8 +109,6 @@ export async function getDailyCheckIn(memberId: string): Promise<DailyCheckIn> {
     slotWindow: null,
     meal: null,
     existingLogId: null,
-    streakDays: 0,
-    nextMilestone: nextMilestoneFor(0),
     loggedToday: 0,
     mealsToday: 0,
   };
@@ -142,9 +127,7 @@ export async function getDailyCheckIn(memberId: string): Promise<DailyCheckIn> {
     .maybeSingle();
 
   if (!plan) {
-    // No plan, but we still want to surface streak from past logs.
-    const streakDays = await computeStreak(memberId, dateIso, supabase);
-    return { ...empty, streakDays, nextMilestone: nextMilestoneFor(streakDays) };
+    return empty;
   }
 
   // Today's meals only.
@@ -205,13 +188,10 @@ export async function getDailyCheckIn(memberId: string): Promise<DailyCheckIn> {
   const isPreview = !activeSlot(hour);
 
   if (!window) {
-    // After aften — nothing to log for today. Show the streak only.
-    const streakDays = await computeStreak(memberId, dateIso, supabase);
+    // After aften — nothing to log for today.
     return {
       ...empty,
       state: "logged",
-      streakDays,
-      nextMilestone: nextMilestoneFor(streakDays),
       loggedToday,
       mealsToday,
     };
@@ -228,8 +208,6 @@ export async function getDailyCheckIn(memberId: string): Promise<DailyCheckIn> {
   } else {
     state = "due";
   }
-
-  const streakDays = await computeStreak(memberId, dateIso, supabase);
 
   return {
     state,
@@ -262,79 +240,7 @@ export async function getDailyCheckIn(memberId: string): Promise<DailyCheckIn> {
         }
       : null,
     existingLogId: existingLog?.id ?? null,
-    streakDays,
-    nextMilestone: nextMilestoneFor(streakDays),
     loggedToday,
     mealsToday,
   };
-}
-
-/**
- * Cooking-streak milestones. Mirrors the Reps payout tiers in the
- * 0015 migration trigger — keep these in sync so the celebration,
- * the "+50 om N dage" hint, and the actual award all agree.
- */
-export const COOKING_MILESTONES = [3, 7, 14, 30] as const;
-
-export type CookingMilestone = (typeof COOKING_MILESTONES)[number];
-
-export function isCookingMilestone(n: number): n is CookingMilestone {
-  return (COOKING_MILESTONES as readonly number[]).includes(n);
-}
-
-function nextMilestoneFor(streakDays: number): { days: number; daysAway: number } | null {
-  const next = COOKING_MILESTONES.find((m) => m > streakDays);
-  if (!next) return null;
-  return { days: next, daysAway: next - streakDays };
-}
-
-/* ---------------------------------------------------------------- *
- * Streak
- * ---------------------------------------------------------------- */
-
-/**
- * Consecutive days (including today if logged today) with at least
- * one `status='eaten'` row. Skipped days break the streak — this
- * matches the Reps cooking-streak award trigger so the number on
- * the card and the milestone payout (+50 at 3/7/14/30) are the same
- * number. Capped at 365 to bound the walk; walks backwards from today.
- */
-export async function computeStreak(
-  memberId: string,
-  todayIso: string,
-  supabase: NonNullable<Awaited<ReturnType<typeof createClient>>>
-): Promise<number> {
-  const cap = 365;
-  const horizonStart = isoMinusDays(todayIso, cap);
-  const { data } = await supabase
-    .from("nutrition_logs")
-    .select("logged_for_date")
-    .eq("member_id", memberId)
-    .eq("status", "eaten")
-    .gte("logged_for_date", horizonStart)
-    .lte("logged_for_date", todayIso);
-
-  if (!data || data.length === 0) return 0;
-
-  const days = new Set<string>();
-  for (const r of data) {
-    if (typeof r.logged_for_date === "string") days.add(r.logged_for_date);
-  }
-
-  // Walk back from today; if today isn't logged, start from yesterday
-  // so a fresh-day visit before logging doesn't show "0 dage".
-  let cursor = todayIso;
-  if (!days.has(cursor)) cursor = isoMinusDays(cursor, 1);
-  let streak = 0;
-  while (streak < cap && days.has(cursor)) {
-    streak += 1;
-    cursor = isoMinusDays(cursor, 1);
-  }
-  return streak;
-}
-
-function isoMinusDays(iso: string, n: number): string {
-  const d = new Date(iso + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() - n);
-  return d.toISOString().slice(0, 10);
 }
