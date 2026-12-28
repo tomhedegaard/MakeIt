@@ -11,9 +11,6 @@ const Schema = z.object({
     "cirkel_share_aggregate_enabled",
     "cirkel_share_daily_enabled",
     "ai_coach_enabled",
-    "notif_mind_check_evening",
-    "notif_ai_coach_morning",
-    "notif_buddy_mental_alert",
   ]),
   value: z.enum(["0", "1"]),
 });

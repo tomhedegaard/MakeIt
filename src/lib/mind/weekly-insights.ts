@@ -6,7 +6,6 @@
  * Spec: docs/superpowers/specs/2026-06-07-mental-health-pillar-v0-design.md §13
  *
  * Surface: /mind/weekly (member-facing)
- * Cron: /api/cron/mental-weekly-insights (Sundays 18:00 UTC)
  */
 
 import type { MentalSessionCompletion, MindCheckLog, JournalEntry } from "./types";

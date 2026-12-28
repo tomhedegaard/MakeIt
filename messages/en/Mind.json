@@ -86,7 +86,7 @@
   },
   "settingsPage": {
     "eyebrow": "Mind · Settings",
-    "title": "Privacy + notifications.",
+    "title": "Privacy.",
     "subtitle": "Munk and coaches cannot see your journal body. Anthropic may see an excerpt for moderation. The rest you can turn on and off.",
     "metaTitle": "Settings · Mind · HQ by MakeIt",
     "crew": {
@@ -112,21 +112,6 @@
       "title": "AI mental coach",
       "rowTitle": "AI coach daily reflection",
       "rowDescription": "The AI reads your mind check, HRV and week and writes a short daily reflection. No access to your journal."
-    },
-    "notifications": {
-      "title": "Notifications",
-      "evening": {
-        "title": "Evening mind check nudge",
-        "description": "20:00 local time if you have not checked in yet."
-      },
-      "morning": {
-        "title": "Morning reflection push",
-        "description": "06:30 local time. The AI coach's daily reflection."
-      },
-      "buddy": {
-        "title": "Buddy mental check-in",
-        "description": "If you and your buddy have not interacted for 7 days and you both said yes to sharing."
-      }
     },
     "streak": "Streak: {current} days · longest: {longest} days."
   },

@@ -99,30 +99,6 @@ export default async function MindSettingsPage() {
           </div>
         </section>
 
-        <section>
-          <h2 className="font-display text-section mb-2">{t("notifications.title")}</h2>
-          <div className="space-y-0">
-            <MentalToggleRow
-              field="notif_mind_check_evening"
-              initialValue={settings.notif_mind_check_evening}
-              title={t("notifications.evening.title")}
-              description={t("notifications.evening.description")}
-            />
-            <MentalToggleRow
-              field="notif_ai_coach_morning"
-              initialValue={settings.notif_ai_coach_morning}
-              title={t("notifications.morning.title")}
-              description={t("notifications.morning.description")}
-            />
-            <MentalToggleRow
-              field="notif_buddy_mental_alert"
-              initialValue={settings.notif_buddy_mental_alert}
-              title={t("notifications.buddy.title")}
-              description={t("notifications.buddy.description")}
-            />
-          </div>
-        </section>
-
         <div className="text-micro text-fg-dim pt-4">
           {t("streak", {
             current: settings.current_streak_days,

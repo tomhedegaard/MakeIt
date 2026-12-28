@@ -91,8 +91,7 @@ export async function deletePushSubscriptionAction(input: {
 
 /**
  * Fire a test notification to the current member's subscriptions.
- * Used by the "Send testbesked" button so members can verify their
- * setup before relying on the daily check-in push.
+ * Used by the "Send testbesked" button so members can verify their setup.
  */
 export async function sendTestPushAction(): Promise<{
   ok: boolean;
@@ -107,7 +106,7 @@ export async function sendTestPushAction(): Promise<{
 
   const sent = await sendPushToMember(member.id, {
     title: "HQ · testbesked",
-    body: "Push virker. Daglige check-in påmindelser kommer kl. 8.",
+    body: "Push virker.",
     url: "/dashboard",
     tag: "test",
   });

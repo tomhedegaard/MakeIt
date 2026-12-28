@@ -2,7 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 import { assertCronAuth } from "@/lib/cron/auth";
 import { recordWatchedCronRun } from "@/lib/data/cron-runs";
 import { createServiceClient } from "@/lib/supabase/service";
-import { sendPushToMember } from "@/lib/push";
 import { buildCoachContext, computeMentalSignal } from "@/lib/mind/coach-context";
 import { generateMentalCoachOutput } from "@/lib/mind/coach-claude";
 import { buildFallbackCoachOutput } from "@/lib/mind/coach-fallback";
@@ -22,7 +21,7 @@ export const maxDuration = 60;
  *
  * For every member with ai_coach_enabled=true AND a mind-check in the
  * last 48h: generate a 200-400 word Danish reflection via Claude,
- * persist to mental_coach_outputs, push notification at 06:30 local.
+ * persist to mental_coach_outputs. No push: the member finds it in the app.
  *
  * Members without a recent mind-check get the "missing-data" nudge
  * instead of a generated reflection.
@@ -40,7 +39,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   const { data: optedIn, error: optedInErr } = await db
     .from("mental_settings")
-    .select("member_id, notif_ai_coach_morning")
+    .select("member_id")
     .eq("ai_coach_enabled", true);
 
   if (optedInErr) {
@@ -51,7 +50,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  const optedInRows = (optedIn ?? []) as { member_id: string; notif_ai_coach_morning: boolean }[];
+  const optedInRows = (optedIn ?? []) as { member_id: string }[];
   if (optedInRows.length === 0) {
     const body = { ok: true, generated: 0, fallback: 0, nudged: 0, candidates: 0 };
     await recordWatchedCronRun(svc, "mental-coach-daily", body);
@@ -109,19 +108,12 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       const todayLog =
         allLogs.find((l) => l.logged_date === today) ?? null;
 
-      // No mind-check in last 48h → push "missing data" nudge instead.
+      // No mind-check in last 48h → skip.
       const recentEnough = allLogs.some(
         (l) => l.logged_date >= isoDateNDaysAgo(2),
       );
       if (!recentEnough) {
-        if (row.notif_ai_coach_morning) {
-          await sendPushToMember(memberId, {
-            title: "HQ venter",
-            body: "Vi mangler dit mind-check for at give dig dagens refleksion.",
-            url: "/mind/check",
-            tag: "mind-coach-missing-data",
-          });
-        }
+        // No reflection without a recent mind-check. Counted, not pushed.
         nudged++;
         continue;
       }
@@ -193,15 +185,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       if (upsertErr) {
         failures.push({ memberId, reason: upsertErr.message });
         continue;
-      }
-
-      if (row.notif_ai_coach_morning) {
-        await sendPushToMember(memberId, {
-          title: "HQ",
-          body: "Dagens refleksion er klar.",
-          url: "/mind/today",
-          tag: "mind-coach-daily",
-        });
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);

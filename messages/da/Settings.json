@@ -23,8 +23,8 @@
   },
   "notifications": {
     "title": "Hvornår vi må skrive til dig",
-    "pushTitle": "Push-påmindelser",
-    "pushDescription": "Notifikation på telefonen når det er tid til at logge mad eller starte session. Kræver at du tillader notifikationer i browseren.",
+    "pushTitle": "Push-beskeder",
+    "pushDescription": "Notifikationer på telefonen fra HQ. Der sendes ingen faste påmindelser. Kræver at du tillader notifikationer i browseren.",
     "formCheckLabel": "Coach-noter på dine form-checks",
     "formCheckSub": "Mail når Mikael har gennemgået og skrevet en note.",
     "mentionLabel": "@mentions",
