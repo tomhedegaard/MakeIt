@@ -710,17 +710,6 @@ async function maybeFireBuddyMentalShareUnlock(
 
   if ((existingMarker ?? []).length > 0) return;
 
-  // Lookup handles for the push body.
-  const { data: members } = await db
-    .from("members")
-    .select("id, handle")
-    .in("id", [memberId, buddyId]);
-  const handleMap = new Map(
-    ((members ?? []) as { id: string; handle: string }[]).map((m) => [m.id, m.handle]),
-  );
-  const myHandle = handleMap.get(memberId) ?? "din buddy";
-  const buddyHandle = handleMap.get(buddyId) ?? "din buddy";
-
   await db.from("mental_settings_log").insert({
     member_id: memberId,
     field: "_buddy_share_unlock_push",
@@ -730,26 +719,20 @@ async function maybeFireBuddyMentalShareUnlock(
 
   // Best-effort push to both — failure leaves the marker so we don't
   // double-fire on retry, which is the right tradeoff for v0.
+  // Neutral on purpose: no buddy name and no mention of mental sharing,
+  // so nothing personal can be read off a locked phone.
   const { sendPushToMember } = await import("@/lib/push");
-  try {
-    await sendPushToMember(memberId, {
-      title: "Mental-deling låst op",
-      body: `Du og ${buddyHandle} deler nu jeres signal. I kan tjekke ind på hinanden uden ord.`,
-      url: "/buddy",
-      tag: "mind-buddy-share-unlock",
-    });
-  } catch (e) {
-    console.warn("[mind] push to member failed", e);
-  }
-  try {
-    await sendPushToMember(buddyId, {
-      title: "Mental-deling låst op",
-      body: `Du og ${myHandle} deler nu jeres signal. I kan tjekke ind på hinanden uden ord.`,
-      url: "/buddy",
-      tag: "mind-buddy-share-unlock",
-    });
-  } catch (e) {
-    console.warn("[mind] push to buddy failed", e);
+  for (const id of [memberId, buddyId]) {
+    try {
+      await sendPushToMember(id, {
+        title: "Nyt fra din buddy",
+        body: "Åbn HQ for at se det.",
+        url: "/buddy",
+        tag: "mind-buddy-share-unlock",
+      });
+    } catch (e) {
+      console.warn("[mind] buddy-share push failed", e);
+    }
   }
 }
 
