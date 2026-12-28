@@ -205,7 +205,7 @@
     "metaTitle": "Your week · Mind · HQ by MakeIt",
     "eyebrow": "Mind · Your week",
     "title": "Last 7 days.",
-    "subtitle": "Mondays at 18:00 local time we send a mental week summary as a push."
+    "subtitle": "Energy, stress, focus and activity over the last 7 days."
   },
   "sessionsPage": {
     "metaTitle": "Sessions · Mind · HQ by MakeIt",
@@ -356,7 +356,7 @@
     "journal": "Journal",
     "delta": "{delta} vs last week",
     "unchanged": "unchanged",
-    "footer": "Compared with the week before. Mondays at 18:00 we send you a mental week summary as a push. You can turn it off at <link>/mind/settings</link>."
+    "footer": "Compared with the week before."
   },
   "safetyLine": {
     "notTreatment": "The app is not treatment.",

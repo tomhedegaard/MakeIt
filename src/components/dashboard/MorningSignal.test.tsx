@@ -74,4 +74,12 @@ describe("MorningSignal", () => {
     expect(links.length).toBe(3);
     for (const a of links) expect(a).toMatch(/class="relative /);
   });
+
+  it("links the weekly together card to Crew at /community", () => {
+    // together: true skips TogetherAnswer, which needs the app router.
+    const together = render(<MorningSignal input={{ ...input, together: true }} />);
+    expect(together).toContain('data-domain="together"');
+    expect(together).toContain('href="/community"');
+    expect(together).not.toContain('href="/crew"');
+  });
 });

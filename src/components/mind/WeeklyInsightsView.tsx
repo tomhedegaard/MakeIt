@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { WeeklyInsights } from "@/lib/mind/weekly-insights";
 
@@ -72,15 +71,7 @@ export default function WeeklyInsightsView({
         </div>
       </section>
 
-      <p className="text-fg-dim text-meta">
-        {t.rich("footer", {
-          link: (chunks) => (
-            <Link href="/mind/settings" className="text-fg">
-              {chunks}
-            </Link>
-          ),
-        })}
-      </p>
+      <p className="text-fg-dim text-meta">{t("footer")}</p>
     </div>
   );
 }

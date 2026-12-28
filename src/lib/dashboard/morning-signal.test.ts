@@ -95,7 +95,9 @@ describe("buildMorningSignal", () => {
   it("ends with the weekly together card: a question, a yes or a no without a warning", () => {
     const ask = buildMorningSignal({ ...base, together: null });
     expect(ask.map((c) => c.domain)).toEqual(["heart", "food", "mind", "together"]);
-    expect(ask[3]).toMatchObject({ valueKey: "togetherAsk", why: [{ key: "togetherAskWhy" }], ink: null });
+    expect(ask[3]).toMatchObject({ href: "/community", valueKey: "togetherAsk", why: [{ key: "togetherAskWhy" }], ink: null });
+    expect(buildMorningSignal({ ...base, together: true })[3].href).toBe("/community");
+    expect(buildMorningSignal({ ...base, together: false })[3].href).toBe("/community");
     expect(buildMorningSignal({ ...base, together: true })[3].valueKey).toBe("togetherYes");
     expect(buildMorningSignal({ ...base, together: false })[3].valueKey).toBe("togetherNo");
   });
