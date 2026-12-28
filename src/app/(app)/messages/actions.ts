@@ -102,21 +102,12 @@ export async function sendMessageAction(
   }
 
   // Push to the recipient — fire and forget; failures don't block
-  // the send. We craft the title/body so it works as a phone-lock
-  // peek without leaking sensitive content.
+  // the send. Neutral on purpose: no sender and no message text, so
+  // nothing personal can be read off a locked phone.
   if (PUSH_ENABLED && recipientId) {
-    const senderHandle = member.handle ?? "HQ";
-    const previewBody =
-      input.kind === "text"
-        ? (input.body ?? "").slice(0, 120)
-        : input.kind === "image"
-        ? "📷 Foto"
-        : input.kind === "audio"
-        ? "🎙️ Lydbesked"
-        : "🎬 Video";
     sendPushToMember(recipientId, {
-      title: `Ny besked fra @${senderHandle}`,
-      body: previewBody,
+      title: "Ny besked",
+      body: "Åbn HQ for at læse den.",
       url: member.isCoach ? "/messages" : `/coach/members/${member.id}`,
       tag: `chat:${conversationId}`,
     }).catch(() => undefined);
