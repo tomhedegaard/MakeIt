@@ -116,7 +116,8 @@
       "food": "Mad",
       "mind": "Sind",
       "body": "Kropsvægt",
-      "sleep": "Søvn"
+      "sleep": "Søvn",
+      "together": "Sammen"
     },
     "values": {
       "belowBand": "Under bånd",
@@ -130,7 +131,10 @@
       "down": "Retning ned",
       "up": "Retning op",
       "stable": "Stabil",
-      "logSleep": "Log din søvn"
+      "logSleep": "Log din søvn",
+      "togetherAsk": "Med nogen i denne uge?",
+      "togetherYes": "Ja, i denne uge",
+      "togetherNo": "Ikke i denne uge"
     },
     "unit": {
       "ms": "ms",
@@ -158,10 +162,18 @@
       "pejlemaerke": "Pejlemærke sat",
       "logSleepWhy": "Sengetid og opvågning, uden ur",
       "sleepGuide": "7–9 timer passer til de fleste voksne",
-      "sleepAverage": "Snit {avg} timer over {nights} nætter"
+      "sleepAverage": "Snit {avg} timer over {nights} nætter",
+      "togetherAskWhy": "Et måltid, en gåtur eller en træning tæller",
+      "togetherYesWhy": "Fællesskab hænger sammen med et længere liv",
+      "togetherNoWhy": "Et opkald eller en gåtur med en ven tæller"
     },
     "sr": {
       "card": "{label}. {main}. {why}."
+    },
+    "together": {
+      "yes": "Ja",
+      "no": "Ikke i denne uge",
+      "group": "Svar på ugens spørgsmål"
     }
   }
 }

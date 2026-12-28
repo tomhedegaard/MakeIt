@@ -345,6 +345,30 @@ export async function getRecentSleepNights(
   });
 }
 
+/**
+ * This week's answer (Monday to today, UTC) to "did you do something with
+ * other people?", or `null` when not answered yet. Demo mode → `null`.
+ */
+export async function getTogetherThisWeek(memberId: string): Promise<boolean | null> {
+  const supabase = await createClient();
+  if (!supabase) return null;
+
+  const now = new Date();
+  const monday = new Date(now.getTime() - ((now.getUTCDay() + 6) % 7) * 86_400_000).toISOString().slice(0, 10);
+  const { data: row } = await supabase
+    .from("hrv_lifestyle_logs")
+    .select("value")
+    .eq("member_id", memberId)
+    .eq("event_type", "together")
+    .gte("logged_for_date", monday)
+    .order("logged_for_date", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const answer = (row?.value as { with?: unknown } | null)?.with;
+  return typeof answer === "boolean" ? answer : null;
+}
+
 /** A member's stored weekly HRV insight, shaped for the `/hrv` UI. */
 export interface WeeklyInsight {
   weekStart: string;

@@ -116,7 +116,8 @@
       "food": "Food",
       "mind": "Mind",
       "body": "Body weight",
-      "sleep": "Sleep"
+      "sleep": "Sleep",
+      "together": "Together"
     },
     "values": {
       "belowBand": "Below band",
@@ -130,7 +131,10 @@
       "down": "Heading down",
       "up": "Heading up",
       "stable": "Stable",
-      "logSleep": "Log your sleep"
+      "logSleep": "Log your sleep",
+      "togetherAsk": "With someone this week?",
+      "togetherYes": "Yes, this week",
+      "togetherNo": "Not this week"
     },
     "unit": {
       "ms": "ms",
@@ -158,10 +162,18 @@
       "pejlemaerke": "Direction weight set",
       "logSleepWhy": "Bedtime and wake-up, no watch needed",
       "sleepGuide": "7–9 hours suits most adults",
-      "sleepAverage": "Average {avg} hours over {nights} nights"
+      "sleepAverage": "Average {avg} hours over {nights} nights",
+      "togetherAskWhy": "A meal, a walk or a workout counts",
+      "togetherYesWhy": "Being with others is linked to a longer life",
+      "togetherNoWhy": "A call or a walk with a friend counts"
     },
     "sr": {
       "card": "{label}. {main}. {why}."
+    },
+    "together": {
+      "yes": "Yes",
+      "no": "Not this week",
+      "group": "Answer this week's question"
     }
   }
 }

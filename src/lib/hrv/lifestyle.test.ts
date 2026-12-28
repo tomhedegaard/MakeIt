@@ -6,7 +6,7 @@ import {
 } from "./lifestyle";
 
 describe("LIFESTYLE_EVENT_TYPES", () => {
-  it("contains exactly the 6 event-type strings", () => {
+  it("contains exactly the event-type strings", () => {
     expect([...LIFESTYLE_EVENT_TYPES]).toEqual([
       "alcohol_drinks",
       "sleep_hours",
@@ -14,6 +14,7 @@ describe("LIFESTYLE_EVENT_TYPES", () => {
       "late_meal",
       "sick",
       "menstrual_start",
+      "together",
     ]);
   });
 });

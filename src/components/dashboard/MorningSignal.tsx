@@ -4,6 +4,7 @@ import { intlLocaleTag } from "@/i18n/config";
 import { formatNumber } from "@/lib/utils";
 import Sparkline from "@/components/ui/Sparkline";
 import OffPlanLogButton from "@/app/(app)/nutrition/OffPlanLogButton";
+import TogetherAnswer from "@/components/dashboard/TogetherAnswer";
 
 import {
   buildMorningSignal,
@@ -73,6 +74,11 @@ export default function MorningSignal({
             {card.domain === "food" ? (
               <div className="px-2 pb-3 sm:px-3 -mt-2">
                 <OffPlanLogButton estimateEnabled={estimateEnabled} variant="card" hideNumbers={input.hideNumbers} />
+              </div>
+            ) : null}
+            {card.valueKey === "togetherAsk" ? (
+              <div className="px-4 pb-4 sm:px-5 -mt-1">
+                <TogetherAnswer />
               </div>
             ) : null}
           </li>

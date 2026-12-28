@@ -6,7 +6,7 @@
  * or the database. No IO. See spec §6.
  */
 
-/** The six lifestyle event types stored in `hrv_lifestyle_logs.event_type`. */
+/** The lifestyle event types stored in `hrv_lifestyle_logs.event_type`. */
 export const LIFESTYLE_EVENT_TYPES = [
   "alcohol_drinks",
   "sleep_hours",
@@ -14,9 +14,10 @@ export const LIFESTYLE_EVENT_TYPES = [
   "late_meal",
   "sick",
   "menstrual_start",
+  "together",
 ] as const;
 
-/** Union of the six valid `event_type` strings. */
+/** Union of the valid `event_type` strings. */
 export type LifestyleEventType = (typeof LIFESTYLE_EVENT_TYPES)[number];
 
 /** The four self-reported feeling states for the `feeling` event. */
@@ -55,6 +56,11 @@ export interface MenstrualStartValue {
   date: string;
 }
 
+/** `value` jsonb shape for `together` — did something with other people this week. */
+export interface TogetherValue {
+  with: boolean;
+}
+
 /** Mapping from each event type to its normalized `value` object shape. */
 export interface LifestyleValueMap {
   alcohol_drinks: AlcoholDrinksValue;
@@ -63,6 +69,7 @@ export interface LifestyleValueMap {
   late_meal: LateMealValue;
   sick: SickValue;
   menstrual_start: MenstrualStartValue;
+  together: TogetherValue;
 }
 
 /** Discriminated union of all normalized lifestyle `value` objects. */
@@ -169,6 +176,13 @@ export function validateLifestyleValue(
         );
       }
       return { date };
+    }
+    case "together": {
+      const rec = asRecord(value);
+      if (typeof rec.with !== "boolean") {
+        throw new Error("together.with must be a boolean");
+      }
+      return { with: rec.with };
     }
     default:
       throw new Error(`unknown lifestyle event type: ${eventType}`);
