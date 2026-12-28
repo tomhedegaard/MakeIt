@@ -115,7 +115,8 @@
       "heart": "Heart",
       "food": "Food",
       "mind": "Mind",
-      "body": "Body weight"
+      "body": "Body weight",
+      "sleep": "Sleep"
     },
     "values": {
       "belowBand": "Below band",
@@ -128,7 +129,8 @@
       "logWeight": "Log your weight",
       "down": "Heading down",
       "up": "Heading up",
-      "stable": "Stable"
+      "stable": "Stable",
+      "logSleep": "Log your sleep"
     },
     "unit": {
       "ms": "ms",
@@ -137,7 +139,8 @@
       "scale": "of 5",
       "kg": "kg",
       "protein": "g protein",
-      "proteinOf": "of {of} g protein"
+      "proteinOf": "of {of} g protein",
+      "hours": "hours last night"
     },
     "why": {
       "band": "Your normal range {low} to {high} ms",
@@ -152,7 +155,10 @@
       "proteinOf": "{value} of {of} g protein",
       "logWeightWhy": "A 7-day average, never a single weigh-in",
       "average": "7-day average",
-      "pejlemaerke": "Direction weight set"
+      "pejlemaerke": "Direction weight set",
+      "logSleepWhy": "Bedtime and wake-up, no watch needed",
+      "sleepGuide": "7–9 hours suits most adults",
+      "sleepAverage": "Average {avg} hours over {nights} nights"
     },
     "sr": {
       "card": "{label}. {main}. {why}."

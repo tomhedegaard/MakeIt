@@ -27,7 +27,8 @@ import { getDailyIntake } from "@/lib/data/nutrition-intake";
 import { getOrCreateNutritionProfile } from "@/lib/data/nutrition";
 import { resolveDailyTargets } from "@/lib/nutrition/plan-macros";
 import { getTodayAdaptation } from "@/lib/data/today-adaptation";
-import { getHrvReadingSeries } from "@/lib/data/hrv";
+import { getHrvReadingSeries, getRecentSleepNights } from "@/lib/data/hrv";
+import { sleepSummary } from "@/lib/hrv/sleep";
 import { getMemberBody } from "@/lib/data/body";
 import { getRecentWeights } from "@/lib/data/weight";
 import { copenhagenIsoDate } from "@/lib/data/nutrition-checkin";
@@ -236,6 +237,15 @@ export default async function TodayPage() {
           pejlemaerkeKg: body.pejlemaerkeKg,
         }
       : null;
+
+  // Sleep the member logged on Heart (same UTC day key as the log action).
+  const sleepNights = await getRecentSleepNights(member.id);
+  const sleepWeek = sleepSummary(sleepNights);
+  const sleepSignal = {
+    lastNight: sleepNights.find((n) => n.date === new Date().toISOString().slice(0, 10))?.hours ?? null,
+    avgHours: sleepWeek?.avgHours ?? null,
+    nights: sleepWeek?.nights ?? 0,
+  };
 
   const todayRaw = todayCardForSurface({
     connected,
@@ -486,6 +496,7 @@ export default async function TodayPage() {
           trainingDay: today != null,
           hideNumbers: body.hideNumbers,
           weight: weightCard,
+          sleep: sleepSignal,
         }}
       />
       </div>
