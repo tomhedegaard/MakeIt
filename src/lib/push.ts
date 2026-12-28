@@ -1,7 +1,7 @@
 import "server-only";
 import webpush from "web-push";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
 
 /* ================================================================ *
  * VAPID setup — env vars wire the server's identity for the push
@@ -59,23 +59,11 @@ export async function sendPushToMember(
   memberId: string,
   payload: PushPayload
 ): Promise<number> {
-  const supabase = await createClient();
-  if (!supabase) return 0;
-  return dispatchPush(supabase, memberId, payload);
-}
-
-/**
- * Same as sendPushToMember but takes an explicit Supabase client.
- * Cron jobs run without a user session, so they must pass a
- * service-role client — the cookie-aware createClient() would be
- * an anon client and RLS would hide every push_subscriptions row.
- */
-export async function sendPushToMemberWithClient(
-  supabase: SupabaseClient,
-  memberId: string,
-  payload: PushPayload
-): Promise<number> {
-  return dispatchPush(supabase, memberId, payload);
+  if (!ensureVapid()) return 0;
+  // Service role on purpose: the sender is rarely the recipient, and RLS
+  // only lets a member read their own subscriptions. Callers decide who
+  // may be notified; this only looks up where to deliver.
+  return dispatchPush(createServiceClient(), memberId, payload);
 }
 
 async function dispatchPush(
