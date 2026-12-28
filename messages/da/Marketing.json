@@ -29,7 +29,7 @@
         "a": "Ja. Du kan pause dit aktive program direkte i appen — sessioner og uge-progression fryser. Når du genoptager, regenereres næste uge automatisk så du ikke skal kæmpe med stale targets. For abonnementet skal du pause via Stripe Customer Portal."
       },
       "irl": {
-        "q": "Er det her erstatning for personlig træning IRL?",
+        "q": "Er det her erstatning for fysisk personlig træning?",
         "a": "For 95% af lifters: ja. AI form-check + ugentlig coach review fanger det meste. For dem der vil have noget mere — 1:1 add-on'en giver dig direkte Signal-adgang til Mikael og en ugentlig 30-min videosession. Begrænset til 8 pladser ad gangen."
       },
       "cheaper": {
@@ -297,7 +297,7 @@
       },
       "meterLabel": "Athlete · 1.240 af 5.000 reps",
       "meterNote": "Eksempel",
-      "earnHeading": "Sådan optjenes reps",
+      "earnHeading": "Sådan optjenes Reps",
       "earn": {
         "sessions": "Pas",
         "formChecks": "Form-checks",

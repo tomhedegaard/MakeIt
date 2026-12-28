@@ -429,7 +429,7 @@ describe("CDO DA/EN bodycopy — seed / demo catalog fixtures", () => {
     expect(lifter.perks).not.toContain("Adgang til crew-feed");
     expect(athlete.perks).toContain("Først til drops");
     expect(beast.perks).toContain("Valgfri strap-farve (1 stk/år)");
-    expect(beast.perks).toContain("VIP til træf IRL");
+    expect(beast.perks).toContain("VIP til fysiske træf");
     expect(legend.perks).toContain("Begrænset drop med dit navn");
     expect(legend.perks.join("\n")).not.toMatch(/^Limited /m);
     expect(enLegend.perks).toContain("Limited drop with your name");
