@@ -22,8 +22,7 @@ export async function generateMetadata() {
 
 /**
  * `/mind/weekly` — last 7 days vs prior 7. Computed on the fly so no
- * new table is required for v0. The Monday cron uses the same compute
- * to build push-notification headlines.
+ * new table is required for v0.
  */
 export default async function MindWeeklyPage() {
   const member = await getSession();

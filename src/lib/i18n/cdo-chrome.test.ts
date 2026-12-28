@@ -399,4 +399,18 @@ describe("CDO DA/EN chrome — Crew / HRV / Mig empty surfaces", () => {
     expect(page).not.toContain("Skift på Indstillinger");
     expect(page).not.toContain("Change in Settings");
   });
+
+  it("keeps /mind/weekly copy free of the removed Monday push promise", () => {
+    const daWeekly = daMind.weeklyPage as { subtitle: string };
+    const enWeekly = enMind.weeklyPage as { subtitle: string };
+    const daFooter = (daMind.weekly as { footer: string }).footer;
+    const enFooter = (enMind.weekly as { footer: string }).footer;
+    for (const s of [daWeekly.subtitle, enWeekly.subtitle, daFooter, enFooter]) {
+      expect(s).not.toMatch(/18:00/);
+      expect(s).not.toMatch(/push/i);
+      expect(s).not.toMatch(/\/mind\/settings/);
+    }
+    expect(daFooter).toBe("Sammenlignet med ugen før.");
+    expect(enFooter).toBe("Compared with the week before.");
+  });
 });

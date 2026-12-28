@@ -166,7 +166,7 @@ function sleepCard(sleep: NonNullable<MorningSignalInput["sleep"]>): MorningSign
 /** A weekly yes or no. Never counted, never a streak; a "no" gets no warning. */
 function togetherCard(answer: boolean | null): MorningSignalCard {
   const state = answer === null ? "Ask" : answer ? "Yes" : "No";
-  return { domain: "together", href: "/crew", valueKey: `together${state}`, why: [{ key: `together${state}Why` }], ink: null };
+  return { domain: "together", href: "/community", valueKey: `together${state}`, why: [{ key: `together${state}Why` }], ink: null };
 }
 
 function mindCard(mind: MorningSignalInput["mind"]): MorningSignalCard {

@@ -205,7 +205,7 @@
     "metaTitle": "Din uge · Sind · HQ by MakeIt",
     "eyebrow": "Sind · Din uge",
     "title": "Sidste 7 dage.",
-    "subtitle": "Mandage 18:00 lokal tid sender vi en mental uge-resumé som push."
+    "subtitle": "Energi, stress, fokus og aktivitet de sidste 7 dage."
   },
   "sessionsPage": {
     "metaTitle": "Sessioner · Sind · HQ by MakeIt",
@@ -356,7 +356,7 @@
     "journal": "Journal",
     "delta": "{delta} vs sidste uge",
     "unchanged": "uændret",
-    "footer": "Sammenlignet med ugen før. Mandage 18:00 sender vi dig en mental uge-resumé som push. Du kan slå det fra på <link>/mind/settings</link>."
+    "footer": "Sammenlignet med ugen før."
   },
   "safetyLine": {
     "notTreatment": "Appen er ikke behandling.",
