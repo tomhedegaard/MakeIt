@@ -30,4 +30,15 @@ describe("BAL-08 (0080)", () => {
       }
     }
   });
+
+  it("0081 finds the rows 0080 wrote and puts both sides in every set", () => {
+    const fix = readFileSync("supabase/migrations/0081_balanced_health_per_side.sql", "utf8");
+    const oldCues = [...fix.matchAll(/and e\.cue = '([^']+)'/g)].map((m) => m[1]);
+    expect(oldCues).toHaveLength(2);
+    for (const cue of oldCues) expect(sql).toContain(`'${cue}'`);
+    const oldSets = fix.match(/and e\.sets = '([^']+)'/)![1];
+    expect(rows.find((r) => r.slug === "single-leg-balance")!.sets).toEqual(JSON.parse(oldSets));
+    const newSets = JSON.parse(fix.match(/^\s+sets = '([^']+)'/m)![1]) as { seconds: number }[];
+    expect(newSets.map((s) => s.seconds)).toEqual([60, 60]);
+  });
 });
