@@ -131,6 +131,13 @@ export async function skipSessionAction(
 
   if (error) return { ok: false };
 
+  // The skipped pas may have been the last one standing between the
+  // member and next week.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user) await maybeAdvanceWeek(user.id);
+
   revalidatePath(`/session/${sessionId}`);
   revalidatePath("/dashboard");
   revalidatePath("/coaching");

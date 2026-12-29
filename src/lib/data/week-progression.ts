@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { isYouthAccount } from "@/lib/youth/account";
 import {
+  basisAfterDeload,
   isDeloadWeek,
   progressWeek,
   ADULT_PROGRESSION,
@@ -8,10 +9,48 @@ import {
   type PrevSession,
 } from "@/lib/data/program-generator";
 
+type Supabase = NonNullable<Awaited<ReturnType<typeof createClient>>>;
+
 /**
- * Detect when the active program's current week is fully complete and,
- * if so, generate the next week. Idempotent and safe to call from
- * server actions on every session completion.
+ * Sessions are inserted just before their assignment row, so an earlier
+ * run of the same program is told apart by age, with a little slack.
+ * ponytail: time window; put assignment_id on sessions if it ever misfires.
+ */
+const ASSIGNMENT_SLACK_MS = 10 * 60_000;
+
+async function loadWeek(
+  supabase: Supabase,
+  scope: { memberId: string; programId: string; since: string },
+  week: number,
+): Promise<PrevSession[]> {
+  const { data } = await supabase
+    .from("sessions")
+    .select(
+      `
+      day_label, title, estimated_minutes, scheduled_for,
+      exercises:session_exercises(
+        exercise_id, exercise_name, cue, position, planned,
+        sets:session_sets(
+          position, target_reps, target_weight, target_rpe, rest_sec,
+          target_seconds, target_distance_m,
+          logged_reps, logged_weight, logged_rpe, logged_at
+        )
+      )
+    `
+    )
+    .eq("member_id", scope.memberId)
+    .eq("program_id", scope.programId)
+    .gte("created_at", scope.since)
+    .eq("week", week)
+    .order("scheduled_for");
+  return (data ?? []) as unknown as PrevSession[];
+}
+
+/**
+ * Detect when the active program's current week is over (every session
+ * completed or skipped) and, if so, generate the next week. Idempotent
+ * and safe to call from server actions whenever a session is completed
+ * or skipped.
  *
  * Returns the new week number when advancement happened, otherwise null.
  */
@@ -26,7 +65,7 @@ export async function maybeAdvanceWeek(
     .from("program_assignments")
     .select(
       `
-      id, program_id, current_week,
+      id, program_id, current_week, started_at,
       programs:programs(weeks)
     `
     )
@@ -40,15 +79,23 @@ export async function maybeAdvanceWeek(
   const totalWeeks = programs?.weeks ?? 12;
   const week = pa.current_week as number;
 
-  // All sessions for this week completed?
-  const { count: incomplete } = await supabase
+  const scope = {
+    memberId,
+    programId: pa.program_id,
+    since: new Date(Date.parse(pa.started_at) - ASSIGNMENT_SLACK_MS).toISOString(),
+  };
+
+  // Anything left to train this week, in this run of this program?
+  const { count: open, error: openErr } = await supabase
     .from("sessions")
     .select("id", { count: "exact", head: true })
     .eq("member_id", memberId)
+    .eq("program_id", pa.program_id)
+    .gte("created_at", scope.since)
     .eq("week", week)
-    .neq("status", "completed");
+    .in("status", ["scheduled", "active"]);
 
-  if ((incomplete ?? 0) > 0) return null;
+  if (openErr || (open ?? 0) > 0) return null;
 
   // End of program — mark assignment completed, no new week.
   if (week >= totalWeeks) {
@@ -59,36 +106,41 @@ export async function maybeAdvanceWeek(
     return { completed: true };
   }
 
-  // Pull the just-completed week as the basis for progression.
-  const { data: prev } = await supabase
-    .from("sessions")
-    .select(
-      `
-      day_label, title, estimated_minutes, scheduled_for,
-      exercises:session_exercises(
-        exercise_name, cue, position,
-        sets:session_sets(
-          position, target_reps, target_weight, target_rpe, rest_sec,
-          logged_reps, logged_weight, logged_rpe, logged_at
-        )
-      )
-    `
-    )
-    .eq("member_id", memberId)
-    .eq("week", week)
-    .order("scheduled_for");
-
-  if (!prev || prev.length === 0) return null;
-
   const nextWeek = week + 1;
   const isDeload = isDeloadWeek(nextWeek);
+
+  // A coach may already have laid out every week: just move on to it.
+  const { count: laidOut, error: laidOutErr } = await supabase
+    .from("sessions")
+    .select("id", { count: "exact", head: true })
+    .eq("member_id", memberId)
+    .eq("program_id", pa.program_id)
+    .gte("created_at", scope.since)
+    .eq("week", nextWeek);
+  if (laidOutErr) return null;
+  if ((laidOut ?? 0) > 0) {
+    await supabase
+      .from("program_assignments")
+      .update({ current_week: nextWeek })
+      .eq("id", pa.id);
+    return { advancedTo: nextWeek, isDeload };
+  }
+
+  // The week that just ended is the basis for progression.
+  let prev = await loadWeek(supabase, scope, week);
+  if (prev.length === 0) return null;
+  if (isDeloadWeek(week)) {
+    const before = await loadWeek(supabase, scope, week - 1);
+    if (before.length > 0) prev = basisAfterDeload(before, prev);
+  }
+
   const { data: memberRow } = await supabase
     .from("members")
     .select("weekly_frequency")
     .eq("id", memberId)
     .maybeSingle();
   const nextSessions = progressWeek(
-    prev as unknown as PrevSession[],
+    prev,
     isDeload,
     (await isYouthAccount(memberId)) ? YOUTH_PROGRESSION : ADULT_PROGRESSION,
     memberRow?.weekly_frequency ?? null,
@@ -129,6 +181,7 @@ export async function maybeAdvanceWeek(
         .from("session_exercises")
         .insert({
           session_id: sessionRow.id,
+          exercise_id: ex.exerciseId,
           exercise_name: ex.name,
           cue: ex.cue,
           position: i + 1,
@@ -144,6 +197,8 @@ export async function maybeAdvanceWeek(
           target_reps: set.reps,
           target_weight: set.weight,
           target_rpe: set.rpe,
+          target_seconds: set.seconds,
+          target_distance_m: set.distanceM,
           rest_sec: set.restSec,
         }))
       );
