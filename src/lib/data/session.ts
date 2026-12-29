@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { parseExercisePhases } from "@/lib/data/exercises";
 import { resolveSessionDemoAssetUrl } from "@/lib/data/session-demo-assets";
 import type { ExerciseLibrary, Session, SessionStatus } from "@/lib/workout";
+import type { PlannedExercise } from "@/lib/data/program-generator";
 import type { MuscleGroup } from "@/lib/data/muscle-groups";
 
 /**
@@ -30,14 +31,16 @@ export async function getFullSession(
       id, week, day_label, title, estimated_minutes, status, scheduled_for,
       program:programs(code, name),
       exercises:session_exercises(
-        id, exercise_name, cue, position,
+        id, exercise_name, cue, position, planned,
         library:exercises(
           id, slug, primary_muscles, secondary_muscles, tertiary_muscles,
           cues, mistakes, demo_asset_url, phases
         ),
         sets:session_sets(
           id, position, target_reps, target_weight, target_rpe, rest_sec,
-          logged_reps, logged_weight, logged_rpe, logged_at
+          target_seconds, target_distance_m,
+          logged_reps, logged_weight, logged_rpe, logged_at,
+          logged_seconds, logged_distance_m
         )
       )
     `
@@ -68,6 +71,7 @@ export async function getFullSession(
       name: ex.exercise_name,
       cue: ex.cue ?? undefined,
       library: shapeLibrary(ex.library),
+      swappedFrom: (ex.planned as unknown as PlannedExercise | null)?.exercise_name,
       sets: (ex.sets ?? [])
         .slice()
         .sort((a, b) => a.position - b.position)
@@ -77,10 +81,14 @@ export async function getFullSession(
           targetWeight: Number(s.target_weight ?? 0),
           chooseWeight: s.target_weight == null || undefined,
           targetRpe: s.target_rpe != null ? Number(s.target_rpe) : undefined,
+          targetSeconds: s.target_seconds ?? undefined,
+          targetDistanceM: s.target_distance_m ?? undefined,
           restSec: s.rest_sec ?? 0,
           loggedReps: s.logged_reps ?? undefined,
           loggedWeight: s.logged_weight != null ? Number(s.logged_weight) : undefined,
           loggedRpe: s.logged_rpe != null ? Number(s.logged_rpe) : undefined,
+          loggedSeconds: s.logged_seconds ?? undefined,
+          loggedDistanceM: s.logged_distance_m ?? undefined,
           done: s.logged_at != null,
         })),
     })),

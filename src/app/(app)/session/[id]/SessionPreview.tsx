@@ -5,6 +5,7 @@ import Container from "@/components/Container";
 import AnatomyFigure from "@/components/anatomy/AnatomyFigure";
 import type { Exercise, Session } from "@/lib/workout";
 import { PrimaryMuscleTags, StatCell, dominantView } from "./session-parts";
+import { formatSetTarget } from "@/lib/programs/set-target";
 import { startSessionAction } from "./actions";
 import { ChevronLeft } from "lucide-react";
 import { ICON } from "@/components/ui/icon";
@@ -130,6 +131,13 @@ async function PreviewExercise({
   const lib = ex.library;
   const figureView = lib ? dominantView(lib) : "front";
   const inlineCues = lib?.cues.slice(0, 3) ?? [];
+  const units = {
+    reps: t("units.reps"),
+    kg: t("units.kg"),
+    sec: t("units.seconds"),
+    min: t("units.minutes"),
+    m: t("units.metres"),
+  };
 
   return (
     <section className="surface-2 p-5 lg:p-7">
@@ -150,6 +158,7 @@ async function PreviewExercise({
               {ex.name}
             </h2>
           )}
+          {lib && ex.cue && !lib.cues.includes(ex.cue) ? <p className="mt-1 text-meta">{ex.cue}</p> : null}
         </div>
         <div className="text-right shrink-0">
           <div className="numeric text-section lg:text-title">{ex.sets.length}</div>
@@ -205,10 +214,17 @@ async function PreviewExercise({
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="flex-1 numeric">
-              {formatSetTarget(s.targetReps, s.targetWeight, s.targetRpe, {
-                reps: t("units.reps"),
-                kg: t("units.kg"),
-              })}
+              {formatSetTarget(
+                {
+                  reps: s.targetReps,
+                  weight: s.chooseWeight ? null : s.targetWeight,
+                  rpe: s.targetRpe,
+                  seconds: s.targetSeconds,
+                  distanceM: s.targetDistanceM,
+                },
+                units,
+                { choose: t("targets.choose") },
+              )}
             </span>
             {s.restSec && s.restSec > 0 ? (
               <span className="numeric text-fg-faint text-micro shrink-0">
@@ -221,18 +237,3 @@ async function PreviewExercise({
     </section>
   );
 }
-
-
-function formatSetTarget(
-  reps: number,
-  weight: number,
-  rpe: number | undefined,
-  unit: { reps: string; kg: string },
-): string {
-  const parts: string[] = [];
-  if (reps > 0) parts.push(`${reps} ${unit.reps}`);
-  if (weight > 0) parts.push(`${weight} ${unit.kg}`);
-  if (rpe) parts.push(`RPE ${rpe}`);
-  return parts.length > 0 ? parts.join(" · ") : "-";
-}
-

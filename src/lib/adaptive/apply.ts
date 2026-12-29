@@ -114,6 +114,8 @@ function applyTopSetReduction(
   if (!main || main.sets.length === 0) return session;
 
   const topSet = main.sets[0];
+  // No prescribed load ("vælg selv", bodyweight, time): nothing to reduce.
+  if (topSet.chooseWeight || topSet.targetWeight <= 0) return session;
   const originalWeight = topSet.targetWeight;
   const newWeight = roundTo25(originalWeight * (1 - percent / 100));
 

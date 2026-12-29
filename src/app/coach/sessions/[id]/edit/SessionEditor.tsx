@@ -42,6 +42,8 @@ export default function SessionEditor({ session }: { session: EditableSession })
         targetReps: s.targetReps,
         targetWeight: s.targetWeight,
         targetRpe: s.targetRpe,
+        targetSeconds: s.targetSeconds,
+        targetDistanceM: s.targetDistanceM,
         restSec: s.restSec,
       })),
     }))
@@ -112,7 +114,9 @@ export default function SessionEditor({ session }: { session: EditableSession })
               id: null,
               position: ex.sets.length + 1,
               targetReps: last?.targetReps ?? 5,
-              targetWeight: last?.targetWeight ?? 60,
+              targetWeight: last ? last.targetWeight : 60,
+              targetSeconds: last?.targetSeconds,
+              targetDistanceM: last?.targetDistanceM,
               targetRpe: null,
               restSec: last?.restSec ?? 120,
             },
@@ -263,15 +267,17 @@ export default function SessionEditor({ session }: { session: EditableSession })
 
           {/* Sets table */}
           <div className="overflow-x-auto -mx-2">
-            <table className="w-full text-meta min-w-[520px]">
+            <table className="w-full table-fixed text-meta min-w-[680px]">
               <thead>
                 <tr className="text-left">
-                  <th className="px-2 py-2 eyebrow">{t("setsColIndex")}</th>
+                  <th className="w-10 px-2 py-2 eyebrow">{t("setsColIndex")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColReps")}</th>
+                  <th className="px-2 py-2 eyebrow">{t("setsColSeconds")}</th>
+                  <th className="px-2 py-2 eyebrow">{t("setsColDistance")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColWeight")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColRpe")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColRest")}</th>
-                  <th className="px-2 py-2"></th>
+                  <th className="w-10 px-2 py-2"></th>
                 </tr>
               </thead>
               <tbody>
@@ -283,7 +289,7 @@ export default function SessionEditor({ session }: { session: EditableSession })
                     <td className="px-2 py-1.5">
                       <input
                         type="number"
-                        min={1}
+                        min={0}
                         max={50}
                         className="field h-9 numeric"
                         value={s.targetReps}
@@ -297,13 +303,40 @@ export default function SessionEditor({ session }: { session: EditableSession })
                     <td className="px-2 py-1.5">
                       <input
                         type="number"
+                        min={0}
+                        placeholder="-"
+                        className="field h-9 numeric"
+                        aria-label={t("setsColSeconds")}
+                        value={s.targetSeconds ?? ""}
+                        onChange={(e) =>
+                          patchSet(exIdx, setIdx, { targetSeconds: Number(e.target.value) || null })
+                        }
+                      />
+                    </td>
+                    <td className="px-2 py-1.5">
+                      <input
+                        type="number"
+                        min={0}
+                        placeholder="-"
+                        className="field h-9 numeric"
+                        aria-label={t("setsColDistance")}
+                        value={s.targetDistanceM ?? ""}
+                        onChange={(e) =>
+                          patchSet(exIdx, setIdx, { targetDistanceM: Number(e.target.value) || null })
+                        }
+                      />
+                    </td>
+                    <td className="px-2 py-1.5">
+                      <input
+                        type="number"
                         step={2.5}
                         min={0}
                         className="field h-9 numeric"
-                        value={s.targetWeight}
+                        value={s.targetWeight ?? ""}
+                        placeholder={t("weightChoose")}
                         onChange={(e) =>
                           patchSet(exIdx, setIdx, {
-                            targetWeight: Number(e.target.value) || 0,
+                            targetWeight: e.target.value === "" ? null : Number(e.target.value) || 0,
                           })
                         }
                       />

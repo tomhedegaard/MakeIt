@@ -34,10 +34,16 @@ export type ExerciseSet = {
   /** No target weight (onboarding "har ikke løftet det"): the member picks one. */
   chooseWeight?: boolean;
   targetRpe?: number;
+  /** Set on time: planned work in seconds (targetReps is then 0). */
+  targetSeconds?: number;
+  /** Set on distance: planned metres (targetReps is then 0). */
+  targetDistanceM?: number;
   // Logged values (populated as user trains)
   loggedReps?: number;
   loggedWeight?: number;
   loggedRpe?: number;
+  loggedSeconds?: number;
+  loggedDistanceM?: number;
   done?: boolean;
   restSec?: number;
   // -------------- adaptive-engine markers (optional, set by applyAdaptationToSession) --------------
@@ -62,6 +68,8 @@ export type Exercise = {
   videoCue?: string;
   sets: ExerciseSet[];
   library?: ExerciseLibrary | null;
+  /** The program's own exercise, while this one stands in for it today. */
+  swappedFrom?: string;
   // -------------- adaptive-engine markers --------------
   /** True when the daily adaptive engine marked this whole exercise as optional today. */
   optional?: boolean;

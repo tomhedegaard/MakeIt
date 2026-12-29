@@ -11,13 +11,18 @@
     "reducedFrom": "Reduced from {weight} kg",
     "original": "Originally {weight} kg",
     "choose": "Your pick",
-    "chooseHint": "Start light"
+    "chooseHint": "Start light",
+    "time": "Time",
+    "distance": "Distance",
+    "lastLift": "Last {weight} kg"
   },
   "steppers": {
     "weight": "Weight",
     "reps": "Reps",
     "decrease": "Decrease {label}",
-    "increase": "Increase {label}"
+    "increase": "Increase {label}",
+    "time": "Time",
+    "distance": "Distance"
   },
   "sets": {
     "title": "Sets in this exercise",
@@ -27,7 +32,8 @@
   },
   "cta": {
     "rest": "Rest",
-    "logSet": "Log set →"
+    "logSet": "Log set →",
+    "startTime": "Start timer"
   },
   "done": {
     "eyebrow": "Session done",
@@ -38,7 +44,8 @@
     "reps": "Reps",
     "share": "Share to crew",
     "toToday": "To Today",
-    "repsPending": "Calculating Reps"
+    "repsPending": "Calculating Reps",
+    "time": "Time"
   },
   "exit": {
     "title": "End session?",
@@ -68,7 +75,8 @@
       "youFilmedEarlier": "Filmed in an earlier session",
       "munkReply": "Feedback from coach Munk"
     },
-    "demoPause": "Pause the move"
+    "demoPause": "Pause the move",
+    "swappedFrom": "Today instead of {lift}"
   },
   "restTimer": {
     "ariaLabel": "Rest",
@@ -104,6 +112,40 @@
   "units": {
     "reps": "reps",
     "minutes": "min",
-    "kg": "kg"
+    "kg": "kg",
+    "seconds": "sec",
+    "metres": "m"
+  },
+  "workTimer": {
+    "ariaLabel": "Time in the set",
+    "title": "Work",
+    "description": "{time} left. Hold the pace.",
+    "skip": "Stop",
+    "done": "Time is up. Log the set."
+  },
+  "swap": {
+    "open": "Swap exercise",
+    "title": "Swap exercise",
+    "description": "Alternatives to {lift}. Sets and reps carry over, you pick the weight.",
+    "scopeLabel": "How long does the swap last?",
+    "scope": {
+      "today": "Today only",
+      "program": "From now on"
+    },
+    "scopeHint": {
+      "today": "Next week the program’s own exercise is back.",
+      "program": "Applies to this slot for the rest of the program."
+    },
+    "equipmentLabel": "Show equipment",
+    "allEquipment": "All equipment",
+    "loading": "Finding alternatives",
+    "empty": "There are no suggestions for this exercise.",
+    "original": "The program’s exercise",
+    "last": "Last {weight} kg × {reps}",
+    "clip": "Play clip: {lift}",
+    "error": {
+      "load": "Could not load alternatives. Close and try again.",
+      "swap": "The exercise was not swapped. Try again."
+    }
   }
 }

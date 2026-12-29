@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import type { MuscleGroup } from "@/lib/data/muscle-groups";
 import { isSyntheticProgramCode } from "@/lib/programs/synthetic";
-import { getProgramBuilder } from "@/lib/data/coach-programs";
+import { getProgramBuilder, normalizeSets, type ProgramSetScheme } from "@/lib/data/coach-programs";
 
 /**
  * Member-facing program template fetcher. Pulls a *published* program
@@ -19,12 +19,7 @@ import { getProgramBuilder } from "@/lib/data/coach-programs";
  * overload".
  */
 
-export type ProgramDetailSet = {
-  reps: number;
-  weight: number;
-  rpe: number | null;
-  rest_sec: number;
-};
+export type ProgramDetailSet = ProgramSetScheme;
 
 export type ProgramDetailExercise = {
   id: string;
@@ -162,18 +157,6 @@ export async function getMemberProgramByCode(
     coachName: coach?.handle ? `@${coach.handle}` : null,
     days,
   };
-}
-
-function normalizeSets(raw: unknown): ProgramDetailSet[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .filter((s): s is Record<string, unknown> => !!s && typeof s === "object")
-    .map((s) => ({
-      reps: Number(s.reps ?? 0),
-      weight: Number(s.weight ?? 0),
-      rpe: s.rpe == null ? null : Number(s.rpe),
-      rest_sec: Number(s.rest_sec ?? 0),
-    }));
 }
 
 function unwrapOne<T>(v: T | T[] | null | undefined): T | null {

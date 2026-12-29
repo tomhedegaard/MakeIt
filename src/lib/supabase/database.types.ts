@@ -3706,6 +3706,7 @@ export type Database = {
           exercise_id: string | null
           exercise_name: string
           id: string
+          planned: Json | null
           position: number
           session_id: string
         }
@@ -3714,6 +3715,7 @@ export type Database = {
           exercise_id?: string | null
           exercise_name: string
           id?: string
+          planned?: Json | null
           position: number
           session_id: string
         }
@@ -3722,6 +3724,7 @@ export type Database = {
           exercise_id?: string | null
           exercise_name?: string
           id?: string
+          planned?: Json | null
           position?: number
           session_id?: string
         }
@@ -3746,40 +3749,52 @@ export type Database = {
         Row: {
           id: string
           logged_at: string | null
+          logged_distance_m: number | null
           logged_reps: number | null
           logged_rpe: number | null
+          logged_seconds: number | null
           logged_weight: number | null
           position: number
           rest_sec: number | null
           session_exercise_id: string
+          target_distance_m: number | null
           target_reps: number | null
           target_rpe: number | null
+          target_seconds: number | null
           target_weight: number | null
         }
         Insert: {
           id?: string
           logged_at?: string | null
+          logged_distance_m?: number | null
           logged_reps?: number | null
           logged_rpe?: number | null
+          logged_seconds?: number | null
           logged_weight?: number | null
           position: number
           rest_sec?: number | null
           session_exercise_id: string
+          target_distance_m?: number | null
           target_reps?: number | null
           target_rpe?: number | null
+          target_seconds?: number | null
           target_weight?: number | null
         }
         Update: {
           id?: string
           logged_at?: string | null
+          logged_distance_m?: number | null
           logged_reps?: number | null
           logged_rpe?: number | null
+          logged_seconds?: number | null
           logged_weight?: number | null
           position?: number
           rest_sec?: number | null
           session_exercise_id?: string
+          target_distance_m?: number | null
           target_reps?: number | null
           target_rpe?: number | null
+          target_seconds?: number | null
           target_weight?: number | null
         }
         Relationships: [

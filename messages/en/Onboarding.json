@@ -16,6 +16,10 @@
     "deadlift_spec": {
       "title": "Deadlift spec.",
       "sub": "6 weeks focused on a new deadlift PR"
+    },
+    "balanced": {
+      "title": "Balanced health",
+      "sub": "Strength, fitness and balance in one week. Four sessions, full gym"
     }
   },
   "levels": {
@@ -57,7 +61,8 @@
     "levelTitle": "Where are you at?",
     "freqTitle": "How often do you train?",
     "equipEyebrow": "Equipment",
-    "equipTitle": "What do you have access to?"
+    "equipTitle": "What do you have access to?",
+    "balancedEquipment": "Balanced health is built for a full gym. You can swap exercises in the session if you lack equipment, but not all of them have a home alternative."
   },
   "step2": {
     "introEyebrow": "Your lifts",

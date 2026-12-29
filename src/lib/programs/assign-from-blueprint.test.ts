@@ -810,3 +810,20 @@ describe("assign-from-blueprint import graph", () => {
     expect(src).not.toContain("@/lib/hrv");
   });
 });
+
+describe("set rows from the blueprint", () => {
+  const rows = (sets: unknown) =>
+    buildSessionSetRows([{ id: "sx" }], [{ dayIdx: 0, exIdx: 0 }], [
+      { position: 1, day_label: "Dag A", title: "", estimated_minutes: 45, exercises: [{ exercise_id: null, exercise_name: "X", cue: null, position: 1, sets }] },
+    ]);
+
+  it("keeps weight null as «vælg selv» instead of 0 kg", () => {
+    expect(rows([{ reps: 8, weight: null, rpe: 7, rest_sec: 90 }])[0].target_weight).toBeNull();
+    expect(rows([{ reps: 8, weight: 0, rpe: null, rest_sec: 90 }])[0]).toMatchObject({ target_weight: 0, target_rpe: null });
+  });
+
+  it("writes sets on time and distance", () => {
+    expect(rows([{ seconds: 240, weight: 0, rest_sec: 180 }])[0]).toMatchObject({ target_reps: null, target_seconds: 240, target_distance_m: null });
+    expect(rows([{ distance_m: 30, weight: null, rest_sec: 60 }])[0]).toMatchObject({ target_seconds: null, target_distance_m: 30 });
+  });
+});

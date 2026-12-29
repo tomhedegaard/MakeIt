@@ -69,7 +69,7 @@ export function computeTrendChip(
 }
 
 /** Seed / demo library codes whose blurbs live in Coaching.library.mock.* */
-export const SEED_PROGRAM_CODES = ["STR-12", "HYP-08", "PWR-10", "DL-06"] as const;
+export const SEED_PROGRAM_CODES = ["STR-12", "HYP-08", "PWR-10", "DL-06", "BAL-08"] as const;
 
 export type SeedProgramCode = (typeof SEED_PROGRAM_CODES)[number];
 
@@ -87,6 +87,7 @@ const SEED_PROGRAM_NAMES = [
   "Powerbuilding",
   "Deadlift Specialization",
   "Deadlift Spec.",
+  "Balanceret sundhed",
 ];
 
 export function seedProgramNamePath(

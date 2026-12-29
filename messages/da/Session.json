@@ -11,13 +11,18 @@
     "reducedFrom": "Reduceret fra {weight} kg",
     "original": "Oprindeligt {weight} kg",
     "choose": "Vælg selv",
-    "chooseHint": "Start let"
+    "chooseHint": "Start let",
+    "time": "Tid",
+    "distance": "Distance",
+    "lastLift": "Sidst {weight} kg"
   },
   "steppers": {
     "weight": "Vægt",
     "reps": "Reps",
     "decrease": "Mindre {label}",
-    "increase": "Mere {label}"
+    "increase": "Mere {label}",
+    "time": "Tid",
+    "distance": "Distance"
   },
   "sets": {
     "title": "Sæt i denne øvelse",
@@ -27,7 +32,8 @@
   },
   "cta": {
     "rest": "Hvil",
-    "logSet": "Log sæt →"
+    "logSet": "Log sæt →",
+    "startTime": "Start tid"
   },
   "done": {
     "eyebrow": "Session færdig",
@@ -38,7 +44,8 @@
     "reps": "Reps",
     "share": "Del til crew",
     "toToday": "Til I dag",
-    "repsPending": "Reps beregnes"
+    "repsPending": "Reps beregnes",
+    "time": "Tid"
   },
   "exit": {
     "title": "Afslut session?",
@@ -68,7 +75,8 @@
       "youFilmedEarlier": "Filmet i et tidligere pas",
       "munkReply": "Feedback fra coach Munk"
     },
-    "demoPause": "Sæt bevægelsen på pause"
+    "demoPause": "Sæt bevægelsen på pause",
+    "swappedFrom": "I dag i stedet for {lift}"
   },
   "restTimer": {
     "ariaLabel": "Hvile",
@@ -104,6 +112,40 @@
   "units": {
     "reps": "reps",
     "minutes": "min",
-    "kg": "kg"
+    "kg": "kg",
+    "seconds": "sek.",
+    "metres": "m"
+  },
+  "workTimer": {
+    "ariaLabel": "Tid i sættet",
+    "title": "Arbejde",
+    "description": "{time} tilbage. Hold tempoet.",
+    "skip": "Stop",
+    "done": "Tiden er gået. Log sættet."
+  },
+  "swap": {
+    "open": "Skift øvelse",
+    "title": "Skift øvelse",
+    "description": "Alternativer til {lift}. Sæt og reps følger med, vægten vælger du selv.",
+    "scopeLabel": "Hvor længe gælder skiftet?",
+    "scope": {
+      "today": "Kun i dag",
+      "program": "Brug fremover"
+    },
+    "scopeHint": {
+      "today": "Næste uge er programmets egen øvelse tilbage.",
+      "program": "Gælder denne plads i resten af programmet."
+    },
+    "equipmentLabel": "Vis kun udstyr",
+    "allEquipment": "Alt udstyr",
+    "loading": "Finder alternativer",
+    "empty": "Der er ingen forslag til denne øvelse.",
+    "original": "Programmets øvelse",
+    "last": "Sidst {weight} kg × {reps}",
+    "clip": "Afspil klip: {lift}",
+    "error": {
+      "load": "Alternativerne kunne ikke hentes. Luk, og prøv igen.",
+      "swap": "Øvelsen blev ikke skiftet. Prøv igen."
+    }
   }
 }

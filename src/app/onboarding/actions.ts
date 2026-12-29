@@ -29,6 +29,7 @@ const GOALS: GoalFocus[] = [
   "hypertrophy",
   "hybrid",
   "deadlift_spec",
+  "balanced",
 ];
 const LEVELS: ExperienceLevel[] = ["beginner", "intermediate", "advanced"];
 const EQUIP: EquipmentLevel[] = ["full", "home_rack", "minimal"];
@@ -60,10 +61,14 @@ export async function completeOnboardingAction(formData: FormData) {
 
   // Every lift needs an answer: a 1RM, a recent heavy set, or "har
   // ikke løftet det". The e1RM is stored and scales week 1.
-  const oneRm = parseOneRmForm((key) => {
-    const v = formData.get(key);
-    return typeof v === "string" ? v : null;
-  });
+  // Balanceret sundhed has no fixed kilos to scale, so it never asks.
+  const oneRm =
+    goalRaw === "balanced"
+      ? { squat: null, bench: null, deadlift: null, ohp: null }
+      : parseOneRmForm((key) => {
+          const v = formData.get(key);
+          return typeof v === "string" ? v : null;
+        });
   if (!oneRm) {
     console.info("[onboarding] reject=lifts");
     redirect("/onboarding?err=lifts");

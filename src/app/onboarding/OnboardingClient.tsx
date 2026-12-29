@@ -20,7 +20,7 @@ import {
 } from "@/lib/programs/one-rm";
 import { completeOnboardingAction } from "./actions";
 
-type Goal = "strength" | "hypertrophy" | "hybrid" | "deadlift_spec";
+type Goal = "strength" | "hypertrophy" | "hybrid" | "deadlift_spec" | "balanced";
 type Level = "beginner" | "intermediate" | "advanced";
 type Equip = "full" | "home_rack" | "minimal";
 
@@ -41,9 +41,12 @@ const MIN_PENDING_MS = 800;
 export default function OnboardingClient({
   memberHandle,
   err,
+  balancedAvailable = false,
 }: {
   memberHandle: string;
   err?: string;
+  /** The program behind "Balanceret sundhed" is published. */
+  balancedAvailable?: boolean;
 }) {
   const t = useTranslations("Onboarding");
   const [step, setStep] = useState(
@@ -67,6 +70,11 @@ export default function OnboardingClient({
   const formRef = useRef<HTMLFormElement>(null);
 
   const totalSteps = 3;
+  // Balanceret sundhed has no fixed kilos, so step 2 (the lifts) is skipped.
+  const skipLifts = goal === "balanced";
+  const shownTotal = skipLifts ? totalSteps - 1 : totalSteps;
+  const shownStep = skipLifts && step === totalSteps ? shownTotal : step;
+  const goalIds: Goal[] = balancedAvailable ? ["balanced", ...GOAL_IDS] : GOAL_IDS;
   const canNext1 = goal && level && equip;
   // Every lift needs an answer, "har ikke løftet det" included.
   const canNext2 = LIFT_KEYS.every((k) => liftAnswerToOneRm(lifts[k]) !== undefined);
@@ -118,14 +126,14 @@ export default function OnboardingClient({
           <Logo />
           <div className="flex items-center gap-3">
             <span className="text-micro text-fg-faint">
-              {step} / {totalSteps}
+              {shownStep} / {shownTotal}
             </span>
           </div>
         </Container>
         <div className="h-1 bg-(--inset) overflow-hidden">
           <div
             className="h-full bg-fg transition-all duration-500"
-            style={{ width: `${(step / totalSteps) * 100}%` }}
+            style={{ width: `${(shownStep / shownTotal) * 100}%` }}
           />
         </div>
       </header>
@@ -173,7 +181,7 @@ export default function OnboardingClient({
 
               <Section eyebrow={t("step1.goalEyebrow")} title={t("step1.goalTitle")}>
                 <Grid>
-                  {GOAL_IDS.map((id) => (
+                  {goalIds.map((id) => (
                     <Choice
                       key={id}
                       name="goal"
@@ -245,6 +253,11 @@ export default function OnboardingClient({
               </Section>
 
               <Section eyebrow={t("step1.equipEyebrow")} title={t("step1.equipTitle")}>
+                {goal === "balanced" && equip && equip !== "full" ? (
+                  <p role="status" className="mb-3 text-meta text-fg-dim">
+                    {t("step1.balancedEquipment")}
+                  </p>
+                ) : null}
                 <Grid>
                   {EQUIP_IDS.map((id) => (
                     <Choice
@@ -340,10 +353,10 @@ export default function OnboardingClient({
               canNext2={canNext2}
               pending={pending}
               onBack={() => {
-                if (!pending) setStep(step - 1);
+                if (!pending) setStep(step - (skipLifts ? 2 : 1));
               }}
               onNext={() => {
-                if (!pending) setStep(step + 1);
+                if (!pending) setStep(step + (skipLifts ? 2 : 1));
               }}
               onDone={() => void runComplete()}
             />

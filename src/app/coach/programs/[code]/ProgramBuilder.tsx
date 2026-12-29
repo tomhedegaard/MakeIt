@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import ConfirmSheet from "@/components/ui/ConfirmSheet";
 import ExercisePicker, { type PickerExercise } from "@/components/coach/ExercisePicker";
-import type { ProgramBuilder as ProgramData } from "@/lib/data/coach-programs";
+import type { ProgramBuilder as ProgramData, ProgramSetScheme } from "@/lib/data/coach-programs";
 import type { AssignableMember } from "@/lib/data/coach-programs";
 import {
   saveProgramAction,
@@ -13,11 +13,11 @@ import {
   type DayInput,
 } from "@/app/coach/programs/actions";
 
-const TYPES = ["Strength", "Hypertrophy", "Hybrid", "Specialization"];
+const TYPES = ["Strength", "Hypertrophy", "Hybrid", "Specialization", "Balanced"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced", "All levels"];
 
 /* Draft state — `id` null = new row, `key` is the stable React key. */
-type DraftSet = { reps: number; weight: number; rpe: number | null; rest_sec: number };
+type DraftSet = ProgramSetScheme;
 type DraftExercise = {
   id: string | null;
   key: string;
@@ -402,9 +402,11 @@ export default function ProgramBuilder({
 
                     {/* Sets */}
                     <div className="space-y-1.5">
-                      <div className="grid grid-cols-[1.2rem_1fr_1fr_1fr_1fr_auto] gap-2 text-micro text-fg-faint px-1">
+                      <div className="grid grid-cols-[1.2rem_repeat(6,minmax(0,1fr))_auto] gap-2 text-micro text-fg-faint px-1">
                         <span>{t("setsColIndex")}</span>
                         <span>{t("setsColReps")}</span>
+                        <span>{t("setsColSeconds")}</span>
+                        <span>{t("setsColDistance")}</span>
                         <span>{t("setsColKg")}</span>
                         <span>{t("setsColRpe")}</span>
                         <span>{t("setsColRest")}</span>
@@ -413,7 +415,7 @@ export default function ProgramBuilder({
                       {ex.sets.map((s, si) => (
                         <div
                           key={si}
-                          className="grid grid-cols-[1.2rem_1fr_1fr_1fr_1fr_auto] gap-2 items-center"
+                          className="grid grid-cols-[1.2rem_repeat(6,minmax(0,1fr))_auto] gap-2 items-center"
                         >
                           <span className="numeric text-micro text-fg-faint">
                             {si + 1}
@@ -430,10 +432,38 @@ export default function ProgramBuilder({
                           />
                           <input
                             type="number"
-                            value={s.weight}
+                            min={0}
+                            value={s.seconds ?? ""}
+                            placeholder="-"
+                            aria-label={t("setsColSeconds")}
                             onChange={(e) =>
                               patchSet(di, ei, si, {
-                                weight: parseFloat(e.target.value) || 0,
+                                seconds: parseInt(e.target.value, 10) || null,
+                              })
+                            }
+                            className="input w-full"
+                          />
+                          <input
+                            type="number"
+                            min={0}
+                            value={s.distance_m ?? ""}
+                            placeholder="-"
+                            aria-label={t("setsColDistance")}
+                            onChange={(e) =>
+                              patchSet(di, ei, si, {
+                                distance_m: parseInt(e.target.value, 10) || null,
+                              })
+                            }
+                            className="input w-full"
+                          />
+                          <input
+                            type="number"
+                            value={s.weight ?? ""}
+                            placeholder={t("weightChoose")}
+                            onChange={(e) =>
+                              patchSet(di, ei, si, {
+                                weight:
+                                  e.target.value === "" ? null : parseFloat(e.target.value) || 0,
                               })
                             }
                             className="input w-full"
@@ -472,6 +502,7 @@ export default function ProgramBuilder({
                           </button>
                         </div>
                       ))}
+                      <p className="text-meta text-fg-dim px-1">{t("setsHint")}</p>
                       <button
                         type="button"
                         onClick={() => addSet(di, ei)}

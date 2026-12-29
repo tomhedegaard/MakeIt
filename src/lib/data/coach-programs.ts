@@ -15,9 +15,13 @@ import { createClient } from "@/lib/supabase/server";
 
 export type ProgramSetScheme = {
   reps: number;
-  weight: number;
+  /** null = the member picks the weight, 0 = no load. */
+  weight: number | null;
   rpe: number | null;
   rest_sec: number;
+  /** Set on time / distance; reps is then 0. */
+  seconds?: number | null;
+  distance_m?: number | null;
 };
 
 export type ProgramDayExercise = {
@@ -208,15 +212,17 @@ type RawBuilderRow = {
   }[] | null;
 };
 
-function normalizeSets(raw: unknown): ProgramSetScheme[] {
+export function normalizeSets(raw: unknown): ProgramSetScheme[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .filter((s): s is Record<string, unknown> => !!s && typeof s === "object")
     .map((s) => ({
       reps: toNum(s.reps, 0),
-      weight: toNum(s.weight, 0),
+      weight: s.weight === null ? null : toNum(s.weight, 0),
       rpe: s.rpe == null ? null : toNum(s.rpe, 0),
       rest_sec: toNum(s.rest_sec, 0),
+      seconds: toNum(s.seconds, 0) || null,
+      distance_m: toNum(s.distance_m, 0) || null,
     }));
 }
 

@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { createProgramAction } from "@/app/coach/programs/actions";
 
-const TYPES = ["Strength", "Hypertrophy", "Hybrid", "Specialization"];
+const TYPES = ["Strength", "Hypertrophy", "Hybrid", "Specialization", "Balanced"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced", "All levels"];
 
 /**

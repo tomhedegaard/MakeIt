@@ -79,6 +79,12 @@
         "type": "Specialisering",
         "level": "Øvet",
         "description": "Seks uger kun på dødløft. Træk med pause, træk fra underskud, og en topuge der sigter efter ny 1RM."
+      },
+      "BAL-08": {
+        "name": "Balanceret sundhed",
+        "type": "Sundhed",
+        "level": "Alle niveauer",
+        "description": "To pas med styrke, et med intervaller og en rolig tur om ugen. Styrke, kondition, balance og bevægelighed i samme uge. Du vælger selv vægten. Kræver et fuldt udstyret center."
       }
     }
   },
