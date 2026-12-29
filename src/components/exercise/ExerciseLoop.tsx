@@ -7,9 +7,9 @@ import { useVideoPhaseSync } from "./useVideoPhaseSync";
 
 /**
  * The exercise's 3D loop as the page's hero, the same card as the
- * landing's form-check: landscape, full width, the render's own light
- * ground, a pause control in the corner. The worked muscles are lit in
- * the render itself, so there is no drawn figure beside it.
+ * landing's form-check: landscape, full width, the render's own
+ * ground, a pause control in the corner. The worked muscles are listed
+ * as chips below, so there is no drawn figure beside it.
  *
  * Plays muted and looped. With reduced motion it starts on the poster
  * until the member presses play. The phase index still bubbles up, so

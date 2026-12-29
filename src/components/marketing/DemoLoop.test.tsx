@@ -16,8 +16,8 @@ describe("DemoLoop", () => {
     expect(html).toMatch(/playsinline/i); // React 19 SSR renders playsInline
   });
 
-  it("blends into Kalk and exposes a control that starts on the play label", () => {
-    expect(html).toContain("mix-blend-multiply");
+  it("keeps the render untouched by the page ground and exposes a control that starts on the play label", () => {
+    expect(html).not.toContain("mix-blend");
     expect(html).toContain('aria-label="Back squat"');
     // Nothing plays before hydration, so the control must not claim otherwise.
     expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>Afspil<\/button>/);
