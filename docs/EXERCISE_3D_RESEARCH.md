@@ -88,9 +88,9 @@ derfor et **lukket katalog**, ikke en generativ base:
 - **Teknisk:** Renderet video er flade pixels; en renderet bænkpres kan ikke
   gen-animeres til en skråbænk. Det generative aktiv er RIGGEN (figur + skelet),
   ikke det bagte output.
-- **Licens:** "Own it forever, use commercially" er en brugs-licens, ikke en
-  derivat-/kilde-licens. AI-aflednig fra licenserede klip er både licensmæssigt
-  tvivlsomt og teknisk upålideligt for anatomisk korrekte stangløft.
+- **Licens (rettet 29.12.2026):** MoveKits licens v1.3 tillader, at klippene
+  tilpasses og omfarves i egne produkter. Den tillader ikke modeltræning,
+  download eller et konkurrerende bibliotek. AI-afledning af nye øvelser er teknisk upålideligt for anatomisk korrekte stangløft.
 
 **Vejen til vilkårligt mange øvelser går gennem at EJE en rig:**
 - **v2 interaktiv 3D** (§6) — den riggede glTF-figur er motoren, der laver flere
