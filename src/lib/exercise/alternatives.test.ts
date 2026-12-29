@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { MOCK_EXERCISES } from "@/lib/data/exercise-mocks";
 import { CURATED_ALTERNATIVES, MAX_ALTERNATIVES, isFast, rankAlternatives, weightAfterSwap } from "./alternatives";
 
 const ex = (slug: string, pattern: string, equipment: string, ...primaryMuscles: string[]) => ({ slug, pattern, equipment, primaryMuscles });
@@ -47,6 +48,13 @@ describe("rankAlternatives", () => {
       ex("goblet", "squat", "dumbbell", "quads", "glutes"),
     ]);
     expect(got.map((e) => e.slug)).toEqual(["goblet", "leg-press"]);
+  });
+
+  it("does not offer an isolation lift for a press or a pull", () => {
+    const names = (slug: string) =>
+      rankAlternatives(MOCK_EXERCISES.find((e) => e.slug === slug)!, MOCK_EXERCISES).map((e) => e.slug);
+    expect(names("ohp")).toEqual(["dip"]);
+    expect(names("pull-up")).not.toContain("barbell-curl");
   });
 
   it("does not fill the short list with one kind of equipment", () => {

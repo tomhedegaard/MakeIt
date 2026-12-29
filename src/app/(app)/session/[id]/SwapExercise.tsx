@@ -102,7 +102,7 @@ export default function SwapExercise({
                     type="button"
                     aria-pressed={equipment === kind}
                     data-active={equipment === kind}
-                    className="pill touch-app"
+                    className="pill touch-app flex-none px-4"
                     onClick={() => setEquipment(kind)}
                   >
                     {kind ? equipmentLabel(tEquip, kind) : t("allEquipment")}

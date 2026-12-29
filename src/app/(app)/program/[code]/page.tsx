@@ -281,5 +281,5 @@ function formatSetScheme(sets: ProgramDetailSet[], units: SetUnits, choose: stri
       { choose },
     ),
   );
-  return lines.every((l) => l === lines[0]) ? `${sets.length} × ${lines[0]}` : lines.join(" · ");
+  return lines.every((l) => l === lines[0]) ? `${sets.length} × ${lines[0]}` : lines.join(", ");
 }

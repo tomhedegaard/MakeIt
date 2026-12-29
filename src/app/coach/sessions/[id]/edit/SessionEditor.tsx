@@ -267,17 +267,17 @@ export default function SessionEditor({ session }: { session: EditableSession })
 
           {/* Sets table */}
           <div className="overflow-x-auto -mx-2">
-            <table className="w-full text-meta min-w-[680px]">
+            <table className="w-full table-fixed text-meta min-w-[680px]">
               <thead>
                 <tr className="text-left">
-                  <th className="px-2 py-2 eyebrow">{t("setsColIndex")}</th>
+                  <th className="w-10 px-2 py-2 eyebrow">{t("setsColIndex")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColReps")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColSeconds")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColDistance")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColWeight")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColRpe")}</th>
                   <th className="px-2 py-2 eyebrow">{t("setsColRest")}</th>
-                  <th className="px-2 py-2"></th>
+                  <th className="w-10 px-2 py-2"></th>
                 </tr>
               </thead>
               <tbody>

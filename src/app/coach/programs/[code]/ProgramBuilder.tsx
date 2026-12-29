@@ -402,7 +402,7 @@ export default function ProgramBuilder({
 
                     {/* Sets */}
                     <div className="space-y-1.5">
-                      <div className="grid grid-cols-[1.2rem_1fr_1fr_1fr_1fr_1fr_1fr_auto] gap-2 text-micro text-fg-faint px-1">
+                      <div className="grid grid-cols-[1.2rem_repeat(6,minmax(0,1fr))_auto] gap-2 text-micro text-fg-faint px-1">
                         <span>{t("setsColIndex")}</span>
                         <span>{t("setsColReps")}</span>
                         <span>{t("setsColSeconds")}</span>
@@ -415,7 +415,7 @@ export default function ProgramBuilder({
                       {ex.sets.map((s, si) => (
                         <div
                           key={si}
-                          className="grid grid-cols-[1.2rem_1fr_1fr_1fr_1fr_1fr_1fr_auto] gap-2 items-center"
+                          className="grid grid-cols-[1.2rem_repeat(6,minmax(0,1fr))_auto] gap-2 items-center"
                         >
                           <span className="numeric text-micro text-fg-faint">
                             {si + 1}

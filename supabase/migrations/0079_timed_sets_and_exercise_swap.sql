@@ -7,7 +7,7 @@
 -- 2) "Skift øvelse · kun i dag" (afsnit 3): the lift the program had
 --    planned, so next week is built from it and not from the stand-in.
 --
--- Additive only. The app reads these columns, so run it before deploy.
+-- Additive, apart from four corrected exercise tags at the end. The app reads these columns, so run it before deploy.
 
 alter table public.session_sets
   add column if not exists target_seconds    integer check (target_seconds > 0),
@@ -28,3 +28,9 @@ comment on column public.session_exercises.planned is
 
 comment on column public.program_day_exercises.sets is
   'jsonb array of { reps, weight, rpe, rest_sec, seconds?, distance_m? }. weight null = member picks, 0 = no load.';
+
+-- 3) Four isolation lifts were filed under a pressing or pulling pattern,
+--    which made a triceps pushdown a "stand-in" for the overhead press.
+update public.exercises
+set pattern = 'isolation'
+where slug in ('barbell-curl', 'tricep-pushdown', 'lateral-raise', 'standing-calf-raise');
