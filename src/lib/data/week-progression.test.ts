@@ -109,6 +109,22 @@ describe("maybeAdvanceWeek", () => {
     expect(inserted()).toHaveLength(0);
   });
 
+  it("starts next week after a rest day, counted from the last session trained", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2027-01-05T17:00:00Z") });
+    try {
+      db.sessions = [
+        // 23:30 UTC on the 4th is already the 5th in Copenhagen.
+        session({ day_label: "Dag B", completed_at: "2027-01-04T23:30:00Z" }),
+        session({ completed_at: "2027-01-02T10:00:00Z" }),
+        session({ day_label: "Dag C", status: "skipped", completed_at: null }),
+      ];
+      await maybeAdvanceWeek("m1");
+      expect(inserted().map((s) => s.scheduled_for)).toEqual(["2027-01-07", "2027-01-08", "2027-01-10"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("moves on past a skipped session", async () => {
     db.sessions = [session({}), session({ status: "skipped", day_label: "Dag B" })];
     expect(await maybeAdvanceWeek("m1")).toEqual({ advancedTo: 2, isDeload: false });

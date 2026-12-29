@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { isYouthAccount } from "@/lib/youth/account";
+import { copenhagenTodayIso, isoPlusDays } from "@/lib/dates/copenhagen";
+import { nextWeekStart, trainingDaysPerWeek } from "@/lib/programs/training-days";
 import {
   basisAfterDeload,
   isDeloadWeek,
@@ -19,16 +21,18 @@ type Supabase = NonNullable<Awaited<ReturnType<typeof createClient>>>;
  */
 const ASSIGNMENT_SLACK_MS = 10 * 60_000;
 
+type LoadedSession = PrevSession & { created_at: string; completed_at: string | null };
+
 async function loadWeek(
   supabase: Supabase,
   scope: { memberId: string; programId: string; since: string },
   week: number,
-): Promise<PrevSession[]> {
+): Promise<LoadedSession[]> {
   const { data } = await supabase
     .from("sessions")
     .select(
       `
-      day_label, title, estimated_minutes, scheduled_for, created_at,
+      day_label, title, estimated_minutes, scheduled_for, created_at, completed_at,
       exercises:session_exercises(
         exercise_id, exercise_name, cue, position, planned,
         sets:session_sets(
@@ -44,7 +48,7 @@ async function loadWeek(
     .gte("created_at", scope.since)
     .eq("week", week)
     .order("scheduled_for");
-  const rows = (data ?? []) as unknown as (PrevSession & { created_at: string })[];
+  const rows = (data ?? []) as unknown as LoadedSession[];
   // Started, left and started again within the slack: only the newest run counts.
   return rows.filter((r) => !rows.some((o) => o.day_label === r.day_label && o.created_at > r.created_at));
 }
@@ -127,11 +131,12 @@ export async function maybeAdvanceWeek(
   }
 
   // The week that just ended is the basis for progression.
-  let prev = await loadWeek(supabase, scope, week);
-  if (prev.length === 0) return null;
+  const finished = await loadWeek(supabase, scope, week);
+  if (finished.length === 0) return null;
+  let prev: PrevSession[] = finished;
   if (isDeloadWeek(week)) {
     const before = await loadWeek(supabase, scope, week - 1);
-    if (before.length > 0) prev = basisAfterDeload(before, prev);
+    if (before.length > 0) prev = basisAfterDeload(before, finished);
   }
 
   const { data: memberRow } = await supabase
@@ -145,9 +150,16 @@ export async function maybeAdvanceWeek(
     (await isYouthAccount(memberId)) ? YOUTH_PROGRESSION : ADULT_PROGRESSION,
     memberRow?.weekly_frequency ?? null,
   );
+  // Skipped sessions have no completed_at: nothing to rest from.
+  const lastTrained = finished.map((s) => s.completed_at).filter((d) => d != null).sort().at(-1);
+  const startsOn = nextWeekStart(
+    lastTrained ? copenhagenTodayIso(new Date(lastTrained)) : null,
+    copenhagenTodayIso(),
+    trainingDaysPerWeek(memberRow?.weekly_frequency, finished.length),
+  );
 
   if (!(await moveWeek(supabase, pa.id, week, nextWeek))) return null;
-  if (!(await insertWeek(supabase, { memberId, programId: pa.program_id, week: nextWeek }, nextSessions))) {
+  if (!(await insertWeek(supabase, { memberId, programId: pa.program_id, week: nextWeek, startsOn }, nextSessions))) {
     // Back to the finished week, so the next visit to I dag tries again.
     await moveWeek(supabase, pa.id, nextWeek, week);
     return null;
@@ -169,27 +181,22 @@ async function moveWeek(supabase: Supabase, assignmentId: string, from: number, 
 /** The whole week or nothing: a session without exercises can't be opened. */
 async function insertWeek(
   supabase: Supabase,
-  scope: { memberId: string; programId: string; week: number },
+  scope: { memberId: string; programId: string; week: number; startsOn: string },
   sessions: ProgressedSession[],
 ): Promise<boolean> {
   const { data: sessionRows } = await supabase
     .from("sessions")
     .insert(
-      sessions.map((s) => {
-        // From today, rest days by training frequency.
-        const d = new Date();
-        d.setDate(d.getDate() + s.scheduledOffsetDays);
-        return {
-          member_id: scope.memberId,
-          program_id: scope.programId,
-          week: scope.week,
-          day_label: s.dayLabel,
-          title: s.title,
-          estimated_minutes: s.estimatedMinutes,
-          status: "scheduled" as const,
-          scheduled_for: d.toISOString().slice(0, 10),
-        };
-      }),
+      sessions.map((s) => ({
+        member_id: scope.memberId,
+        program_id: scope.programId,
+        week: scope.week,
+        day_label: s.dayLabel,
+        title: s.title,
+        estimated_minutes: s.estimatedMinutes,
+        status: "scheduled" as const,
+        scheduled_for: isoPlusDays(scope.startsOn, s.scheduledOffsetDays),
+      })),
     )
     .select("id");
   if (!sessionRows) return false;
