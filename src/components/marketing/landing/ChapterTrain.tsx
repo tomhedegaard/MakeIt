@@ -119,7 +119,8 @@ export default function ChapterTrain() {
             base={HERO_SEQUENCE.base}
             frameCount={HERO_SEQUENCE.frameCount}
             poster={{ ...HERO_SEQUENCE.poster, alt: h("lifterAlt") }}
-            className="aspect-[406/720] h-(--lifter) w-auto"
+            className="h-(--lifter) w-auto"
+            style={{ aspectRatio: `${HERO_SEQUENCE.poster.width} / ${HERO_SEQUENCE.poster.height}` }}
           />
           {SIDE_LIFTERS.map((seq) => (
             <ScrollSequence

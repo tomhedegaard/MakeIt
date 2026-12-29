@@ -33,6 +33,7 @@ Første rendering på en maskine bruger et par minutter ekstra på at kompilere 
 
 - `figure.py`: krop, led og vægte. Mandlig og kvindelig krop blandet, ansigtet erstattet af en glat skal.
 - `pose.py`: kædeled, arme og ben (IK), fod på tå og greb.
+- `lifters.py`: landingens tre løftere som WebP uden baggrund (`public/landing/hero/`).
 - `exercises.py`: stillinger, teknikkrav og udstyr for de 20 løft.
 - `studio.py`: materiale, udstyr, lys og kamera.
 - `render.py`: læser `phases[]` i `supabase/seed-exercises-phases.sql` og laver webm, mp4 og poster.
