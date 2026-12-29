@@ -41,4 +41,14 @@ describe("BAL-08 (0080)", () => {
     const newSets = JSON.parse(fix.match(/^\s+sets = '([^']+)'/m)![1]) as { seconds: number }[];
     expect(newSets.map((s) => s.seconds)).toEqual([60, 60]);
   });
+
+  it("0082 puts a warm-up with stand-ins first on both strength days", () => {
+    const warmup = readFileSync("supabase/migrations/0082_balanced_health_warmup.sql", "utf8");
+    const titles = [...warmup.matchAll(/^\s+\('(Styrke [AB])', '/gm)].map((m) => m[1]);
+    expect(titles).toEqual(["Styrke A", "Styrke B"]);
+    for (const title of titles) expect(sql).toContain(`'${title}', 45)`);
+    const slug = warmup.match(/where slug = '([^']+)'/)![1];
+    expect(CURATED_ALTERNATIVES[slug]).toBeDefined();
+    expect(rows.some((r) => r.slug === slug)).toBe(true);
+  });
 });
