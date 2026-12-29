@@ -17,7 +17,10 @@ export type GoalFocus =
   | "hybrid"
   | "squat_spec"
   | "bench_spec"
-  | "deadlift_spec";
+  | "deadlift_spec"
+  | "balanced";
+
+export const BALANCED_PROGRAM_CODE = "BAL-08";
 
 export type ExperienceLevel = "beginner" | "intermediate" | "advanced";
 export type EquipmentLevel = "full" | "home_rack" | "minimal";
@@ -356,6 +359,10 @@ export function catalogProgramForProfile(goalFocus: GoalFocus): {
   if (goalFocus === "hybrid") {
     return { programCode: "PWR-10", programName: "Powerbuilding" };
   }
+  // Draft until a trainer has approved it; onboarding hides the goal till then.
+  if (goalFocus === "balanced") {
+    return { programCode: BALANCED_PROGRAM_CODE, programName: "Balanceret sundhed" };
+  }
   return { programCode: "STR-12", programName: "PR-Block" };
 }
 
@@ -524,7 +531,11 @@ function progressSet(
   const targetRpe = prev.target_rpe != null ? Number(prev.target_rpe) : null;
   const targetW = prev.target_weight != null ? Number(prev.target_weight) : null;
   const logged = prev.logged_at != null;
-  const loggedW = logged && prev.logged_weight != null ? Number(prev.logged_weight) : null;
+  // 0 kg logged on a "vælg selv" set means the weight was never entered.
+  const loggedW =
+    logged && prev.logged_weight != null && (targetW != null || Number(prev.logged_weight) > 0)
+      ? Number(prev.logged_weight)
+      : null;
   const loggedRpe = logged && prev.logged_rpe != null ? Number(prev.logged_rpe) : null;
 
   if (isDeload) {

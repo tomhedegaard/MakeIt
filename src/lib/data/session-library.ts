@@ -1,4 +1,5 @@
 import { MOCK_EXERCISES } from "@/lib/data/exercise-mocks";
+import type { Exercise } from "@/lib/data/exercises";
 import { resolveSessionDemoAssetUrl } from "@/lib/data/session-demo-assets";
 import type { ExerciseLibrary, Session } from "@/lib/workout";
 
@@ -6,20 +7,23 @@ import type { ExerciseLibrary, Session } from "@/lib/workout";
  * Map a published library row (or demo mock) onto the session
  * `ExerciseLibrary` slice — including the resolved demo loop URL.
  */
+export function libraryFromExercise(ex: Exercise): ExerciseLibrary {
+  return {
+    exerciseId: ex.id,
+    slug: ex.slug,
+    cues: ex.cues,
+    mistakes: ex.mistakes,
+    primaryMuscles: ex.primaryMuscles,
+    secondaryMuscles: ex.secondaryMuscles,
+    tertiaryMuscles: ex.tertiaryMuscles,
+    demoAssetUrl: resolveSessionDemoAssetUrl(ex.demoAssetUrl, ex.slug),
+    phases: ex.phases,
+  };
+}
+
 export function libraryFromMockSlug(slug: string): ExerciseLibrary | null {
   const mock = MOCK_EXERCISES.find((e) => e.slug === slug);
-  if (!mock) return null;
-  return {
-    exerciseId: mock.id,
-    slug: mock.slug,
-    cues: mock.cues,
-    mistakes: mock.mistakes,
-    primaryMuscles: mock.primaryMuscles,
-    secondaryMuscles: mock.secondaryMuscles,
-    tertiaryMuscles: mock.tertiaryMuscles,
-    demoAssetUrl: resolveSessionDemoAssetUrl(mock.demoAssetUrl, mock.slug),
-    phases: mock.phases,
-  };
+  return mock ? libraryFromExercise(mock) : null;
 }
 
 function mockByName(name: string) {

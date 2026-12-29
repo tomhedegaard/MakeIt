@@ -178,7 +178,11 @@
     "startWeekLabel": "Start week",
     "generating": "Generating…",
     "assignButton": "Assign + generate",
-    "assignNote": "Generates sessions for weeks {start}–{end}. Save the program first if you have made changes."
+    "assignNote": "Generates sessions for weeks {start}–{end}. Save the program first if you have made changes.",
+    "setsColSeconds": "Sec",
+    "setsColDistance": "Metres",
+    "weightChoose": "Pick",
+    "setsHint": "Fill in seconds or metres instead of reps. Empty weight: the member picks. 0: no load."
   },
   "sessionEditor": {
     "backToMember": "← @{handle}",
@@ -211,7 +215,10 @@
     "back": "Back",
     "saved": "✓ Saved",
     "saving": "Saving…",
-    "save": "Save changes"
+    "save": "Save changes",
+    "setsColSeconds": "Sec",
+    "setsColDistance": "Metres",
+    "weightChoose": "Pick"
   },
   "anatomy": {
     "metaTitle": "Anatomy preview · Coach · {product}",

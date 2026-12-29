@@ -8,7 +8,10 @@ export type SetInput = {
   id: string | null; // null = new
   position: number;
   targetReps: number;
-  targetWeight: number;
+  /** null = the member picks the weight. */
+  targetWeight: number | null;
+  targetSeconds?: number | null;
+  targetDistanceM?: number | null;
   targetRpe: number | null;
   restSec: number;
 };
@@ -128,6 +131,8 @@ export async function updateSessionAction(
             target_reps: s.targetReps,
             target_weight: s.targetWeight,
             target_rpe: s.targetRpe,
+            target_seconds: s.targetSeconds ?? null,
+            target_distance_m: s.targetDistanceM ?? null,
             rest_sec: s.restSec,
           })
           .eq("id", s.id);
@@ -138,6 +143,8 @@ export async function updateSessionAction(
           target_reps: s.targetReps,
           target_weight: s.targetWeight,
           target_rpe: s.targetRpe,
+          target_seconds: s.targetSeconds ?? null,
+          target_distance_m: s.targetDistanceM ?? null,
           rest_sec: s.restSec,
         });
       }

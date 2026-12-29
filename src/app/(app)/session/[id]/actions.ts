@@ -4,6 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { SUPABASE_ENABLED } from "@/lib/supabase/env";
 import { revalidatePath } from "next/cache";
+import {
+  listSwapOptions,
+  swapExercise,
+  type SwapOption,
+  type SwapResult,
+  type SwapScope,
+} from "@/lib/data/exercise-swap";
 import { maybeAdvanceWeek } from "@/lib/data/week-progression";
 
 /**
@@ -16,6 +23,9 @@ export async function logSetAction(input: {
   weight: number;
   reps: number;
   rpe: number | null;
+  /** Sets on time or distance; reps is then 0. */
+  seconds?: number | null;
+  distanceM?: number | null;
 }): Promise<{ ok: boolean }> {
   if (!SUPABASE_ENABLED) return { ok: true };
 
@@ -28,6 +38,8 @@ export async function logSetAction(input: {
       logged_weight: input.weight,
       logged_reps: input.reps,
       logged_rpe: input.rpe,
+      logged_seconds: input.seconds ?? null,
+      logged_distance_m: input.distanceM ?? null,
       logged_at: new Date().toISOString(),
     })
     .eq("id", input.setId);
@@ -260,4 +272,21 @@ export async function markReasoningRevealedAction(input: {
   // showed the panel optimistically and doesn't depend on the
   // DB state for rendering.
   return { ok: true };
+}
+
+/** "Skift øvelse": stand-ins for one exercise in the session, best first. */
+export async function listSwapOptionsAction(sessionExerciseId: string): Promise<SwapOption[] | null> {
+  return listSwapOptions(sessionExerciseId);
+}
+
+export async function swapExerciseAction(input: {
+  sessionExerciseId: string;
+  slug: string;
+  scope: SwapScope;
+}): Promise<SwapResult | null> {
+  if (input.scope !== "today" && input.scope !== "program") return null;
+  const result = await swapExercise(input);
+  // I dag lists the session's exercises by name.
+  if (result) revalidatePath("/dashboard");
+  return result;
 }

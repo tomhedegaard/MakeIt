@@ -79,6 +79,12 @@
         "type": "Specialization",
         "level": "Advanced",
         "description": "Six weeks on deadlift only. Pause pulls, deficit pulls, and a peak week aimed at a new 1RM."
+      },
+      "BAL-08": {
+        "name": "Balanced health",
+        "type": "Health",
+        "level": "All levels",
+        "description": "Two strength sessions, one interval session and one easy session a week. Strength, fitness, balance and mobility in the same week. You pick the weight. Needs a full gym."
       }
     }
   },

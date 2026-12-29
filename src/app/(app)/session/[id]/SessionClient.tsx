@@ -29,6 +29,9 @@ import Container from "@/components/Container";
 import HrvReadinessNudge from "@/components/hrv/HrvReadinessNudge";
 import AdaptationCard from "@/components/adaptive/AdaptationCard";
 import type { ActiveAdaptation } from "@/lib/adaptive/explanation";
+import { formatSetTarget, formatWork, setKind } from "@/lib/programs/set-target";
+import type { SwapOption, SwapResult } from "@/lib/data/exercise-swap";
+import SwapExercise from "./SwapExercise";
 import { logSetAction, completeSessionAction } from "./actions";
 import { Camera, X } from "lucide-react";
 import { ICON } from "@/components/ui/icon";
@@ -42,7 +45,15 @@ const FormCheckSheet = dynamic(() => import("@/components/ui/FormCheckSheet"), {
 
 type Logged = Record<
   string,
-  { weight: number; reps: number; rpe: number | null; done: boolean }
+  {
+    weight: number;
+    reps: number;
+    rpe: number | null;
+    /** Sets on time or distance; null on ordinary sets. */
+    seconds: number | null;
+    distanceM: number | null;
+    done: boolean;
+  }
 >;
 
 function setKey(exId: string, setId: string) {
@@ -61,6 +72,8 @@ function buildInitialLogged(session: Session): Logged {
           weight: s.loggedWeight ?? s.targetWeight,
           reps: s.loggedReps ?? s.targetReps,
           rpe: s.loggedRpe ?? s.targetRpe ?? null,
+          seconds: s.loggedSeconds ?? s.targetSeconds ?? null,
+          distanceM: s.loggedDistanceM ?? s.targetDistanceM ?? null,
           done: true,
         };
       }
@@ -84,8 +97,35 @@ function findResumePoint(session: Session): { exIdx: number; setIdx: number } {
   return { exIdx: last, setIdx: session.exercises[last].sets.length - 1 };
 }
 
+type Swap = { result: SwapResult; last: SwapOption["last"] };
+
+/** Lay this visit's swaps over the session the server rendered. */
+function withSwaps(session: Session, swaps: Record<string, Swap>): Session {
+  return {
+    ...session,
+    exercises: session.exercises.map((ex) => {
+      const swap = swaps[ex.id]?.result;
+      if (!swap) return ex;
+      return {
+        ...ex,
+        name: swap.name,
+        cue: undefined,
+        library: swap.library,
+        swappedFrom: swap.swappedFrom ?? undefined,
+        swapSuggested: undefined,
+        sets: ex.sets.map((s) => ({
+          ...s,
+          targetWeight: swap.weights[s.id] ?? 0,
+          chooseWeight: swap.weights[s.id] == null || undefined,
+          adapted: undefined,
+        })),
+      };
+    }),
+  };
+}
+
 export default function SessionClient({
-  session,
+  session: serverSession,
   formCheckQuota,
   readinessNudge = null,
   adaptation = null,
@@ -96,6 +136,8 @@ export default function SessionClient({
   adaptation?: ActiveAdaptation | null;
 }) {
   const router = useRouter();
+  const [swaps, setSwaps] = useState<Record<string, Swap>>({});
+  const session = useMemo(() => withSwaps(serverSession, swaps), [serverSession, swaps]);
   const t = useTranslations("Session");
   const tag = intlLocaleTag(useLocale());
   const fmt = (n: number) => formatNumber(n, tag);
@@ -106,7 +148,7 @@ export default function SessionClient({
   const [exIdx, setExIdx] = useState(initialPoint.exIdx);
   const [setIdx, setSetIdx] = useState(initialPoint.setIdx);
   const [logged, setLogged] = useState<Logged>(initialLogged);
-  const [resting, setResting] = useState<{ secs: number } | null>(null);
+  const [resting, setResting] = useState<{ secs: number; kind: "rest" | "work" } | null>(null);
   const [doneOpen, setDoneOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [formCheckOpen, setFormCheckOpen] = useState(false);
@@ -124,12 +166,32 @@ export default function SessionClient({
   const ex = session.exercises[exIdx];
   const set = ex.sets[setIdx];
   const k = setKey(ex.id, set.id);
+  // "Vælg selv": start from what the member just lifted in this exercise,
+  // so the weight is picked once and not once per set.
+  const pickedWeight = ex.sets
+    .slice(0, setIdx)
+    .map((s) => logged[setKey(ex.id, s.id)])
+    .findLast((l) => l?.done)?.weight;
   const current = logged[k] ?? {
-    weight: set.targetWeight,
+    weight: set.chooseWeight ? (pickedWeight ?? 0) : set.targetWeight,
     reps: set.targetReps,
     rpe: set.targetRpe ?? null,
+    seconds: set.targetSeconds ?? null,
+    distanceM: set.targetDistanceM ?? null,
     done: false,
   };
+  const units = {
+    reps: t("units.reps"),
+    kg: t("units.kg"),
+    sec: t("units.seconds"),
+    min: t("units.minutes"),
+    m: t("units.metres"),
+  };
+  const kind = setKind({ seconds: set.targetSeconds, distanceM: set.targetDistanceM });
+  // A run or a balance hold has no load, so it gets no weight field.
+  const hasLoad = kind === "reps" || set.chooseWeight === true || set.targetWeight > 0;
+  // Long work is set in minutes, short holds in seconds.
+  const inMinutes = (set.targetSeconds ?? 0) >= 120;
 
   const totalSets = useMemo(
     () => session.exercises.reduce((a, e) => a + e.sets.length, 0),
@@ -147,6 +209,15 @@ export default function SessionClient({
     }));
   }
 
+  function applySwap(result: SwapResult, last: Swap["last"]) {
+    setSwaps((prev) => ({ ...prev, [ex.id]: { result, last } }));
+    // A weight dialled in for the old exercise must not follow along.
+    setLogged((prev) =>
+      Object.fromEntries(Object.entries(prev).filter(([key]) => !ex.sets.some((s) => key === setKey(ex.id, s.id)))),
+    );
+  }
+  const lastLift = swaps[ex.id]?.last;
+
   function logSet() {
     // Optimistic local update
     const updated: Logged = {
@@ -163,6 +234,8 @@ export default function SessionClient({
         weight: current.weight,
         reps: current.reps,
         rpe: current.rpe,
+        seconds: current.seconds,
+        distanceM: current.distanceM,
       });
     });
 
@@ -181,6 +254,8 @@ export default function SessionClient({
     }
 
     if (set.restSec && set.restSec > 0) startRest(set.restSec);
+    // A work clock must not run on into the next set.
+    else setResting(null);
 
     if (isLastSetOfEx) {
       setExIdx(exIdx + 1);
@@ -192,7 +267,12 @@ export default function SessionClient({
 
   function startRest(secs: number) {
     setRestAnnounce("");
-    setResting({ secs });
+    setResting({ secs, kind: "rest" });
+  }
+
+  function startWork() {
+    setRestAnnounce("");
+    setResting({ secs: current.seconds || (set.targetSeconds ?? 0), kind: "work" });
   }
 
   const sessionVolume = useMemo(
@@ -203,6 +283,8 @@ export default function SessionClient({
       ),
     [logged]
   );
+
+  const sessionSeconds = Object.values(logged).reduce((a, v) => a + (v.done ? (v.seconds ?? 0) : 0), 0);
 
   return (
     <div className={cn("min-h-dvh flex flex-col", !grafit && "bg-bg")}>
@@ -287,8 +369,14 @@ export default function SessionClient({
 
         {/* Exercise card */}
         <ExerciseSection
-          key={ex.id}
+          key={`${ex.id}:${ex.name}`}
           ex={ex}
+          // Only before the first set: after that the sets belong to it.
+          swap={
+            !youth && ex.library && !ex.sets.some((s) => logged[setKey(ex.id, s.id)]?.done) ? (
+              <SwapExercise sessionExerciseId={ex.id} exerciseName={ex.swappedFrom ?? ex.name} onSwapped={applySwap} />
+            ) : null
+          }
           exIdx={exIdx}
           setIdx={setIdx}
           totalExercises={session.exercises.length}
@@ -312,10 +400,14 @@ export default function SessionClient({
           <section
             className={
               grafit
-                ? "glass grid grid-cols-3 divide-x hairline *:p-4 *:text-center"
-                : "grid grid-cols-3 gap-px bg-line border hairline overflow-hidden *:bg-bg-2 *:p-4 *:text-center"
+                ? cn("glass grid grid-cols-3 divide-x hairline *:p-4 *:text-center", !hasLoad && "grid-cols-2")
+                : cn(
+                    "grid grid-cols-3 gap-px bg-line border hairline overflow-hidden *:bg-bg-2 *:p-4 *:text-center",
+                    !hasLoad && "grid-cols-2",
+                  )
             }
           >
+            {hasLoad ? (
             <div>
               <div className="eyebrow mb-1 flex items-center justify-center gap-1.5">
                 <span>{t("targets.goal")}</span>
@@ -331,7 +423,11 @@ export default function SessionClient({
               {set.chooseWeight ? (
                 <>
                   <div className="text-section">{t("targets.choose")}</div>
-                  <div className="text-micro text-fg-dim mt-1">{t("targets.chooseHint")}</div>
+                  <div className="text-micro text-fg-dim mt-1 numeric">
+                    {lastLift
+                      ? t("targets.lastLift", { weight: fmt(lastLift.weight) })
+                      : t("targets.chooseHint")}
+                  </div>
                 </>
               ) : (
                 <div className="numeric text-section lit">
@@ -345,9 +441,14 @@ export default function SessionClient({
                 </div>
               ) : null}
             </div>
+            ) : null}
             <div>
-              <div className="eyebrow mb-1">{t("targets.reps")}</div>
-              <div className="numeric text-section lit">{set.targetReps}</div>
+              <div className="eyebrow mb-1">{t(`targets.${kind}`)}</div>
+              <div className="numeric text-section lit">
+                {kind === "reps"
+                  ? set.targetReps
+                  : formatWork({ seconds: set.targetSeconds, distanceM: set.targetDistanceM }, units)}
+              </div>
             </div>
             <div>
               <div className="eyebrow mb-1">{t("targets.rpe")}</div>
@@ -357,6 +458,7 @@ export default function SessionClient({
 
           {/* Steppers */}
           <section className="space-y-3">
+            {hasLoad ? (
             <Stepper
               name="weight"
               value={current.weight}
@@ -366,6 +468,29 @@ export default function SessionClient({
               label={t("steppers.weight")}
               onChange={(weight) => patch({ weight })}
             />
+            ) : null}
+            {kind === "time" ? (
+              <Stepper
+                name="seconds"
+                value={inMinutes ? (current.seconds ?? 0) / 60 : (current.seconds ?? 0)}
+                step={inMinutes ? 0.5 : 5}
+                min={0}
+                unit={inMinutes ? units.min : units.sec}
+                label={t("steppers.time")}
+                onChange={(v) => patch({ seconds: Math.round(inMinutes ? v * 60 : v) })}
+              />
+            ) : kind === "distance" ? (
+              <Stepper
+                name="distance"
+                value={current.distanceM ?? 0}
+                step={5}
+                min={0}
+                max={99_999}
+                unit={units.m}
+                label={t("steppers.distance")}
+                onChange={(distanceM) => patch({ distanceM })}
+              />
+            ) : (
             <Stepper
               name="reps"
               value={current.reps}
@@ -375,6 +500,7 @@ export default function SessionClient({
               label={t("steppers.reps")}
               onChange={(reps) => patch({ reps })}
             />
+            )}
           </section>
 
           {/* RPE */}
@@ -403,7 +529,20 @@ export default function SessionClient({
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="flex-1 numeric">
-                      {lg?.done
+                      {s.targetSeconds || s.targetDistanceM
+                        ? formatSetTarget(
+                            lg?.done
+                              ? { ...lg }
+                              : {
+                                  weight: s.chooseWeight ? null : s.targetWeight,
+                                  rpe: s.targetRpe,
+                                  seconds: s.targetSeconds,
+                                  distanceM: s.targetDistanceM,
+                                },
+                            units,
+                            { choose: t("targets.choose"), num: fmt },
+                          )
+                        : lg?.done
                         ? `${fmt(lg.weight)} kg × ${lg.reps}${lg.rpe ? ` @ ${fmt(lg.rpe)}` : ""}`
                         : `${s.chooseWeight ? t("targets.choose") : `${fmt(s.targetWeight)} kg`} × ${s.targetReps}${s.targetRpe ? ` @ ${fmt(s.targetRpe)}` : ""}`}
                     </span>
@@ -438,9 +577,9 @@ export default function SessionClient({
           <button
             type="button"
             className="btn btn-sm"
-            onClick={() => startRest(90)}
+            onClick={() => (kind === "time" ? startWork() : startRest(90))}
           >
-            {t("cta.rest")}
+            {kind === "time" ? t("cta.startTime") : t("cta.rest")}
           </button>
           <button
             type="button"
@@ -460,10 +599,12 @@ export default function SessionClient({
         >
           <div className="mx-auto max-w-3xl">
             <RestTimer
+              key={resting.kind}
+              kind={resting.kind}
               durationSec={resting.secs}
               onDone={() => {
                 setResting(null);
-                setRestAnnounce(t("restTimer.done"));
+                setRestAnnounce(t(resting.kind === "work" ? "workTimer.done" : "restTimer.done"));
               }}
               onSkip={() => setResting(null)}
             />
@@ -483,7 +624,11 @@ export default function SessionClient({
 
             <div className="grid grid-cols-3 gap-px bg-line border hairline rounded-tile overflow-hidden mb-6">
               <StatCell label={t("done.sets")} value={completedSets} />
-              <StatCell label={t("done.volume")} value={fmt(sessionVolume)} suffix={t("units.kg")} />
+              {sessionVolume === 0 && sessionSeconds > 0 ? (
+                <StatCell label={t("done.time")} value={Math.round(sessionSeconds / 60)} suffix={units.min} />
+              ) : (
+                <StatCell label={t("done.volume")} value={fmt(sessionVolume)} suffix={t("units.kg")} />
+              )}
               <StatCell
                 label={t("done.reps")}
                 value={
@@ -577,6 +722,7 @@ function ExerciseSection({
   earlierThreads,
   onOpenFormCheck,
   youth = false,
+  swap,
   children,
 }: {
   ex: Exercise;
@@ -599,6 +745,8 @@ function ExerciseSection({
   onOpenFormCheck: () => void;
   /** MakeIt Ung: no coach contact, so no filming for Munk (spec afsnit 3). */
   youth?: boolean;
+  /** "Skift øvelse", while the exercise can still be swapped. */
+  swap?: ReactNode;
   /** The current set's targets and logging, right under the lift name. */
   children: ReactNode;
 }) {
@@ -635,6 +783,10 @@ function ExerciseSection({
           <p className="mt-2 text-meta text-fg-dim tabular">
             {t("position", { current: exIdx + 1, total: totalExercises })}
           </p>
+          {ex.swappedFrom ? (
+            <p className="mt-1 text-meta text-fg-dim">{t("swappedFrom", { lift: ex.swappedFrom })}</p>
+          ) : null}
+          {swap}
         </div>
         <div className="text-right shrink-0">
           <div className="numeric text-title">

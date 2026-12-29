@@ -11,10 +11,13 @@ function fmt(secs: number) {
 
 export default function RestTimer({
   durationSec,
+  kind = "rest",
   onDone,
   onSkip,
 }: {
   durationSec: number;
+  /** "work" counts down a set on time instead of the rest after it. */
+  kind?: "rest" | "work";
   onDone?: () => void;
   onSkip?: () => void;
 }) {
@@ -25,7 +28,7 @@ export default function RestTimer({
   useEffect(() => {
     onDoneRef.current = onDone;
   });
-  const t = useTranslations("Session.restTimer");
+  const t = useTranslations(kind === "work" ? "Session.workTimer" : "Session.restTimer");
 
   useEffect(() => {
     const start = Date.now();

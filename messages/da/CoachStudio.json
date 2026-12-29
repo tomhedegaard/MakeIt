@@ -178,7 +178,11 @@
     "startWeekLabel": "Start-uge",
     "generating": "Genererer…",
     "assignButton": "Assign + generér",
-    "assignNote": "Genererer sessioner for uge {start}–{end}. Gem programmet først, hvis du har lavet ændringer."
+    "assignNote": "Genererer sessioner for uge {start}–{end}. Gem programmet først, hvis du har lavet ændringer.",
+    "setsColSeconds": "Sek.",
+    "setsColDistance": "Meter",
+    "weightChoose": "Vælg",
+    "setsHint": "Udfyld sekunder eller meter i stedet for reps. Tom vægt: medlemmet vælger selv. 0: ingen vægt."
   },
   "sessionEditor": {
     "backToMember": "← @{handle}",
@@ -211,7 +215,10 @@
     "back": "Tilbage",
     "saved": "✓ Gemt",
     "saving": "Gemmer…",
-    "save": "Gem ændringer"
+    "save": "Gem ændringer",
+    "setsColSeconds": "Sek.",
+    "setsColDistance": "Meter",
+    "weightChoose": "Vælg"
   },
   "anatomy": {
     "metaTitle": "Anatomi preview · Coach · {product}",
