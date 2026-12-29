@@ -786,6 +786,8 @@ function ExerciseSection({
           {ex.swappedFrom ? (
             <p className="mt-1 text-meta text-fg-dim">{t("swappedFrom", { lift: ex.swappedFrom })}</p>
           ) : null}
+          {/* The program's own note ("8 pr. ben"), unless the library list below says it. */}
+          {lib && ex.cue && !lib.cues.includes(ex.cue) ? <p className="mt-2 text-meta">{ex.cue}</p> : null}
           {swap}
         </div>
         <div className="text-right shrink-0">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { intlLocaleTag } from "@/i18n/config";
 import Container from "@/components/Container";
@@ -18,6 +19,7 @@ import {
   type CrewItem,
 } from "@/lib/data/dashboard";
 import { getActiveProgram } from "@/lib/data/coaching";
+import { maybeAdvanceWeek } from "@/lib/data/week-progression";
 import { getMyFormChecks } from "@/lib/data/me";
 import { getLatestUnseenPromotion } from "@/lib/data/tier-events";
 import TierBanner from "@/components/app/TierBanner";
@@ -224,6 +226,11 @@ export default async function TodayPage() {
     isMealEstimateEnabled(member),
     getMemberBody(member.id),
   ]);
+  // An active program with nothing left to train: the week change failed, or
+  // the member got stuck before skipped sessions counted. Lay the week out now.
+  if (activeProgramDb && !todayDb && !staleDb && !upcomingDb?.length && (await maybeAdvanceWeek(member.id))) {
+    redirect("/dashboard");
+  }
   const mindChecked = mindToday != null;
   // The weight card is opt-in, needs a confirmed 18+ and is gone when
   // numbers are hidden (spec §S).

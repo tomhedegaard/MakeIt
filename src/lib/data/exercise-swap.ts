@@ -11,7 +11,7 @@ import { getExerciseBySlug, listPublishedExercises, type Exercise } from "@/lib/
 import { MOCK_EXERCISES } from "@/lib/data/exercise-mocks";
 import { libraryFromExercise } from "@/lib/data/session-library";
 import type { PlannedExercise } from "@/lib/data/program-generator";
-import { CURATED_ALTERNATIVES, rankAlternatives, weightAfterSwap } from "@/lib/exercise/alternatives";
+import { curatedFor, rankAlternatives, weightAfterSwap } from "@/lib/exercise/alternatives";
 import { isYouthAccount } from "@/lib/youth/account";
 
 export type SwapOption = {
@@ -49,7 +49,7 @@ async function loadRow(supabase: Supabase, sessionExerciseId: string) {
     .from("session_exercises")
     .select(
       `
-      id, exercise_id, exercise_name, cue, planned,
+      id, exercise_id, exercise_name, cue, position, planned,
       exercise:exercises(slug),
       session:sessions!inner(id, member_id, program_id, week, day_label, status),
       sets:session_sets(id, position, target_weight, logged_at)
@@ -85,11 +85,11 @@ async function baseExercise(supabase: Supabase, row: NonNullable<Awaited<ReturnT
 }
 
 async function alternativesTo(base: Exercise): Promise<Exercise[]> {
-  const curated = CURATED_ALTERNATIVES[base.slug];
-  if (!curated && !base.pattern) return [];
+  const curated = curatedFor(base.slug);
+  if (curated.length === 0 && !base.pattern) return [];
   // ponytail: a fixed list reads the published library (~600 rows) and picks
   // from it; add a slug filter to listPublishedExercises if it gets slow.
-  return rankAlternatives(base, await listPublishedExercises(curated ? {} : { pattern: base.pattern ?? undefined }));
+  return rankAlternatives(base, await listPublishedExercises(curated.length > 0 ? {} : { pattern: base.pattern ?? undefined }));
 }
 
 async function lastLifts(supabase: Supabase, memberId: string, exerciseIds: string[]) {
@@ -241,6 +241,7 @@ async function swapInComingWeeks(
     .from("session_exercises")
     .select("id, session:sessions!inner(member_id, program_id, week, day_label, status)")
     .eq("exercise_id", fromId)
+    .eq("position", row.position)
     .eq("session.member_id", row.memberId)
     .eq("session.program_id", program_id)
     .eq("session.day_label", day_label)

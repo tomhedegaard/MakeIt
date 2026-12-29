@@ -158,6 +158,7 @@ async function PreviewExercise({
               {ex.name}
             </h2>
           )}
+          {lib && ex.cue && !lib.cues.includes(ex.cue) ? <p className="mt-1 text-meta">{ex.cue}</p> : null}
         </div>
         <div className="text-right shrink-0">
           <div className="numeric text-section lg:text-title">{ex.sets.length}</div>

@@ -8,21 +8,26 @@ import { basisAfterDeload, progressWeek, type PrevSession, type PrevSet } from "
 type Row = Record<string, unknown>;
 const db: Record<string, Row[]> = {};
 let seq = 0;
+let failOn = "";
 
 function from(table: string) {
   const tests: ((r: Row) => boolean)[] = [];
-  let mode: "select" | "insert" | "update" = "select";
+  let mode: "select" | "insert" | "update" | "delete" = "select";
   let payload: Row = {};
   let inserted: Row[] = [];
   const rows = () => (mode === "insert" ? inserted : (db[table] ?? []).filter((r) => tests.every((t) => t(r))));
   const run = () => {
     const hit = rows();
+    if (mode === "insert" && table === failOn) return { data: null as unknown as Row[], count: 0, error: { message: "nope" } };
+    if (mode === "delete") db[table] = db[table].filter((r) => !hit.includes(r));
     if (mode === "update") hit.forEach((r) => Object.assign(r, payload));
     return { data: hit, count: hit.length, error: null };
   };
   const q = {
     select: () => q,
     eq: (k: string, v: unknown) => (tests.push((r) => r[k] === v), q),
+    neq: (k: string, v: unknown) => (tests.push((r) => r[k] !== v), q),
+    delete: () => ((mode = "delete"), q),
     gte: (k: string, v: string) => (tests.push((r) => String(r[k]) >= v), q),
     in: (k: string, v: unknown[]) => (tests.push((r) => v.includes(r[k])), q),
     order: () => q,
@@ -88,6 +93,7 @@ function session(over: Row): Row {
 const inserted = () => db.sessions.filter((s) => String(s.id).startsWith("new-"));
 
 beforeEach(() => {
+  failOn = "";
   for (const k of Object.keys(db)) delete db[k];
   db.program_assignments = [
     { id: "a1", member_id: "m1", program_id: "p1", status: "active", current_week: 1, started_at: "2027-01-01T08:00:01.000Z", programs: { weeks: 8 } },
@@ -117,6 +123,29 @@ describe("maybeAdvanceWeek", () => {
     ];
     await maybeAdvanceWeek("m1");
     expect(inserted()).toHaveLength(1);
+  });
+
+  it("counts only the newest run when the program was restarted within minutes", async () => {
+    db.sessions = [session({ created_at: "2027-01-01T07:55:00.000Z", status: "skipped" }), session({})];
+    await maybeAdvanceWeek("m1");
+    expect(inserted()).toHaveLength(1);
+  });
+
+  it("writes the week once when two calls race", async () => {
+    db.sessions = [session({})];
+    await Promise.all([maybeAdvanceWeek("m1"), maybeAdvanceWeek("m1")]);
+    expect(inserted()).toHaveLength(1);
+    expect(db.program_assignments[0].current_week).toBe(2);
+  });
+
+  it("leaves no half week behind when a write fails, and can try again", async () => {
+    db.sessions = [session({})];
+    failOn = "session_sets";
+    expect(await maybeAdvanceWeek("m1")).toBeNull();
+    expect(inserted()).toHaveLength(0);
+    expect(db.program_assignments[0].current_week).toBe(1);
+    failOn = "";
+    expect(await maybeAdvanceWeek("m1")).toEqual({ advancedTo: 2, isDeload: false });
   });
 
   it("keeps the library link so demos and cues survive week 2", async () => {
@@ -169,6 +198,18 @@ describe("progressWeek", () => {
     const ex = progressWeek([wk], false)[0].exercises[0];
     expect(ex).toMatchObject({ exerciseId: "ex-squat", name: "Back Squat", cue: "Bryst op" });
     expect(ex.sets[0].weight).toBe(100);
+  });
+
+  it("keeps each lift's own weight when the coach removed one in the deload", () => {
+    const lift = (name: string, position: number, kg: number) => ({
+      exercise_id: name, exercise_name: name, cue: null, position, sets: [set({ target_weight: kg })],
+    });
+    const week = (...exercises: PrevSession["exercises"]) => [{ ...prevSession([]), exercises }];
+    const got = basisAfterDeload(
+      week(lift("A", 1, 10), lift("B", 2, 20), lift("C", 3, 30)),
+      week(lift("A", 1, 7), lift("C", 2, 21)),
+    )[0].exercises;
+    expect(got.map((e) => [e.exercise_name, e.position, e.sets[0].target_weight])).toEqual([["A", 1, 10], ["C", 2, 30]]);
   });
 
   it("carries a permanent swap made in the deload week, but not a one-day one", () => {

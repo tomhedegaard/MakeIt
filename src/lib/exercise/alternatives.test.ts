@@ -38,6 +38,14 @@ describe("rankAlternatives", () => {
     expect(got.map((e) => e.slug)).toEqual(["broad-jump", "tuck-jump"]);
   });
 
+  it("offers the way back from a stand-in without a list of its own", () => {
+    const got = rankAlternatives(ex("tuck-jump", "jump", "bodyweight", "quads"), [
+      ex("box-jump", "squat", "bodyweight", "quads"),
+      ex("broad-jump", "jump", "bodyweight", "quads"),
+    ]);
+    expect(got.map((e) => e.slug)).toEqual(["box-jump"]);
+  });
+
   it("matches pattern and muscle, and leaves fast lifts out", () => {
     const got = rankAlternatives(ex("front-squat", "squat", "barbell", "quads", "glutes"), [
       ex("front-squat", "squat", "barbell", "quads", "glutes"),

@@ -33,6 +33,17 @@ export const CURATED_ALTERNATIVES: Record<string, readonly string[]> = {
   "quadruped-thoracic-rotation": ["open-book-rotation", "worlds-greatest-stretch"],
 };
 
+/**
+ * The fixed list, or, for a lift that only appears as a stand-in, the lifts
+ * it stands in for. Without it a permanent swap could not be undone.
+ */
+export function curatedFor(slug: string): readonly string[] {
+  return (
+    CURATED_ALTERNATIVES[slug] ??
+    Object.keys(CURATED_ALTERNATIVES).filter((k) => CURATED_ALTERNATIVES[k].includes(slug))
+  );
+}
+
 const FAST_PATTERNS = new Set(["jump", "olympic"]);
 const FAST_SLUG =
   /swing|jump|snatch(?!-grip)|clean|jerk|push-press|throw|slam|plyo|sprint|speed|(?:^|-)(?:hop|bound)s?(?:-|$)/;
@@ -56,11 +67,8 @@ export type SwapCandidate = {
  * with one kind of equipment, so at most six of each kind are returned.
  */
 export function rankAlternatives<T extends SwapCandidate>(current: SwapCandidate, candidates: readonly T[]): T[] {
-  const curated = CURATED_ALTERNATIVES[current.slug];
-  if (curated) {
-    return curated.flatMap((slug) => candidates.find((c) => c.slug === slug) ?? []);
-  }
-  if (!current.pattern || isFast(current)) return [];
+  const curated = curatedFor(current.slug).flatMap((slug) => candidates.find((c) => c.slug === slug) ?? []);
+  if (CURATED_ALTERNATIVES[current.slug] || !current.pattern || isFast(current)) return curated;
 
   const wanted = new Set(current.primaryMuscles);
   // Shared share of both lifts' primary muscles, so a lift that hits
@@ -70,7 +78,7 @@ export function rankAlternatives<T extends SwapCandidate>(current: SwapCandidate
     return shared / (wanted.size + c.primaryMuscles.length - shared || 1);
   };
   const ranked = candidates
-    .filter((c) => c.slug !== current.slug && c.pattern === current.pattern && !isFast(c) && overlap(c) > 0)
+    .filter((c) => c.slug !== current.slug && !curated.includes(c) && c.pattern === current.pattern && !isFast(c) && overlap(c) > 0)
     .sort((a, b) => overlap(b) - overlap(a));
 
   // Two of each kind first, so the short list is not six barbell lifts
@@ -84,7 +92,7 @@ export function rankAlternatives<T extends SwapCandidate>(current: SwapCandidate
     if (n < 2) lead.push(c);
     else if (n < MAX_ALTERNATIVES) rest.push(c);
   }
-  return [...lead, ...rest];
+  return [...curated, ...lead, ...rest];
 }
 
 const NO_LOAD = new Set(["bodyweight", "cardio-machine", "band", "suspension"]);

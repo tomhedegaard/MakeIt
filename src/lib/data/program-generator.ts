@@ -610,20 +610,19 @@ export function basisAfterDeload(before: PrevSession[], deload: PrevSession[]): 
   return before.map((s) => {
     const later = deload.find((d) => d.day_label === s.day_label);
     if (!later) return s;
+    const old = s.exercises.map(restorePlanned);
+    // The deload decides which lifts there are: a coach may have removed or
+    // added one. Same place only means a swap while the count is unchanged.
+    const samePlaces = old.length === later.exercises.length;
     return {
       ...s,
-      exercises: s.exercises.map(restorePlanned).map((ex) => {
-        const match = later.exercises.find((e) => e.position === ex.position);
-        const now = match ? restorePlanned(match) : null;
-        if (!now || now.exercise_name === ex.exercise_name) return ex;
-        return {
-          ...ex,
-          exercise_id: now.exercise_id,
-          exercise_name: now.exercise_name,
-          cue: now.cue,
-          planned: null,
-          sets: ex.sets.map((set) => ({ ...set, target_weight: null, logged_at: null })),
-        };
+      exercises: later.exercises.map(restorePlanned).map((now) => {
+        const there = old.find((e) => e.position === now.position);
+        if (there?.exercise_name === now.exercise_name) return there;
+        const moved = old.find((e) => e.exercise_name === now.exercise_name);
+        if (moved) return { ...moved, position: now.position };
+        const sets = (samePlaces && there ? there : now).sets;
+        return { ...now, sets: sets.map((set) => ({ ...set, target_weight: null, logged_at: null })) };
       }),
     };
   });
