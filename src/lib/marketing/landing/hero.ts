@@ -1,6 +1,7 @@
 /**
  * The hero's lifter: one back-squat rep from the MoveKit demo
- * (`public/exercise-demos/back-squat-portrait.mp4`, frames 0 to 116),
+ * (the old white `back-squat-portrait.mp4`, frames 0 to 116; in git at
+ * d2428bd, before the graphite renders replaced it),
  * keyed off its white backdrop and saved as alpha WebP in
  * `public/landing/hero/`. The poster is the first frame, standing.
  * `hero.test.ts` fails if any frame or the poster is missing.

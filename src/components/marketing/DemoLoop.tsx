@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * outranks the preference. The control reports what the element is
  * actually doing (the `play`/`pause` events), never what we intended, so
  * a browser that refuses autoplay still offers a working play button.
- * The render's light ground multiplies into the card.
+ * The render brings its own dark ground, in both themes.
  */
 export default function DemoLoop({
   src,
@@ -160,7 +160,7 @@ export default function DemoLoop({
         preload="metadata"
         poster={poster}
         aria-label={label}
-        className="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
+        className="absolute inset-0 h-full w-full object-cover"
       >
         <source src={webm} type="video/webm" />
         <source src={mp4} type="video/mp4" />
@@ -179,8 +179,8 @@ export default function DemoLoop({
         onClick={toggle}
         className={
           compact
-            ? "btn btn-sm absolute right-2 top-2 h-7! px-2.5! text-[9px]!"
-            : "btn btn-sm h-9! absolute right-3 top-3"
+            ? "btn btn-sm btn-on-media absolute right-2 top-2 h-7! px-2.5! text-[9px]!"
+            : "btn btn-sm btn-on-media h-9! absolute right-3 top-3"
         }
       >
         {playing ? pauseLabel : playLabel}
