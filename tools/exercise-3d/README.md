@@ -36,6 +36,7 @@ Første rendering på en maskine bruger et par minutter ekstra på at kompilere 
 - `lifters.py`: landingens tre løftere som WebP uden baggrund (`public/landing/hero/`).
 - `exercises.py`: stillinger, teknikkrav og udstyr for de 20 løft.
 - `studio.py`: materiale, udstyr, lys og kamera.
+- `regrade.py`: omfarver de købte MoveKit-klip til samme grafit. `subject.swift` finder figuren i hvert billede (kun macOS).
 - `render.py`: læser `phases[]` i `supabase/seed-exercises-phases.sql` og laver webm, mp4 og poster.
 
 ## Ny øvelse
@@ -46,3 +47,13 @@ Første rendering på en maskine bruger et par minutter ekstra på at kompilere 
 4. Mangler udstyret, så tegn det i `studio.py`.
 
 Dødløft, OHP, pull-up og push press har ingen fase for vejen tilbage i seed-filen. De bruger `knots` (tid i ms, `u`), hvor vægten sænkes hen over skiftet mellem to gentagelser.
+
+## Omfarvning af MoveKit-klip
+
+```bash
+swiftc -O subject.swift -o .cache/subject
+.venv/bin/python regrade.py --out ../../MoveKit/.staging/grafit --all --jobs 6   # alle 557, cirka 3 timer, kan genoptages
+.venv/bin/python regrade.py --out ../../MoveKit/.staging/proeve dead-bug         # enkelte klip
+```
+
+`NO_VOTE` i `regrade.py` er de klip, hvor udjævningen gav lyse pletter på gulvet. Listen er lavet ved gennemsyn. 17 klip bliver ikke gode med denne metode, fordi vandlinje, væg eller tynde snore ikke kan skilles fra baggrunden. De beholder den gamle udgave.
