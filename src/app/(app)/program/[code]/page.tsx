@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { formatSetTarget, type SetUnits } from "@/lib/programs/set-target";
 import Container from "@/components/Container";
 import PageTitle from "@/components/ui/PageTitle";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -193,13 +194,21 @@ async function DayCard({ day }: { day: ProgramDetailDay }) {
   );
 }
 
-function ExerciseRow({
+async function ExerciseRow({
   ex,
   index,
 }: {
   ex: ProgramDetailExercise;
   index: number;
 }) {
+  const t = await getTranslations("Session");
+  const units = {
+    reps: t("units.reps"),
+    kg: t("units.kg"),
+    sec: t("units.seconds"),
+    min: t("units.minutes"),
+    m: t("units.metres"),
+  };
   const body = (
     <>
       <span className="numeric text-fg-faint text-micro w-6 shrink-0">
@@ -210,7 +219,7 @@ function ExerciseRow({
           {ex.exerciseName}
         </div>
         <div className="mt-1 flex items-center gap-2 flex-wrap text-micro text-fg-faint">
-          <span className="numeric">{formatSetScheme(ex.sets)}</span>
+          <span className="numeric">{formatSetScheme(ex.sets, units, t("targets.choose"))}</span>
           {ex.primaryMuscles.length > 0 ? (
             <>
               <span aria-hidden>·</span>
@@ -261,24 +270,16 @@ function MuscleChips({ muscles }: { muscles: MuscleGroup[] }) {
   );
 }
 
-function formatSetScheme(sets: ProgramDetailSet[]): string {
+function formatSetScheme(sets: ProgramDetailSet[], units: SetUnits, choose: string): string {
   if (sets.length === 0) return "-";
-  // Collapse identical sets: e.g., three (5 reps × 100 kg @ RPE 8) →
-  // "3 × 5 reps · 100 kg @ RPE 8". Mixed schemes get spelled out
-  // briefly to avoid a wall of text on the day card.
-  const key = (s: ProgramDetailSet) =>
-    `${s.reps}|${s.weight}|${s.rpe ?? ""}`;
-  const allSame = sets.every((s) => key(s) === key(sets[0]));
-  if (allSame) {
-    return `${sets.length} × ${describeSet(sets[0])}`;
-  }
-  return sets.map(describeSet).join(" · ");
-}
-
-function describeSet(s: ProgramDetailSet): string {
-  const parts: string[] = [];
-  if (s.reps > 0) parts.push(`${s.reps} reps`);
-  if (s.weight > 0) parts.push(`${s.weight} kg`);
-  if (s.rpe) parts.push(`RPE ${s.rpe}`);
-  return parts.join(" · ") || "-";
+  // Collapse identical sets: three of 5 reps, 100 kg, RPE 8 become
+  // "3 × 5 reps · 100 kg · RPE 8". Mixed schemes are spelled out.
+  const lines = sets.map((s) =>
+    formatSetTarget(
+      { reps: s.reps, weight: s.weight, rpe: s.rpe, seconds: s.seconds, distanceM: s.distance_m },
+      units,
+      { choose },
+    ),
+  );
+  return lines.every((l) => l === lines[0]) ? `${sets.length} × ${lines[0]}` : lines.join(", ");
 }

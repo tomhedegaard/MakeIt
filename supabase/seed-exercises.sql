@@ -213,7 +213,7 @@ insert into public.exercises (
    160, true),
 
   -- 17 — Barbell Curl
-  ('barbell-curl', 'Barbell Curl', 'arms', 'pull-vertical', 'barbell', 'beginner',
+  ('barbell-curl', 'Barbell Curl', 'arms', 'isolation', 'barbell', 'beginner',
    'Biceps', '{biceps}', '{forearms}', '{front_delts}',
    'Albuer ved siden, stang fra fuld stræk til hage-højde.',
    $$["Albuerne LÅSER ved siden — de bevæger sig ikke en cm.","Stang fra fuld stræk til hage-højde.","Pause kort i toppen, squeeze biceps.","Kontrolleret nedad — 2 sek minimum.","Ingen body sway, ingen back arch."]$$,
@@ -225,7 +225,7 @@ insert into public.exercises (
    170, true),
 
   -- 18 — Tricep Pushdown
-  ('tricep-pushdown', 'Tricep Pushdown', 'arms', 'push-vertical', 'cable', 'beginner',
+  ('tricep-pushdown', 'Tricep Pushdown', 'arms', 'isolation', 'cable', 'beginner',
    'Triceps', '{triceps}', '{forearms}', '{chest,lats}',
    'Albuer ved siden, fuld lockout i bunden.',
    $$["Albuerne LÅSER ved siden — de bevæger sig ikke.","Start fra 90° i albuen, pres ned til fuld stræk.","Lock-out i bunden — squeeze 1 sek.","Kontrolleret nedad eccentric — 2 sek.","Lats spændt for at låse albue-position."]$$,
@@ -237,7 +237,7 @@ insert into public.exercises (
    180, true),
 
   -- 19 — Lateral Raise
-  ('lateral-raise', 'Lateral Raise', 'shoulders', 'push-vertical', 'dumbbell', 'beginner',
+  ('lateral-raise', 'Lateral Raise', 'shoulders', 'isolation', 'dumbbell', 'beginner',
    'Shoulders', '{front_delts}', '{traps,rear_delts}', '{forearms}',
    'Hæv til skulderhøjde, lillefinger først.',
    $$["Albuer let bøjede — hold den vinkel konstant.","Hæv til skulderhøjde, ikke højere.","Førerkant er lillefingeren, ikke tommelfinger.","Kontrolleret tempo — ingen swing.","Pause kort i toppen, kontrolleret ned."]$$,
@@ -249,7 +249,7 @@ insert into public.exercises (
    190, true),
 
   -- 20 — Standing Calf Raise
-  ('standing-calf-raise', 'Standing Calf Raise', 'lower-body', 'push-vertical', 'machine', 'beginner',
+  ('standing-calf-raise', 'Standing Calf Raise', 'lower-body', 'isolation', 'machine', 'beginner',
    'Calves', '{calves_back}', '{calves_front}', '{glutes,abs}',
    'Fuld stræk i bunden, eksplosivt op, squeeze i toppen.',
    $$["Fuld stræk i bunden — strækkes, mærkes.","Hæv på storetåballen, ikke yderkant.","Pause 1-2 sek i top — squeeze.","Lige knæ — ingen bouncing eller bøjning.","Kontrolleret nedad — 2 sek."]$$,

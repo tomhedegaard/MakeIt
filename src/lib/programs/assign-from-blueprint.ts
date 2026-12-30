@@ -123,6 +123,8 @@ export type SetInsertRow = {
   target_reps: number | null;
   target_weight: number | null;
   target_rpe: number | null;
+  target_seconds: number | null;
+  target_distance_m: number | null;
   rest_sec: number | null;
 };
 
@@ -319,7 +321,9 @@ export function buildSessionSetRows(
         position: setIdx + 1,
         target_reps: numOr(set.reps, null),
         target_weight: numOr(set.weight, null),
-        target_rpe: set.rpe == null ? null : numOr(set.rpe, null),
+        target_rpe: numOr(set.rpe, null),
+        target_seconds: positiveOrNull(set.seconds),
+        target_distance_m: positiveOrNull(set.distance_m),
         rest_sec: numOr(set.rest_sec, null),
       });
     });
@@ -328,8 +332,15 @@ export function buildSessionSetRows(
 }
 
 export function numOr(v: unknown, fallback: number | null): number | null {
+  // Number(null) is 0, which turned "vælg selv" (weight null) into 0 kg.
+  if (v == null || v === "") return fallback;
   const n = typeof v === "number" ? v : Number(v);
   return Number.isFinite(n) ? n : fallback;
+}
+
+function positiveOrNull(v: unknown): number | null {
+  const n = numOr(v, null);
+  return n != null && n > 0 ? Math.round(n) : null;
 }
 
 const BLUEPRINT_SELECT = `

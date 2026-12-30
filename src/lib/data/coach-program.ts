@@ -4,7 +4,10 @@ export type EditableSet = {
   id: string;
   position: number;
   targetReps: number;
-  targetWeight: number;
+  /** null = the member picks the weight. */
+  targetWeight: number | null;
+  targetSeconds?: number | null;
+  targetDistanceM?: number | null;
   targetRpe: number | null;
   restSec: number;
 };
@@ -84,7 +87,7 @@ export async function getEditableSession(sessionId: string): Promise<EditableSes
       member:members(handle),
       exercises:session_exercises(
         id, exercise_name, cue, position,
-        sets:session_sets(id, position, target_reps, target_weight, target_rpe, rest_sec)
+        sets:session_sets(id, position, target_reps, target_weight, target_rpe, target_seconds, target_distance_m, rest_sec)
       )
     `
     )
@@ -110,7 +113,9 @@ export async function getEditableSession(sessionId: string): Promise<EditableSes
           id: s.id,
           position: s.position,
           targetReps: s.target_reps ?? 0,
-          targetWeight: Number(s.target_weight ?? 0),
+          targetWeight: s.target_weight == null ? null : Number(s.target_weight),
+          targetSeconds: s.target_seconds,
+          targetDistanceM: s.target_distance_m,
           targetRpe: s.target_rpe != null ? Number(s.target_rpe) : null,
           restSec: s.rest_sec ?? 0,
         })),

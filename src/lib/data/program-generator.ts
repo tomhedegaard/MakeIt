@@ -17,7 +17,10 @@ export type GoalFocus =
   | "hybrid"
   | "squat_spec"
   | "bench_spec"
-  | "deadlift_spec";
+  | "deadlift_spec"
+  | "balanced";
+
+export const BALANCED_PROGRAM_CODE = "BAL-08";
 
 export type ExperienceLevel = "beginner" | "intermediate" | "advanced";
 export type EquipmentLevel = "full" | "home_rack" | "minimal";
@@ -356,6 +359,10 @@ export function catalogProgramForProfile(goalFocus: GoalFocus): {
   if (goalFocus === "hybrid") {
     return { programCode: "PWR-10", programName: "Powerbuilding" };
   }
+  // Draft until a trainer has approved it; onboarding hides the goal till then.
+  if (goalFocus === "balanced") {
+    return { programCode: BALANCED_PROGRAM_CODE, programName: "Balanceret sundhed" };
+  }
   return { programCode: "STR-12", programName: "PR-Block" };
 }
 
@@ -439,9 +446,12 @@ export function generateRuleBased(profile: ProfileInput): {
 
 export type PrevSet = {
   position: number;
-  target_reps: number;
-  target_weight: number | string;
+  target_reps: number | null;
+  /** null = the member picks the weight ("vælg selv"). */
+  target_weight: number | string | null;
   target_rpe: number | string | null;
+  target_seconds?: number | null;
+  target_distance_m?: number | null;
   rest_sec: number | null;
   logged_reps: number | null;
   logged_weight: number | string | null;
@@ -449,10 +459,24 @@ export type PrevSet = {
   logged_at: string | null;
 };
 
+/**
+ * What the program had planned before a "kun i dag" swap
+ * (session_exercises.planned). Next week is built from this.
+ */
+export type PlannedExercise = {
+  exercise_id: string | null;
+  exercise_name: string;
+  cue: string | null;
+  /** Target weights by set position. */
+  weights: { position: number; weight: number | null }[];
+};
+
 export type PrevExercise = {
+  exercise_id?: string | null;
   exercise_name: string;
   cue: string | null;
   position: number;
+  planned?: PlannedExercise | null;
   sets: PrevSet[];
 };
 
@@ -461,6 +485,25 @@ export type PrevSession = {
   title: string;
   estimated_minutes: number | null;
   exercises: PrevExercise[];
+};
+
+export type ProgressedSet = {
+  reps: number | null;
+  /** null = the member picks the weight. */
+  weight: number | null;
+  rpe: number | null;
+  seconds: number | null;
+  distanceM: number | null;
+  restSec: number;
+};
+
+export type ProgressedSession = Omit<GeneratedSession, "exercises"> & {
+  exercises: {
+    exerciseId: string | null;
+    name: string;
+    cue: string;
+    sets: ProgressedSet[];
+  }[];
 };
 
 /** Progressive overload rules — week N+1 from week N. */
@@ -474,37 +517,59 @@ export type ProgressionPolicy = { holdAboveRpe: number };
 export const ADULT_PROGRESSION: ProgressionPolicy = { holdAboveRpe: 8.5 };
 export const YOUTH_PROGRESSION: ProgressionPolicy = { holdAboveRpe: 7.5 };
 
-function progressSet(prev: PrevSet, isDeload: boolean, policy: ProgressionPolicy = ADULT_PROGRESSION): GeneratedSet {
-  const targetW = Number(prev.target_weight ?? 0);
-  const targetReps = prev.target_reps ?? 0;
+function progressSet(
+  prev: PrevSet,
+  isDeload: boolean,
+  policy: ProgressionPolicy = ADULT_PROGRESSION,
+): ProgressedSet {
+  const base = {
+    reps: prev.target_reps ?? null,
+    seconds: prev.target_seconds ?? null,
+    distanceM: prev.target_distance_m ?? null,
+    restSec: prev.rest_sec ?? 0,
+  };
   const targetRpe = prev.target_rpe != null ? Number(prev.target_rpe) : null;
-  const restSec = prev.rest_sec ?? 0;
+  const targetW = prev.target_weight != null ? Number(prev.target_weight) : null;
+  const logged = prev.logged_at != null;
+  // 0 kg logged on a "vælg selv" set means the weight was never entered.
+  const loggedW =
+    logged && prev.logged_weight != null && (targetW != null || Number(prev.logged_weight) > 0)
+      ? Number(prev.logged_weight)
+      : null;
+  const loggedRpe = logged && prev.logged_rpe != null ? Number(prev.logged_rpe) : null;
 
   if (isDeload) {
-    return {
-      reps: targetReps,
-      weight: r25(targetW * 0.7),
-      rpe: null,
-      restSec,
-    };
+    const from = targetW ?? loggedW;
+    return { ...base, weight: from == null ? null : r25(from * 0.7), rpe: null };
   }
 
-  const completed = prev.logged_at != null;
-  const loggedW = prev.logged_weight != null ? Number(prev.logged_weight) : null;
-  const loggedRpe = prev.logged_rpe != null ? Number(prev.logged_rpe) : null;
-  const baseW = completed && loggedW != null ? loggedW : targetW;
-
+  const baseW = loggedW ?? targetW;
+  // Never picked a weight: keep asking instead of prescribing 0 kg.
+  if (baseW == null) return { ...base, weight: null, rpe: targetRpe };
   // Bodyweight stays bodyweight (we'd need a reps-progression rule instead)
-  if (baseW <= 0) {
-    return { reps: targetReps, weight: 0, rpe: targetRpe, restSec };
-  }
+  if (baseW <= 0) return { ...base, weight: 0, rpe: targetRpe };
 
-  // If logged above the policy's RPE, hold weight — too heavy to add yet.
-  if (completed && loggedRpe != null && loggedRpe > policy.holdAboveRpe) {
-    return { reps: targetReps, weight: r25(baseW), rpe: targetRpe, restSec };
-  }
+  // Not done, or logged above the policy's RPE: hold the weight.
+  const hold = !logged || (loggedRpe != null && loggedRpe > policy.holdAboveRpe);
+  return { ...base, weight: r25(hold ? baseW : baseW * 1.025), rpe: targetRpe };
+}
 
-  return { reps: targetReps, weight: r25(baseW * 1.025), rpe: targetRpe, restSec };
+/** Undo a "kun i dag" swap: the original lift, not trained this week. */
+function restorePlanned(ex: PrevExercise): PrevExercise {
+  const planned = ex.planned;
+  if (!planned) return ex;
+  return {
+    ...ex,
+    exercise_id: planned.exercise_id,
+    exercise_name: planned.exercise_name,
+    cue: planned.cue,
+    planned: null,
+    sets: ex.sets.map((s) => ({
+      ...s,
+      target_weight: planned.weights.find((w) => w.position === s.position)?.weight ?? null,
+      logged_at: null,
+    })),
+  };
 }
 
 export function progressWeek(
@@ -513,7 +578,7 @@ export function progressWeek(
   policy: ProgressionPolicy = ADULT_PROGRESSION,
   /** Member's training days a week; defaults to the week's session count. */
   weeklyFrequency?: number | null,
-): GeneratedSession[] {
+): ProgressedSession[] {
   const perWeek = trainingDaysPerWeek(weeklyFrequency, prev.length);
   return prev.map((s, idx) => ({
     dayLabel: s.day_label ?? `Dag ${idx + 1}`,
@@ -523,7 +588,9 @@ export function progressWeek(
     exercises: s.exercises
       .slice()
       .sort((a, b) => a.position - b.position)
+      .map(restorePlanned)
       .map((ex) => ({
+        exerciseId: ex.exercise_id ?? null,
         name: ex.exercise_name,
         cue: ex.cue ?? "",
         sets: ex.sets
@@ -532,6 +599,33 @@ export function progressWeek(
           .map((st) => progressSet(st, isDeload, policy)),
       })),
   }));
+}
+
+/**
+ * The week after a deload builds on the week before it: the deload's own
+ * weights are 70 % and its RPE targets are gone. A lift the member swapped
+ * for good during the deload still carries over, with a weight to pick.
+ */
+export function basisAfterDeload(before: PrevSession[], deload: PrevSession[]): PrevSession[] {
+  return before.map((s) => {
+    const later = deload.find((d) => d.day_label === s.day_label);
+    if (!later) return s;
+    const old = s.exercises.map(restorePlanned);
+    // The deload decides which lifts there are: a coach may have removed or
+    // added one. Same place only means a swap while the count is unchanged.
+    const samePlaces = old.length === later.exercises.length;
+    return {
+      ...s,
+      exercises: later.exercises.map(restorePlanned).map((now) => {
+        const there = old.find((e) => e.position === now.position);
+        if (there?.exercise_name === now.exercise_name) return there;
+        const moved = old.find((e) => e.exercise_name === now.exercise_name);
+        if (moved) return { ...moved, position: now.position };
+        const sets = (samePlaces && there ? there : now).sets;
+        return { ...now, sets: sets.map((set) => ({ ...set, target_weight: null, logged_at: null })) };
+      }),
+    };
+  });
 }
 
 /** Returns true when this week index is a deload (every 4th). */

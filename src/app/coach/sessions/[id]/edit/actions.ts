@@ -8,7 +8,10 @@ export type SetInput = {
   id: string | null; // null = new
   position: number;
   targetReps: number;
-  targetWeight: number;
+  /** null = the member picks the weight. */
+  targetWeight: number | null;
+  targetSeconds?: number | null;
+  targetDistanceM?: number | null;
   targetRpe: number | null;
   restSec: number;
 };
@@ -63,7 +66,7 @@ export async function updateSessionAction(
   // Existing exercises
   const { data: existingEx } = await supabase
     .from("session_exercises")
-    .select("id, sets:session_sets(id)")
+    .select("id, exercise_name, sets:session_sets(id)")
     .eq("session_id", payload.sessionId);
 
   const keepExIds = new Set(
@@ -81,12 +84,15 @@ export async function updateSessionAction(
   for (const ex of payload.exercises) {
     let exId = ex.id;
     if (exId) {
+      const renamed = existingEx?.find((e) => e.id === exId)?.exercise_name !== ex.exerciseName;
       await supabase
         .from("session_exercises")
         .update({
           exercise_name: ex.exerciseName,
           cue: ex.cue,
           position: ex.position,
+          // Another lift: drop the old one's clip and the member's one-day swap.
+          ...(renamed ? { exercise_id: null, planned: null } : {}),
         })
         .eq("id", exId);
     } else {
@@ -128,6 +134,8 @@ export async function updateSessionAction(
             target_reps: s.targetReps,
             target_weight: s.targetWeight,
             target_rpe: s.targetRpe,
+            target_seconds: s.targetSeconds ?? null,
+            target_distance_m: s.targetDistanceM ?? null,
             rest_sec: s.restSec,
           })
           .eq("id", s.id);
@@ -138,6 +146,8 @@ export async function updateSessionAction(
           target_reps: s.targetReps,
           target_weight: s.targetWeight,
           target_rpe: s.targetRpe,
+          target_seconds: s.targetSeconds ?? null,
+          target_distance_m: s.targetDistanceM ?? null,
           rest_sec: s.restSec,
         });
       }

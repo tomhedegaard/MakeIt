@@ -51,6 +51,7 @@ describe("progression policy (MakeIt Ung afsnit 3)", () => {
 
   it("never invents a kilo for a young set that has no target and no log", () => {
     const empty = week(7, 0, null);
-    expect(next(empty, YOUTH_PROGRESSION).weight).toBe(0);
+    // null = "vælg selv" stays an open choice.
+    expect(next(empty, YOUTH_PROGRESSION).weight).toBeNull();
   });
 });

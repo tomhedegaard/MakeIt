@@ -16,6 +16,10 @@
     "deadlift_spec": {
       "title": "Dødløft-fokus",
       "sub": "6 uger fokus på en ny PR i dødløftet"
+    },
+    "balanced": {
+      "title": "Balanceret sundhed",
+      "sub": "Styrke, kondition og balance i samme uge. Fire pas, fuldt center"
     }
   },
   "levels": {
@@ -57,7 +61,8 @@
     "levelTitle": "Hvor er du henne?",
     "freqTitle": "Hvor ofte træner du?",
     "equipEyebrow": "Udstyr",
-    "equipTitle": "Hvad har du adgang til?"
+    "equipTitle": "Hvad har du adgang til?",
+    "balancedEquipment": "Balanceret sundhed er bygget til et fuldt center. Mangler du udstyr, kan du skifte øvelser i passet, men ikke alle har et alternativ hjemme."
   },
   "step2": {
     "introEyebrow": "Dine løft",
